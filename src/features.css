@@ -95,17 +95,18 @@
 /* --- İki parmak yakınlaştırma --- */
 .figure-zoom-viewport { touch-action: pan-x pan-y; }
 
-/* --- Koyu tema: yüzeyleri ters çevir, görselleri orijinal bırak --- */
-html[data-theme='dark'] { color-scheme: dark; }
-html[data-theme='dark'] body { background: #101c1b; }
-html[data-theme='dark'] .app-shell { filter: invert(1) hue-rotate(180deg); }
-html[data-theme='dark'] .app-shell img,
-html[data-theme='dark'] .app-shell video,
-html[data-theme='dark'] .app-shell canvas,
-html[data-theme='dark'] .app-shell iframe,
-html[data-theme='dark'] .app-shell .figure-plate,
-html[data-theme='dark'] .app-shell .mini-test-figure { filter: invert(1) hue-rotate(180deg); }
-html[data-theme='dark'] .system-bar { background: #101c1bee; }
+/* --- Koyu tema: yüzeyleri ters çevir, görselleri orijinal bırak ---
+   Filtre kök öğeye uygulanır: kökteki filtre fixed öğeler için yeni bir kapsayıcı
+   oluşturmaz, böylece kenar çubuğu, tam ekran atlas ve mobil alt sayfa ekrana
+   sabit kalır. Zaten koyu tasarlanmış adalar (kenar çubuğu, atlas kapağı) ikinci
+   kez çevrilerek ilk tasarımlarıyla görünür. */
+html[data-theme='dark'] { color-scheme: light; background: var(--paper); filter: invert(1) hue-rotate(180deg); }
+html[data-theme='dark'] body { background: var(--paper); }
+html[data-theme='dark'] :is(img, video, canvas, iframe, .figure-plate, .mini-test-figure, .sidebar, .edition-cover, .slice-console, .back-to-top) { filter: invert(1) hue-rotate(180deg); }
+html[data-theme='dark'] :is(.sidebar, .edition-cover, .slice-console) :is(img, video, canvas, iframe, .figure-plate, .mini-test-figure) { filter: none; }
+html[data-theme='dark'] .sidebar .brand .brand-symbol { filter: brightness(0) invert(0.83) sepia(0.25) saturate(1.8) hue-rotate(325deg); }
+html[data-theme='dark'] .edition-cover .edition-organ { filter: contrast(1.025); }
+html[data-theme='dark'] .edition-cover .edition-organ:is(.brain, .skull) { filter: sepia(0.4); }
 
 /* --- Dar üst bar: yedek yazı tipiyle de yatay taşma olmasın --- */
 @media (max-width: 900px) {
@@ -121,3 +122,5 @@ html[data-theme='dark'] .system-bar { background: #101c1bee; }
   .term-search-toggle { width: 28px; height: 28px; }
   .theme-toggle { padding: 5px; }
 }
+/* Koyu tema: ders kapağındaki gravür, dikdörtgen kenarı görünmeden yumuşak bir levha ışığı içinde durur. */
+html[data-theme='dark'] .lesson-illustration img { width: auto; mask-image: radial-gradient(closest-side, #000 52%, transparent 94%); -webkit-mask-image: radial-gradient(closest-side, #000 52%, transparent 94%); }

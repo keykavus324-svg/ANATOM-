@@ -334,7 +334,7 @@ anahtarıyla (alfa rampası + kenar tüyü + magenta unmix) transparan kesildi; 
 2. **Sekme kimliği:** `index.html` başlığı + `%BASE_URL%favicon.svg` (Pages tabanında 404 olan mutlak yol düzeltildi).
 3. **Paylaşım kartı:** `og:title/description/image` + twitter kartı; kapak `brand/og-card.png` (1200×630).
 4. **İlk açılış iskeleti:** `#root:empty` saf CSS yükleniyor rozeti; React bağlanınca kaybolur.
-5. **PWA:** `vite-plugin-pwa` (autoUpdate); kabuk precache, plakalar/atlas `.u8` hacimleri CacheFirst runtime; manifest ikonları `brand/pwa-192/512.png`.
+5. **PWA:** `vite-plugin-pwa` (autoUpdate); kabuk precache (şemalar hariç), plakalar/atlas `.u8` hacimleri CacheFirst runtime, `diagrams/**/*.svg` StaleWhileRevalidate runtime; manifest ikonları `brand/pwa-192/512.png`.
 6. **Latince–Türkçe anlık arama:** üst bar `TermSearch`; `fold()` i/ı, ş/s, ğ/g, ü/u, ö/o, ç/c duyarsız; clavicula ⇄ köprücük aynı sonuç.
 7. **TA karşılıkları:** `src/content/terminology.js` (~150 terim, la/tr/en + ders); ders sayfasında TA kartları.
 8. **Zoom & pan:** şekil büyütme penceresine iki parmak pinch + ctrl-tekerlek (1×–3×).

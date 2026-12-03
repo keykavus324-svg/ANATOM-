@@ -1469,3 +1469,39 @@ test('community board publishes, comments, likes and keeps posts on this device'
   await expect(page.locator('.post-card')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test('code-split workspaces load on demand, prefetch on intent and keep the page chrome steady', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', err => errors.push(err.message));
+  await page.goto('/');
+  await expect(page.locator('.edition-cover')).toBeVisible();
+  // Every workspace still opens from the menu after route splitting.
+  for (const [name, selector] of [['Kesit Laboratuvarı', '.section-lab'], ['Anatomi Quizleri', '.quiz-page'], ['Sınav Simülasyonu', '.exam-page'], ['Topluluk', '.community-page']]) {
+    const item = page.locator('.sidebar .nav-item', { hasText: name }).first();
+    await item.hover();
+    await item.click();
+    await expect(page.locator(selector).first()).toBeVisible();
+  }
+  // A deep link straight into a lesson section resolves once the lesson chunk arrives.
+  await page.goto('/#/ders/7');
+  await expect(page.locator('.lesson-hero h1')).toHaveText('Dolaşım Sistemi');
+  // Long pages offer a way back to the top that returns focus to the main column.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const backToTop = page.getByRole('button', { name: 'Sayfanın başına dön' });
+  await expect(backToTop).toBeVisible();
+  await backToTop.click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(5);
+  expect(errors).toEqual([]);
+});
+
+test('dark theme keeps fixed navigation in place and the dark islands as designed', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('anatomi-theme', 'dark'));
+  await page.goto('/#/ders/7');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  // The inversion lives on the root element, which never traps position: fixed.
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('.app-shell')).filter)).toBe('none');
+  await page.evaluate(() => window.scrollTo(0, 2400));
+  const top = await page.locator('.sidebar').evaluate(el => el.getBoundingClientRect().top);
+  expect(top).toBe(0);
+  await expect(page.locator('meta[name="theme-color"]').first()).toHaveAttribute('content', '#0b0a0d');
+});

@@ -29,7 +29,11 @@ export default defineConfig({
       workbox: {
         // Application shell precached; heavy plates and atlas art are cached on
         // first use so a lecture hall with no signal still opens every note.
+        // Teaching diagrams (≈10 MB of illustrated SVG) are cached the first time a
+        // lesson or quiz shows them instead of on install, so a phone on mobile data
+        // no longer downloads 13 MB before the first visit settles.
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
+        globIgnores: ['diagrams/**'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
         runtimeCaching: [
@@ -39,6 +43,15 @@ export default defineConfig({
             options: {
               cacheName: 'anatomi-images',
               expiration: { maxEntries: 160, maxAgeSeconds: 60 * 60 * 24 * 90 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+          {
+            urlPattern: ({ sameOrigin, url }) => sameOrigin && /\/diagrams\/.+\.svg$/.test(url.pathname),
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'anatomi-diagrams',
+              expiration: { maxEntries: 120, maxAgeSeconds: 60 * 60 * 24 * 90 },
               cacheableResponse: { statuses: [0, 200] },
             },
           },
@@ -65,7 +78,10 @@ export default defineConfig({
           // Translation packs (en, ar) stay out of the eager chunks so Turkish visitors
           // never download them; Rollup splits each language into its own chunk.
           if (/\/src\/content\/(?:.*\/)?i18n\//.test(id) || id.includes('/src/content/packs/')) return undefined;
-          if (id.includes('/src/content/exam/')) return 'exam-content';
+          if (id.includes('/src/content/exam/') || id.endsWith('/src/content/examI18n.js')) return 'exam-content';
+          // Lesson bodies are the heaviest text and only lesson-based pages need
+          // them, so they stay out of the entry path (routes are code-split).
+          if (id.includes('/src/content/lessons/')) return 'lesson-texts';
           if (id.includes('/src/content/')) return 'course-content';
           if (id.includes('/node_modules/')) return 'vendor';
         },

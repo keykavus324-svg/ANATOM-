@@ -34,6 +34,14 @@
   #root:empty::after{animation:anatomi-pulse 1.4s ease-in-out infinite}
   @keyframes anatomi-pulse{0%,100%{opacity:.55}50%{opacity:1}}
 </style>
+<script>
+  /* Home only: start fetching the cover plate (the LCP image) before the app boots. */
+  if (!location.hash || location.hash === '#/' || location.hash === '#') {
+    var plate = document.createElement('link'); plate.rel = 'preload'; plate.as = 'image';
+    plate.href = '%BASE_URL%edition/specimens/heart.webp'; plate.fetchPriority = 'high';
+    document.head.appendChild(plate);
+  }
+</script>
 </head>
 <body>
 <div id="root"></div>
