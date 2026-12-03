@@ -306,6 +306,8 @@ export const PHRASES = [
   ['Google Drive okuyucusuna bağlanılıyor.', 'Connecting to the Google Drive viewer.', 'جارٍ الاتصال بعارض Google Drive.'],
   ['Belge açılmıyorsa Google hesabınızla giriş yapmanız veya dosya sahibinden erişim istemeniz gerekebilir.', 'If the document does not open, you may need to sign in with Google or ask the file owner for access.', 'إذا لم يُفتح المستند فقد تحتاج إلى تسجيل الدخول بحساب Google أو طلب الوصول من مالك الملف.'],
   ['Yenile', 'Reload', 'إعادة التحميل'],
+  ['Sayfa yükleniyor…', 'Loading page…', 'جارٍ تحميل الصفحة…'],
+  ['Sayfanın başına dön', 'Back to top', 'العودة إلى أعلى الصفحة'],
   ['Önceki not', 'Previous note', 'المحاضرة السابقة'],
   ['Sonraki not', 'Next note', 'المحاضرة التالية'],
   ['Okundu olarak işaretlendi', 'Marked as read', 'مُعلَّمة كمقروءة'],

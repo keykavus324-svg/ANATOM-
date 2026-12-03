@@ -83,6 +83,8 @@ export default function AcademicHome({ navigate, notes, openWeb }) {
           <img
             key={specimen.image}
             className={`edition-organ ${specimen.image}`}
+            fetchPriority={active === 0 ? 'high' : 'auto'}
+            decoding="async"
             src={`${import.meta.env.BASE_URL}edition/specimens/${specimen.image}.webp`}
             alt={tr('{name}: temsili atlas illüstrasyonu', {
               name: tr(specimen.title),
@@ -187,6 +189,8 @@ export default function AcademicHome({ navigate, notes, openWeb }) {
                   <img
                     src={`${import.meta.env.BASE_URL}edition/specimens/${image}.webp`}
                     alt=""
+                    loading="lazy"
+                    decoding="async"
                   />
                   <span className="spec-no">FIG. 0{i + 2}</span>
                   <span className="spec-expand">

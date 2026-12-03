@@ -126,7 +126,10 @@ Site, Muhammet TUĞRUL’un kendi yayımladığı **TUĞRUL ATLAS — İnterakti
 - Sistemler arası yapışkan hızlı geçiş barı; tek dokunuşla iskelet, kas, dolaşım, sinir, solunum ve sindirim dersleri.
 - Ders başına 5 soruluk mini test (şekilden yapı bulma + terim eşleştirme) ve ders metnine dağıtılmış Klinik Bağlantı kutuları (TR/EN/AR).
 - Koyu tema düğmesi (seçim cihazda saklanır), ilk açılışta saf CSS yükleniyor iskeleti, OpenGraph paylaşım kartı.
-- PWA: uygulama kabuğu çevrimdışı çalışır; plakalar ve kesit hacimleri ilk kullanımda önbelleğe alınır.
+- PWA: uygulama kabuğu çevrimdışı çalışır; plakalar, öğretim şemaları (`public/diagrams`) ve kesit hacimleri ilk kullanımda önbelleğe alınır. İlk kurulum önbelleği ~3,4 MB'dır (önceden 13,5 MB).
+- Hız: sayfalar rota bazında bölünür (`src/routes.js`); giriş paketi ~190 kB gzip JS (önceden ~410 kB). Ders metinleri `lesson-texts` parçasında yalnız ders sayfasıyla gelir. Menü öğesinin üzerine gelmek o sayfayı önceden indirir; tarayıcı boşta kalınca diğer sayfalar sırayla ısıtılır (Veri Tasarrufu açıksa yapılmaz). Bütün CSS önceki tek paketle aynı sırada yüklenir, böylece bölme görünümü değiştirmez.
+- Deneyim katmanı (`src/experience.css`, `src/components/Experience.jsx`): yavaş bağlantıda sayfa iskeleti ve ince ilerleme çizgisi, rota geçişinde yumuşak açılış, ana sayfada kaydırınca beliren bölümler, uzun sayfalarda “başa dön” düğmesi. Hepsi `prefers-reduced-motion` ile kapanır.
+- Koyu tema kök öğede çevrilir: sabit kenar çubuğu, tam ekran atlas ve mobil çekmece yerinde kalır; kenar çubuğu, atlas kapağı ve MR konsolu özgün koyu tasarımıyla görünür; tarayıcı çubuğu rengi temayı izler.
 - Mobilde konu metni aşağıdan açılan sürüklenebilir çekmecede (46/72/92 vh).
 - Video konu anlatımı: `#/videolar` sayfasında ders ders NotebookLM videoları, parçalı oynatma, konu filtreleri ve ders sayfalarından doğrudan erişim.
 - 3B anatomi atlası: Muhammet TUĞRUL’un TUĞRUL ATLAS’ı `#/atlas` sayfasında gömülü olarak açılır; tam ekran, yenileme, yeni sekmede açma ve ağ engeli için yedek açılış bulunur.
