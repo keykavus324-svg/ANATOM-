@@ -10,6 +10,7 @@ const legacyPaths = { '/kitaplar': 'sources' };
 export function parseExamScope(search = '') {
   const key = new URLSearchParams(search).get('k') || '';
   if (key === 'weak') return { scope: 'weak', setId: null, key };
+  if (key === 'pratik') return { scope: 'pratik', setId: null, key };
   if (findQuizSet(key)) return { scope: 'set', setId: key, key };
   return { scope: 'all', setId: null, key: '' };
 }
@@ -34,6 +35,15 @@ export function routeFromHash(hash) {
 }
 export const pageHash = page => `#${paths[page] || '/'}`;
 export const lessonHash = note => `#/ders/${note.number}`;
+
+// Route changes must not carry a stale keyboard focus ring on a menu item that no
+// longer corresponds to the screen. Node tests import this module without a DOM,
+// so the document access stays guarded behind the call.
+export function resetNavFocus(doc = (typeof document === 'undefined' ? null : document)) {
+  if (!doc) return;
+  const active = doc.activeElement;
+  if (active && active.classList?.contains('nav-item')) active.blur();
+}
 
 export const quizHash = quiz => `#/quizler/${quiz.id}`;
 // Scope key for a mixed exam (''), the weak-topic drill ('weak') or one set id.

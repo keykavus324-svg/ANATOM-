@@ -168,6 +168,17 @@ export function removePost(board, id) {
   return board.filter(post => post.id !== id);
 }
 
+// Sıralamayı ve alan sırasını etkisiz hale getirerek iki panoyu karşılaştırır;
+// uzak yoklama aynı içerikle dönerse arayüz gereksiz yeniden çizilmez.
+export function sameBoard(a, b) {
+  if (a === b) return true;
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  const key = post => JSON.stringify({ id: post.id, author: post.author, body: post.body, kind: post.kind, tag: post.tag, createdAt: post.createdAt, likes: post.likes, liked: Boolean(post.liked), comments: [...(post.comments || [])].sort((x, y) => String(x.id).localeCompare(String(y.id))) });
+  const keysOf = list => list.map(key).sort();
+  return JSON.stringify(keysOf(a)) === JSON.stringify(keysOf(b));
+}
+
+
 export function countComments(board) {
   return board.reduce((sum, post) => sum + post.comments.length, 0);
 }

@@ -1,11 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Brain, CheckCircle2, ClipboardCheck, Clock3, ListChecks, RotateCcw, ShieldCheck, Timer, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Brain, CheckCircle2, ClipboardCheck, Clock3, ListChecks, RotateCcw, ScanLine, ShieldCheck, Timer, X } from 'lucide-react';
 import { quizSetsIn, quizQuestionsIn, findQuizSetIn } from '../content/quizI18n.js';
 import { localizedNote } from '../content/localizedContent.js';
 import { notes } from '../data/data.js';
 import { buildAttempt, gradeAttempt, gradeBySet, isAnswerCorrect, isAnswered, answerText, correctText, questionType, pickBalanced, examSeconds, formatClock, EXAM_LENGTHS } from '../data/quiz.js';
 import { makeAttemptRecord, weakTopics, weakSets, setMastery } from '../data/quizProgress.js';
-import { QuizFigure, QuestionInput, ScoreRing, MeterBars, blankAnswerFor } from '../components/QuizQuestion.jsx';
+import { visualExamQuestions } from '../data/practice.js';
+import { useReviewQueue } from '../hooks/useReviewQueue.js';
+import { QuizFigure, QuestionInput, ScoreRing, MeterBars, blankAnswerFor, HardMarkButton } from '../components/QuizQuestion.jsx';
+// HardMarkButton and the figure-key toggle come from the shared furniture.
 import '../styles/quiz.css';
 import { useI18n } from '../i18n.jsx';
 
@@ -37,6 +40,8 @@ function groupsBySet(pool) {
 function buildPool(lang, scope, history) {
   const sets = quizSetsIn(lang);
   const ofSet = id => quizQuestionsIn(lang, id).map(question => ({ ...question, setId: id }));
+  // Pratik kâğıdı: "şemadaki numaralı yapıyı bul" soruları, proje şemaları üzerinden.
+  if (scope.scope === 'pratik') return visualExamQuestions(lang);
   if (scope.scope === 'set' && QUIZ_IDS.includes(scope.setId)) return ofSet(scope.setId);
   if (scope.scope === 'weak') {
     const topics = weakTopics(history, { limit: 8, minTotal: 1 }).map(entry => entry.topic);
@@ -52,8 +57,11 @@ function buildPool(lang, scope, history) {
 export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesson, progress }) {
   const { tr, lang } = useI18n();
   const { history, record } = progress;
+  const { queue: reviewQueue, record: reviewRecord } = useReviewQueue();
   const quizSets = quizSetsIn(lang);
   const pool = useMemo(() => buildPool(lang, scope, history), [lang, scope, history]);
+  const practicalPool = useMemo(() => visualExamQuestions(lang), [lang]);
+  const isPractical = scope.scope === 'pratik';
   const [length, setLength] = useState(20);
   const [timed, setTimed] = useState(true);
   const [phase, setPhase] = useState('setup');
@@ -84,7 +92,7 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
   const answeredCount = questions.filter(question => isAnswered(question, answers[question.id])).length;
   const result = phase === 'results' ? gradeAttempt(questions, answers) : null;
   const scopeSet = scope.scope === 'set' ? findQuizSetIn(lang, scope.setId) : null;
-  const scopeLabel = scope.scope === 'set' && scopeSet ? scopeSet.title : scope.scope === 'weak' ? tr('Zayıf konularım') : tr('Tüm konu setleri');
+  const scopeLabel = scope.scope === 'set' && scopeSet ? scopeSet.title : scope.scope === 'weak' ? tr('Zayıf konularım') : scope.scope === 'pratik' ? tr('Şema pratiği') : tr('Tüm konu setleri');
 
   const start = () => {
     const selected = buildAttempt(pickBalanced(groupsBySet(pool), Math.min(length, pool.length)));
@@ -131,13 +139,20 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
     if (phase !== 'results' || savedAttempt.current || !questions.length) return;
     savedAttempt.current = true;
     record(makeAttemptRecord({
-      mode: scope.scope === 'weak' ? 'drill' : 'exam',
+      mode: scope.scope === 'weak' ? 'drill' : scope.scope === 'pratik' ? 'practical' : 'exam',
       setId: scope.scope === 'set' ? scope.setId : null,
       result: gradeAttempt(questions, answers),
       setScores: gradeBySet(questions, answers),
       seconds: Math.round((Date.now() - startedAt.current) / 1000),
     }));
-  }, [phase, questions, answers, record, scope.scope, scope.setId]);
+    // Aralıklı tekrar kuyruğu: yanlış (veya boş) sorular ertesi gün, kuyruktaki
+    // doğru bilinenler bir basamak yukarı planlanır.
+    for (const question of questions) {
+      const id = question.practical ? question.id : `quiz:${question.setId || scope.setId || 'mix'}:${question.id}`;
+      if (isAnswerCorrect(question, answers[question.id])) { if (Object.hasOwn(reviewQueue, id)) reviewRecord(id, 'good'); }
+      else reviewRecord(id, 'again');
+    }
+  }, [phase, questions, answers, record, scope.scope, scope.setId, reviewQueue, reviewRecord]);
 
   // Alt+arrow moves between questions; Escape closes the finish confirmation.
   useEffect(() => {
@@ -153,7 +168,10 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
   }, [phase, index, questions.length, confirmFinish]);
 
   if (phase === 'setup') {
-    const bySet = quizSets.map(set => ({ set, count: pool.filter(question => question.setId === set.id).length })).filter(entry => entry.count > 0);
+    const bySet = isPractical
+      ? [...new Set(pool.map(question => question.topic))].map(topic => ({ label: topic, count: pool.filter(question => question.topic === topic).length }))
+      : quizSets.map(set => ({ set, count: pool.filter(question => question.setId === set.id).length })).filter(entry => entry.count > 0);
+    const poolIsPractical = isPractical;
     return <section className="exam-page" aria-labelledby="exam-heading">
       <button className="text-button" onClick={onQuizzes}><ArrowLeft size={16}/> {tr('Quiz kütüphanesine dön')}</button>
       <header className="exam-setup-head">
@@ -168,7 +186,9 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
             <div className="exam-choices">
               <button aria-pressed={scope.scope === 'all'} onClick={() => onScope('')}><ListChecks size={15}/> {tr('Tüm konu setleri')} <span>{quizSets.length}</span></button>
               <button aria-pressed={scope.scope === 'weak'} onClick={() => onScope('weak')} disabled={!weakTopics(history, { minTotal: 1 }).length}><ClipboardCheck size={15}/> {tr('Zayıf konularım')} <span>{weakTopics(history, { limit: 8, minTotal: 1 }).length}</span></button>
+              <button aria-pressed={scope.scope === 'pratik'} onClick={() => onScope('pratik')}><ScanLine size={15}/> {tr('Şema pratiği')} <span>{practicalPool.length}</span></button>
             </div>
+            {scope.scope === 'pratik' && <p className="exam-scope-hint"><ScanLine size={13}/> {tr('Şemadaki numaralı yapıyı soran görsel sorular; şema anahtarı sınav sürerken gizlidir.')}</p>}
             <label className="exam-select"><span>{tr('Tek bir set')}</span>
               <select value={scope.scope === 'set' ? scope.setId : ''} onChange={event => onScope(event.target.value)}>
                 <option value="">{tr('Set seç…')}</option>
@@ -190,7 +210,7 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
         <aside className="exam-setup-side">
           <h2>{tr('Havuz')}</h2>
           <p className="exam-pool-total"><strong>{pool.length}</strong> {tr('soru hazır')}</p>
-          <ul className="exam-pool-list">{bySet.map(({ set, count }) => <li key={set.id}><button onClick={() => onOpenSet(set)}>{set.title}</button><span>{count}</span></li>)}</ul>
+          <ul className="exam-pool-list">{bySet.map(entry => <li key={poolIsPractical ? entry.label : entry.set.id}>{poolIsPractical ? <span className="exam-pool-topic">{entry.label}</span> : <button onClick={() => onOpenSet(entry.set)}>{entry.set.title}</button>}<span>{entry.count}</span></li>)}</ul>
           <div className="exam-side-block">
             <h3>{tr('Nasıl işler?')}</h3>
             <ol>
@@ -223,9 +243,9 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
       </div>}
       <div className="exam-run-grid">
         <div className="exam-question">
-          <div className="exam-question-head"><p className="quiz-topic">{current.topic}</p><em>{typeLabel(tr, current.type)}</em></div>
+          <div className="exam-question-head"><p className="quiz-topic">{current.topic}</p><em>{current.practical ? tr('Şema pratiği') : typeLabel(tr, current.type)}</em></div>
           <h2 id="exam-run-heading" ref={heading} tabIndex={-1} dir="auto">{current.text}</h2>
-          {current.figure && <QuizFigure id={current.figure} large={large} onToggle={() => setLarge(!large)}/>}
+          {current.figure && <QuizFigure id={current.figure} large={large} hideKey={current.practical} onToggle={() => setLarge(!large)}/>}
           <QuestionInput question={current} answer={answers[current.id]} onChange={value => setAnswers(before => ({ ...before, [current.id]: value }))}/>
           <div className="exam-nav">
             <button className="text-button" disabled={index === 0} onClick={() => { setIndex(index - 1); setLarge(false); focusHeading(); }}><ArrowLeft size={15}/> {tr('Önceki soru')}</button>
@@ -266,15 +286,16 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
         <div className="exam-result-actions">
           <button className="primary-button" onClick={start}><RotateCcw size={15}/> {tr('Yeni kâğıt')}</button>
           <button className="quiz-secondary" onClick={() => onScope('weak')} disabled={!weakTopics(history, { minTotal: 1 }).length}><ClipboardCheck size={15}/> {tr('Zayıf konu kâğıdı')}</button>
+          <button className="quiz-secondary" onClick={() => onScope('pratik')}><ScanLine size={15}/> {tr('Şema pratiği kâğıdı')}</button>
           <button className="text-button" onClick={onQuizzes}>{tr('Quiz kütüphanesi')} <ArrowRight size={14}/></button>
         </div>
       </div>
     </div>
     <div className="exam-result-grid">
-      <div className="exam-result-block">
+      {setScores.length > 0 && <div className="exam-result-block">
         <h2>{tr('Set set doğruluk')}</h2>
         <MeterBars items={setScores.map(entry => { const set = findQuizSetIn(lang, entry.setId); return { label: set?.title || entry.setId, value: Math.round(entry.correct / entry.total * 100), note: tr('{correct} / {total} doğru', { correct: entry.correct, total: entry.total }) }; })}/>
-      </div>
+      </div>}
       <div className="exam-result-block">
         <h2>{tr('Konu konu doğruluk')}</h2>
         <MeterBars items={result.topics.map(topic => ({ label: topic.topic, value: Math.round(topic.correct / topic.total * 100), note: tr('{correct} / {total} doğru', { correct: topic.correct, total: topic.total }) }))}/>
@@ -296,6 +317,7 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
       <div className="quiz-review-head"><span className="quiz-review-no">{i + 1}</span><strong>{question.text}</strong><em>{typeLabel(tr, question.type)}</em></div>
       <p className="quiz-review-answer">{!isAnswered(question, answers[question.id]) ? <em>{tr('Boş bırakıldı.')}</em> : <>{tr('Yanıtın:')} <em>{answerText(question, answers[question.id], questionType(question) === 'order' ? ' → ' : ' · ')}</em></>}{!isAnswerCorrect(question, answers[question.id]) && <> · {tr('Doğrusu:')} <strong>{correctText(question)}</strong></>}</p>
       <p className="quiz-review-why">{question.why}</p>
+      <HardMarkButton id={question.practical ? question.id : `quiz:${question.setId || scope.setId || 'mix'}:${question.id}`} queue={reviewQueue} record={reviewRecord}/>
     </li>)}</ol>
     <p className="quiz-source-notice"><ShieldCheck size={16}/><span>{tr('Bu kâğıt kişisel bir alıştırmadır; resmî sınav, gözetim veya not yerine geçmez. Sorular ve şekiller bu proje için hazırlanmıştır, hocanın sınav sorusu veya resmî bir soru bankası değildir.')}</span></p>
   </section>;

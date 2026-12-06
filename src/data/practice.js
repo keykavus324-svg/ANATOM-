@@ -73,6 +73,24 @@ export function practiceBank(lang = "tr") {
   return cache.get(lang);
 }
 
+// Sınav simülasyonunun pratik kâğıdı için görsel sorular sınav sorusu biçimine
+// çevrilir: "Şemada {n} numarayla işaretlenen yapı hangisidir?" Şema anahtarı
+// (etiket listesi) sınav sürerken gizlenir; doğru yanıt dökümde açıklanır.
+export function visualExamQuestions(lang = "tr") {
+  return practiceBank(lang).visualQuestions.map((q) => ({
+    id: q.id,
+    type: "choice",
+    topic: q.topic,
+    text: q.q,
+    options: q.options,
+    correct: q.correct,
+    why: q.why,
+    figure: q.diagram,
+    practical: true,
+    setId: null,
+  }));
+}
+
 export const knowledgeQuestions = practiceBank("tr").knowledgeQuestions;
 export const visualQuestions = practiceBank("tr").visualQuestions;
 export const questionBank = practiceBank("tr").questionBank;

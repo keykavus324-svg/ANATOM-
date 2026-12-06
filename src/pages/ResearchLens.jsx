@@ -16,6 +16,8 @@ import {
   Check,
   FileText,
   X,
+  Brain,
+  Layers3,
 } from 'lucide-react';
 import { useI18n } from '../i18n.jsx';
 import { notes as originals } from '../data/data.js';
@@ -32,6 +34,8 @@ import {
   readDossier,
 } from '../data/researchLens.js';
 import { diagramPins } from '../content/diagramPins';
+import { quizSetsIn } from '../content/quizI18n.js';
+import { quizHash, pageHash } from '../routing.js';
 import '../styles/researchLens.css';
 import LiteratureSearch from './LiteratureSearch';
 import { paperUrl, papersRIS } from '../data/literature.js';
@@ -175,6 +179,7 @@ function SourceLinks({ r, tr }) {
   );
 }
 function DiagramCard({ query, match, other = '', pairedMatch, search, tr }) {
+  const { lang } = useI18n();
   if (!match)
     return (
       <article className="lens-figure">
@@ -190,6 +195,9 @@ function DiagramCard({ query, match, other = '', pairedMatch, search, tr }) {
       </article>
     );
   const { fig, label } = match;
+  // Derin bağlantı: aynı şemayı paylaşan konu seti (ör. Radius × Ulna → ekstremite
+  // kemikleri seti) ve kesit laboratuvarı, tek tıkla öğrenme akışına bağlanır.
+  const relatedSet = quizSetsIn(lang).find((set) => set.diagram === fig.key);
   const pair = (item) =>
     search(
       query,
@@ -260,6 +268,20 @@ function DiagramCard({ query, match, other = '', pairedMatch, search, tr }) {
               </button>
             ))}
         </div>
+        {relatedSet && (
+          <div className="lens-next">
+            <small>{tr('Bu konuyu pekiştir')}</small>
+            <div className="lens-next-actions">
+              <a href={quizHash(relatedSet)}>
+                <Brain size={14} />{' '}
+                {tr('{title} quizini çöz', { title: relatedSet.title })}
+              </a>
+              <a href={pageHash('sections')}>
+                <Layers3 size={14} /> {tr('Kesit Laboratuvarı')}
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </article>
   );

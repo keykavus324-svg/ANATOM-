@@ -12,9 +12,9 @@ import {
 import '../styles/sectionLab.css';
 
 let pending;
-function getVolume() {
+function getVolume(priority) {
   if (!pending)
-    pending = fetch(`${import.meta.env.BASE_URL}sections/${volumeId}.u8`)
+    pending = fetch(`${import.meta.env.BASE_URL}sections/${volumeId}.u8`, priority ? { priority } : undefined)
       .then(async (response) => {
         if (!response.ok) throw Error('Volume unavailable');
         const data = new Uint8Array(await response.arrayBuffer());
@@ -160,6 +160,15 @@ function Plane({ data, point, anchor, plane, onPoint }) {
     </div>
   );
 }
+// Warms the MNI152 volume while the visitor reads the overview page. The fetched
+// bytes land in the module cache above (an immediate open reuses them) and, once
+// the service worker is active, in the 'anatomi-volumes' CacheFirst bucket.
+export function prefetchVolume() {
+  if (pending) return;
+  const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback : cb => setTimeout(cb, 1200);
+  idle(() => { getVolume('low').catch(() => { /* The lab page retries with its own error state. */ }); });
+}
+
 export default function SectionViews({ point, anchor, onPoint, onReady }) {
   const { tr } = useI18n();
   const [data, D] = useState(null),

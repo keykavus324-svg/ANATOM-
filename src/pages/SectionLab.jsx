@@ -12,7 +12,8 @@ import {
 } from 'lucide-react';
 import { useI18n } from '../i18n.jsx';
 import { ExerciseBuilder, ExercisePrompt } from './SectionExercise';
-import SectionViews from './SectionViews';
+import SectionViews, { prefetchVolume } from './SectionViews';
+export { prefetchVolume };
 import {
   volumeId,
   origin,

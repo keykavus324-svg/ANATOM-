@@ -35,7 +35,7 @@ export default function TermSearch({ onPick }) {
         if (event.key === 'Escape') { setOpen(false); setExpanded(false); }
         if (event.key === 'Enter' && results[0]) { onPick(results[0]); setOpen(false); }
       }}
-      placeholder={tr('Terim ara: clavicula / köprücük')}
+      placeholder={tr('Terim ara: clavicula…')}
       aria-label={tr('Latince veya Türkçe terim ara')}
       role="combobox" aria-expanded={open && results.length > 0} aria-autocomplete="list"
     />

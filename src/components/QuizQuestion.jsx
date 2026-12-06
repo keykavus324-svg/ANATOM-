@@ -1,5 +1,6 @@
 import React from 'react';
-import { ArrowDown, ArrowUp, Check, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, Flame, X } from 'lucide-react';
+import { daysUntil } from '../data/spacedRepetition.js';
 import { quizDiagrams } from '../content/quizDiagrams';
 import { quizFigureIn } from '../content/quizI18n.js';
 import { questionType } from '../data/quiz.js';
@@ -11,7 +12,9 @@ import { useI18n } from '../i18n.jsx';
 export const figureSrc = id =>
   quizDiagrams[id] ? `${import.meta.env.BASE_URL}diagrams/quiz/${id}.svg` : `${import.meta.env.BASE_URL}diagrams/${id}.svg`;
 
-export function QuizFigure({ id, large, onToggle }) {
+// `hideKey` renders the plate without the numbered label list, so a practical
+// question ("şemadaki numaralı yapıyı bul") cannot be answered from the key itself.
+export function QuizFigure({ id, large, onToggle, hideKey = false }) {
   const { tr, lang } = useI18n();
   const data = quizFigureIn(lang, id);
   return (
@@ -24,12 +27,30 @@ export function QuizFigure({ id, large, onToggle }) {
         <div className="quiz-figure-actions">
           <button aria-pressed={large} onClick={onToggle}>{large ? tr('Ekrana sığdır') : tr('Şemayı büyüt')}</button>
         </div>
-        <dl className="quiz-figure-key">
+        {!hideKey && <dl className="quiz-figure-key">
           {data.labels.map((label, i) => <div key={label.name}><dt>{i + 1}. {label.name}</dt><dd>{label.text}</dd></div>)}
-        </dl>
+        </dl>}
       </figcaption>
     </figure>
   );
+}
+
+// "Zorlandım" işareti: soruyu aralıklı tekrar kuyruğuna üç gün sonrasına planlar.
+// Kart zaten kuyruktaysa kalan günü gösterir; işaretlemek kalıcıdır, tekrar sayfası
+// üzerinden "biliyordum" denerek ilerletilir.
+export function HardMarkButton({ id, queue, record }) {
+  const { tr } = useI18n();
+  const card = queue && Object.hasOwn(queue, id) ? queue[id] : null;
+  const days = card ? daysUntil(card.due) : null;
+  return <button
+    type="button"
+    className={`quiz-hard-mark ${card ? 'is-set' : ''}`}
+    aria-pressed={Boolean(card)}
+    title={card ? tr('Tekrar kuyruğunda · {n} gün sonra', { n: days }) : undefined}
+    onClick={() => record(id, 'hard')}>
+    <Flame size={14}/>
+    {card ? tr('Zorlandım · {n} gün sonra tekrar', { n: days }) : tr('Zorlandım: 3 gün sonra tekrar çıkar')}
+  </button>;
 }
 
 // A blank answer is undefined; an ordering question stays undefined until the

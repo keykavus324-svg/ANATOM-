@@ -22,12 +22,15 @@ export function useCommunity() {
   useEffect(() => { if (!REMOTE) store.writeBoard(localStorage, board); }, [board]);
   useEffect(() => { store.writeProfile(localStorage, profile || ''); }, [profile]);
 
-  // Canlı pano: ilk açılış, odak yenileme ve 15 saniyelik yoklama.
+  // Canlı pano: ilk açılış, odak yenileme ve 15 saniyelik yoklama. Yoklama yalnız
+  // sekme görünürken istek atar; içerik değişmediyse durum da güncellenmez, böylece
+  // arka plan sekmeleri ağ ve yeniden çizim üretmez.
   const refresh = useCallback(async () => {
     if (!REMOTE) return undefined;
+    if (document.visibilityState !== 'visible') return undefined;
     try {
       const next = await remote.fetchBoard();
-      setBoard(next);
+      setBoard(current => (store.sameBoard(current, next) ? current : next));
       setStatus('ready');
       setOffline(false);
     } catch {

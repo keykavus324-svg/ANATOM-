@@ -8,7 +8,7 @@
 // tool, not an exam grade, a diagnosis or a prediction of course success.
 export const QUIZ_HISTORY_KEY = 'anatomi-quiz-history-v1';
 export const HISTORY_LIMIT = 80;
-export const QUIZ_MODES = ['set', 'exam', 'drill'];
+export const QUIZ_MODES = ['set', 'exam', 'drill', 'practical'];
 
 const DAY = 86400000;
 const isInt = (value, max) => Number.isInteger(value) && value >= 0 && value < max;
@@ -176,4 +176,55 @@ export function makeAttemptRecord({ mode, setId = null, result, setScores: sets 
     topics: result.topics.map(topic => ({ topic: topic.topic, correct: topic.correct, total: topic.total })),
     sets: sets.filter(entry => entry.total > 0).map(entry => ({ setId: entry.setId, correct: entry.correct, total: entry.total })),
   };
+}
+
+// --- Kişisel çalışma özeti -------------------------------------------------
+// Haftalık çözüm dökümü: son `days` günün günlük soru sayıları ve toplamları.
+// Günler yerel saatte değil UTC gün sınırlarıyla sayılır; seriyi süren
+// streakDays ile aynı tanım kullanılır.
+export function weeklyActivity(history, now = Date.now(), days = 7) {
+  const today = Math.floor(now / DAY);
+  const buckets = Array.from({ length: days }, (_, i) => ({ day: today - (days - 1 - i), questions: 0, correct: 0, attempts: 0 }));
+  const index = new Map(buckets.map((bucket, i) => [bucket.day, i]));
+  for (const attempt of history) {
+    const slot = index.get(Math.floor(attempt.at / DAY));
+    if (slot === undefined) continue;
+    buckets[slot].questions += attempt.total;
+    buckets[slot].correct += attempt.correct;
+    buckets[slot].attempts += 1;
+  }
+  const totals = buckets.reduce((sum, bucket) => ({ questions: sum.questions + bucket.questions, correct: sum.correct + bucket.correct, attempts: sum.attempts + bucket.attempts }), { questions: 0, correct: 0, attempts: 0 });
+  return { days: buckets, ...totals, accuracy: totals.questions ? totals.correct / totals.questions : null, peak: Math.max(1, ...buckets.map(bucket => bucket.questions)) };
+}
+
+// Sistem (kategori) bazlı doğruluk. categoryOf, set kimliğini kategoriye çevirir
+// (ör. quizSets.find(s => s.id === id)?.category); quizProgress bağımlılıksız kalır.
+export function accuracyByCategory(history, categoryOf) {
+  const map = new Map();
+  for (const attempt of history) {
+    for (const entry of attempt.sets) {
+      const category = categoryOf(entry.setId) || '—';
+      const current = map.get(category) || { category, correct: 0, total: 0, attempts: 0 };
+      current.correct += entry.correct;
+      current.total += entry.total;
+      current.attempts += 1;
+      map.set(category, current);
+    }
+  }
+  // Deneme başına set dökümü olmayan kayıtlar (eski sürüm veya saf set denemesi)
+  // için setId doğrudan kaydın üstünden de toplanır.
+  for (const attempt of history) {
+    if (attempt.setId && !attempt.sets.some(entry => entry.setId === attempt.setId) && attempt.total > 0) {
+      const category = categoryOf(attempt.setId) || '—';
+      const current = map.get(category) || { category, correct: 0, total: 0, attempts: 0 };
+      current.correct += attempt.correct;
+      current.total += attempt.total;
+      current.attempts += 1;
+      map.set(category, current);
+    }
+  }
+  return [...map.values()]
+    .filter(entry => entry.total > 0)
+    .map(entry => ({ ...entry, accuracy: entry.correct / entry.total }))
+    .sort((a, b) => b.total - a.total);
 }

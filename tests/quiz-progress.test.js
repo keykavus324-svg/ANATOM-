@@ -29,7 +29,7 @@ const history = cleanHistory([examAttempt, setAttempt]);
 test('the storage contract names the key, the cap and the allowed modes', () => {
   assert.equal(QUIZ_HISTORY_KEY, 'anatomi-quiz-history-v1');
   assert.equal(HISTORY_LIMIT, 80);
-  assert.deepEqual(QUIZ_MODES, ['set', 'exam', 'drill']);
+  assert.deepEqual(QUIZ_MODES, ['set', 'exam', 'drill', 'practical']);
 });
 
 test('cleaning drops anything that could produce NaN in the mastery bars', () => {

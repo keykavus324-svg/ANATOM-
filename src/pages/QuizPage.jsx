@@ -6,7 +6,8 @@ import { localizedNote } from '../content/localizedContent.js';
 import { notes } from '../data/data.js';
 import { buildAttempt, gradeAttempt, gradeBySet, isAnswerCorrect, answerText, correctText, questionType, formatClock } from '../data/quiz.js';
 import { makeAttemptRecord, overallMastery, coverage, streakDays, weakTopics, weakSets, unstartedSets, setMastery, recentTrend, totals as historyTotals } from '../data/quizProgress.js';
-import { QuizFigure, QuestionInput, ScoreRing, MeterBars, blankAnswerFor, figureSrc } from '../components/QuizQuestion.jsx';
+import { QuizFigure, QuestionInput, ScoreRing, MeterBars, blankAnswerFor, figureSrc, HardMarkButton } from '../components/QuizQuestion.jsx';
+import { useReviewQueue } from '../hooks/useReviewQueue.js';
 import '../styles/quiz.css';
 import { useI18n, useLocalizedContent } from '../i18n.jsx';
 
@@ -122,6 +123,7 @@ function ExamBand({ onExam, history }) {
 
 function QuizViewer({ set, onBack, saved, onSave, studied, onStudied, onLesson, onExam, history, record }) {
   const { tr, lang } = useI18n();
+  const { queue: reviewQueue, record: reviewRecord } = useReviewQueue();
   const bank = useMemo(() => quizQuestionsIn(lang, set.id), [lang, set.id]);
   const [phase, setPhase] = useState('intro');
   const [session, setSession] = useState(null);
@@ -156,6 +158,10 @@ function QuizViewer({ set, onBack, saved, onSave, studied, onStudied, onLesson, 
     if (answer === undefined || checked) return;
     setChecked(true);
     setAnswers(before => ({ ...before, [current.id]: answer }));
+    // Aralıklı tekrar: yanlış bir sonraki gün, kuyruktaki doğru bir basamak yukarı.
+    const reviewId = `quiz:${set.id}:${current.id}`;
+    if (isAnswerCorrect(current, answer)) { if (Object.hasOwn(reviewQueue, reviewId)) reviewRecord(reviewId, 'good'); }
+    else reviewRecord(reviewId, 'again');
   };
   const next = () => {
     if (index < questions.length - 1) {
@@ -215,7 +221,10 @@ function QuizViewer({ set, onBack, saved, onSave, studied, onStudied, onLesson, 
           {questionType(current) === 'multi' && !isAnswerCorrect(current, answer) && answer?.length > 0 && <p className="quiz-feedback-extra">{tr('Senin seçimlerin:')} {answerText(current, answer, ' · ')}</p>}
           {questionType(current) === 'order' && !isAnswerCorrect(current, answer) && Array.isArray(answer) && <p className="quiz-feedback-extra">{tr('Senin sıran:')} {answerText(current, answer, ' → ')}</p>}
           <p>{current.why}</p>
-          <button className="quiz-primary" onClick={next}>{index < questions.length - 1 ? tr('Sonraki soru') : tr('Sonuçları gör')} <ArrowRight size={15}/></button>
+          <div className="quiz-feedback-actions">
+            <HardMarkButton id={`quiz:${set.id}:${current.id}`} queue={reviewQueue} record={reviewRecord}/>
+            <button className="quiz-primary" onClick={next}>{index < questions.length - 1 ? tr('Sonraki soru') : tr('Sonuçları gör')} <ArrowRight size={15}/></button>
+          </div>
         </div>}
       </div>}
       {phase === 'results' && result && <div className="quiz-results">

@@ -432,3 +432,14 @@
 .quiz-native-band .home-quiz-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 /* The Alt+arrow hint is meaningless on touch screens. */
 @media(max-width:700px){.exam-keyboard-hint{display:none}}
+
+/* --- "Zorlandım" işareti ve pratik kâğıt eklentileri --- */
+.quiz-hard-mark { display: inline-flex; align-items: center; gap: 7px; margin-top: 10px; padding: 7px 12px; border: 1px solid #d8b28f; border-radius: 9px; background: #faf3ec; color: #a2635d; font: 600 11.5px/1 Inter, sans-serif; transition: background .15s, color .15s, border-color .15s; }
+.quiz-hard-mark:hover { border-color: #a2635d; }
+.quiz-hard-mark.is-set { background: #a2635d; border-color: #a2635d; color: #f6ece7; }
+.quiz-feedback-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+.quiz-feedback-actions .quiz-hard-mark { margin-top: 0; }
+.quiz-review .quiz-hard-mark { margin-top: 8px; }
+.exam-scope-hint { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; padding: 10px 13px; border: 1px dashed #d8d2c2; border-radius: 10px; background: #faf3ec; color: #a2635d; font: 500 12px/1.5 Inter, sans-serif; }
+.exam-scope-hint svg { flex-shrink: 0; }
+.exam-pool-topic { font: 500 12px/1.3 Inter, sans-serif; color: #6d7465; }

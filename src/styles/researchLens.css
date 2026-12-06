@@ -627,3 +627,10 @@ html[dir='rtl'] .lens-figure .lens-plate img {
 .lens-literature [role='status'] {
   font-size: 12px;
 }
+
+/* --- Mercek → quiz / kesit derin bağlantıları --- */
+.lens-next { margin-top: 18px; padding-top: 14px; border-top: 1px dashed #e2ded1; display: grid; gap: 8px; }
+.lens-next small { font: 700 10px/1 Inter, sans-serif; letter-spacing: .14em; color: #a2635d; text-transform: uppercase; }
+.lens-next-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.lens-next-actions a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #d8d2c2; border-radius: 999px; background: #fffefa; color: #5f6653; font: 600 12px/1 Inter, sans-serif; transition: background .15s, color .15s, border-color .15s; }
+.lens-next-actions a:hover { border-color: #a2635d; color: #a2635d; background: #f6ece7; }
