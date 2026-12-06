@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { PHRASES, DICTIONARIES, translate } from '../src/i18nPhrases.js';
-import { LANGUAGES, DEFAULT_LANGUAGE, languageMeta } from '../src/i18nMeta.js';
+import { PHRASES, DICTIONARIES, translate } from '../src/data/i18nPhrases.js';
+import { LANGUAGES, DEFAULT_LANGUAGE, languageMeta } from '../src/data/i18nMeta.js';
 import { noteTranslations, localizedNote } from '../src/content/localizedContent.js';
-import { notes } from '../src/data.js';
+import { notes } from '../src/data/data.js';
 
 test('three interface languages are offered with the right document direction', () => {
   assert.deepEqual(LANGUAGES.map(l => l.code), ['tr', 'en', 'ar']);

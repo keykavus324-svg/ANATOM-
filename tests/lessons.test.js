@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { notes } from '../src/data.js';
-import { lessons, readingMinutes } from '../src/lessons.js';
+import { notes } from '../src/data/data.js';
+import { lessons, readingMinutes } from '../src/data/lessons.js';
 import { routeFromHash, pageHash, lessonHash } from '../src/routing.js';
 
 test('each of the 12 source PDFs has a structured web study note', () => {
@@ -119,6 +119,6 @@ test('corrected teaching distinctions are explicit and legacy dump UI is absent'
   assert.match(JSON.stringify(lessons[8]),/eski dil tat haritası bu nedenle doğru bir model değildir/);
   assert.match(JSON.stringify(lessons[9]),/31 omurilik segmenti/);
   assert.match(JSON.stringify(lessons[10]),/Görünümü cinsel ilişki yaşanıp yaşanmadığını göstermez/i);
-  const ui=readFileSync(new URL('../src/LessonPage.jsx',import.meta.url),'utf8');
+  const ui=readFileSync(new URL('../src/pages/LessonPage.jsx',import.meta.url),'utf8');
   assert.doesNotMatch(ui,/FullCourseContent|edition-switch|Kaynağın tamamı|Hızlı tekrar/);
 });

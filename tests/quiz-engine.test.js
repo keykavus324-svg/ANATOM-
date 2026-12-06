@@ -5,7 +5,7 @@ import {
   QUESTION_TYPES, questionType, shuffle, buildAttempt, buildQuestion, pickBalanced,
   isAnswerCorrect, isAnswered, answerText, correctText, gradeAttempt, gradeBySet,
   examSeconds, formatClock, EXAM_LENGTHS,
-} from '../src/quiz.js';
+} from '../src/data/quiz.js';
 
 const all = Object.values(quizQuestions).flat();
 const byType = type => all.filter(q => questionType(q) === type);

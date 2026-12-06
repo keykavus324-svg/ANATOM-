@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { notes, categories, normalize, filterNotes } from '../src/data.js';
+import { notes, categories, normalize, filterNotes } from '../src/data/data.js';
 
 test('all 12 verified Drive documents have unique IDs and complete metadata', () => {
   assert.equal(notes.length, 12);

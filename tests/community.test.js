@@ -12,6 +12,7 @@ import {
   readBoard,
   relativeAgeParts,
   removePost,
+  sameBoard,
   sortPosts,
   toggleLike,
   welcomePost,
@@ -133,4 +134,17 @@ test('relative ages and display initials follow Turkish spelling', () => {
   assert.equal(initialsOf('Elif Yılmaz'), 'EY');
   assert.equal(initialsOf('  '), '·');
   assert.match(createUid(), /^p-/);
+});
+
+test('sameBoard ignores refresh noise so polling does not redraw an unchanged board', () => {
+  const a = [welcomePost(1_000), { ...welcomePost(2_000), id: 'p-2', likes: 3, comments: [{ id: 'c1', author: 'K', body: 'x', createdAt: 5 }, { id: 'c2', author: 'L', body: 'y', createdAt: 6 }] }];
+  // Same content, different array order and comment order: no change.
+  const b = [a[1], a[0]].map(post => ({ ...post, comments: [...post.comments].reverse() }));
+  assert.equal(sameBoard(a, b), true);
+  assert.equal(sameBoard(a, a), true);
+  // A new like, a new comment or a new post is a real change.
+  assert.equal(sameBoard(a, [{ ...a[1], likes: 4 }, a[0]]), false);
+  assert.equal(sameBoard(a, [{ ...a[1], comments: [...a[1].comments, { id: 'c3', author: 'M', body: 'z', createdAt: 7 }] }, a[0]]), false);
+  assert.equal(sameBoard(a, [a[1]]), false);
+  assert.equal(sameBoard(a, 'garbage'), false);
 });

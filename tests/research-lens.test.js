@@ -9,9 +9,9 @@ import {
   exportDossier,
   readResearchQuery,
   researchHash,
-} from '../src/researchLens.js';
-import { notes } from '../src/data.js';
-import { lessons } from '../src/lessons.js';
+} from '../src/data/researchLens.js';
+import { notes } from '../src/data/data.js';
+import { lessons } from '../src/data/lessons.js';
 import { loadTranslationPack } from '../src/content/packs/index.js';
 import { routeFromHash } from '../src/routing.js';
 const index = buildResearchIndex('tr', notes);
@@ -78,7 +78,7 @@ test('reproducible URLs and exported dossier preserve section, attribution, page
 });
 
 test('publication records keep source links and RIS metadata separate from course citations', async()=>{
-  const {parsePaper,papersRIS}=await import('../src/literature.js');
+  const {parsePaper,papersRIS}=await import('../src/data/literature.js');
   const p=parsePaper({source:'MED',id:'123',title:'Fixture paper',authorList:{author:[{fullName:'Sample J'}]},doi:'10.0000/example',pubYear:'2001',journalInfo:{journal:{title:'Fixture journal'}}});
   assert.equal(parsePaper({title:'Invalid ID',source:'MED',id:'..'}),null);
   assert.deepEqual(readDossier(JSON.stringify([p])),[p]);const ris=papersRIS([p]);for(const tag of ['TY  - JOUR','AU  - Sample J','PY  - 2001','UR  - https://europepmc.org/article/MED/123','ER  - '])assert.ok(ris.includes(tag));

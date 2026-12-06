@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { PROFILE_URL, INSTRUCTOR_PHOTO_URL } from '../data';
+import { PROFILE_URL, INSTRUCTOR_PHOTO_URL } from '../data/data.js';
 import { useI18n } from '../i18n.jsx';
 
 export default function InstructorPortrait() {

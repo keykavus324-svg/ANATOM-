@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { examTeaching, examSources, teachingForLesson, teachingForSection } from '../src/content/exam/index.js';
 import { examVisuals } from '../src/content/exam/visuals.js';
-import { lessons, lessonWords } from '../src/lessons.js';
+import { lessons, lessonWords } from '../src/data/lessons.js';
 
 test('42 authored explanations attach to real lesson sections with substantive prose, comparisons and rationales', () => {
   assert.equal(examTeaching.length, 42);

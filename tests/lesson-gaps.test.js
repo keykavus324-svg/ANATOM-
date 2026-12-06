@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lessons } from '../src/lessons.js';
+import { lessons } from '../src/data/lessons.js';
 import { studyGuides } from '../src/content/studyGuides.js';
 import { lessonIn, guideIn } from '../src/content/lessonI18n.js';
 import { lessonGaps } from '../src/content/lessons/i18n/gaps/index.js';

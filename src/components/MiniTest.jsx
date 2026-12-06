@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ClipboardCheck, RotateCcw, Check, X } from 'lucide-react';
-import { lessons } from '../lessons';
+import { lessons } from '../data/lessons.js';
 import { diagramIn } from '../content/diagramI18n.js';
 import { termsIn } from '../content/terminology.js';
 import { useI18n } from '../i18n.jsx';

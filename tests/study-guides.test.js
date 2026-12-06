@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { studyGuides } from '../src/content/studyGuides.js';
-import { lessons } from '../src/lessons.js';
+import { lessons } from '../src/data/lessons.js';
 test('all 11 anatomy lessons have distinct guided learning and visual practice', () => {
   assert.equal(Object.keys(studyGuides).length, 11);
   for (let n = 1; n <= 11; n++) {

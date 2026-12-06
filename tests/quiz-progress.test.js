@@ -4,10 +4,10 @@ import {
   QUIZ_HISTORY_KEY, HISTORY_LIMIT, QUIZ_MODES, cleanHistory, recordAttempt, attemptAccuracy,
   setScores, setMastery, masteryMap, overallMastery, coverage, topicMastery, weakTopics,
   weakSets, unstartedSets, streakDays, recentTrend, totals, makeAttemptRecord,
-} from '../src/quizProgress.js';
+} from '../src/data/quizProgress.js';
 import { quizSets, quizQuestions } from '../src/content/quizBank.js';
 import { parseExamScope, examHash, routeFromHash } from '../src/routing.js';
-import { buildAttempt, gradeAttempt, gradeBySet } from '../src/quiz.js';
+import { buildAttempt, gradeAttempt, gradeBySet } from '../src/data/quiz.js';
 
 const SET_IDS = quizSets.map(set => set.id);
 const DAY = 86400000;
@@ -29,7 +29,7 @@ const history = cleanHistory([examAttempt, setAttempt]);
 test('the storage contract names the key, the cap and the allowed modes', () => {
   assert.equal(QUIZ_HISTORY_KEY, 'anatomi-quiz-history-v1');
   assert.equal(HISTORY_LIMIT, 80);
-  assert.deepEqual(QUIZ_MODES, ['set', 'exam', 'drill']);
+  assert.deepEqual(QUIZ_MODES, ['set', 'exam', 'drill', 'practical']);
 });
 
 test('cleaning drops anything that could produce NaN in the mastery bars', () => {

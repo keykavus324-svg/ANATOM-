@@ -10,8 +10,8 @@ import {
   recordAnswer,
   dueQuestions,
   gradeSession,
-} from "../src/practice.js";
-import { lessons } from "../src/lessons.js";
+} from "../src/data/practice.js";
+import { lessons } from "../src/data/lessons.js";
 import { diagrams } from "../src/content/diagrams.js";
 import { routeFromHash, pageHash } from "../src/routing.js";
 import { loadTranslationPack } from '../src/content/packs/index.js';

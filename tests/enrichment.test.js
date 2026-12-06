@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lessons, lessonWords } from '../src/lessons.js';
+import { lessons, lessonWords } from '../src/data/lessons.js';
 import { diagrams } from '../src/content/diagrams.js';
 
 test('each clinical chapter has authored explanatory subsections, not source-page embeds', () => {
