@@ -1469,3 +1469,125 @@ test('community board publishes, comments, likes and keeps posts on this device'
   await expect(page.locator('.post-card')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
+
+test('the sidebar clips horizontal overflow, ellipsizes labels and resets focus on navigation', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  // No horizontal scrollbar at the bottom of the rail, even with the full-width
+  // instructor footer that overhangs the padding.
+  expect(await page.evaluate(() => {
+    const sidebar = document.querySelector('.sidebar');
+    // Hidden overflow (no scrollbar) and a nav list whose items truly fit.
+    if (getComputedStyle(sidebar).overflowX !== 'hidden') return false;
+    const nav = sidebar.querySelector('nav');
+    return nav.scrollWidth <= nav.clientWidth + 1;
+  })).toBeTruthy();
+  // Long menu labels ellipsize instead of widening the rail.
+  const label = page.locator('.nav-item', { hasText: 'Sınav Simülasyonu' }).locator('span').first();
+  expect(await label.evaluate(el => `${getComputedStyle(el).textOverflow}/${getComputedStyle(el).overflow}`)).toBe('ellipsis/hidden');
+  // Navigating away must not leave the focus ring on a menu item that no longer
+  // corresponds to the screen.
+  await page.locator('.nav-item', { hasText: 'Ders Kütüphanesi' }).click();
+  await expect(page.locator('.library-section')).toBeVisible();
+  const active = await page.evaluate(() => (document.activeElement?.className || document.activeElement?.tagName || '').toString());
+  expect(active).not.toContain('nav-item');
+  // The library badge count equals the number of rendered cards (count consistency).
+  const badge = await page.locator('.nav-item', { hasText: 'Ders Kütüphanesi' }).locator('.nav-count').innerText();
+  await page.locator('.note-card').first().waitFor();
+  expect(Number(badge)).toBe(await page.locator('.note-card').count());
+  // Study-note progress line uses the same total (no hardcoded 12).
+  const progressText = await page.locator('.study-note p').first().innerText();
+  if (/\d+ \//.test(progressText)) {
+    const total = Number(progressText.split('/')[1].trim().split(' ')[0]);
+    expect(total).toBe(Number(badge));
+  }
+});
+
+test('the term search placeholder stays short enough for the pill input', async ({ page }) => {
+  await page.goto('/');
+  const input = page.locator('.term-search input');
+  await expect(input).toHaveAttribute('placeholder', 'Terim ara: clavicula…');
+  await page.evaluate(() => document.fonts.ready);
+  expect(await input.evaluate(el => el.scrollWidth <= el.clientWidth)).toBeTruthy();
+});
+
+test('the practical paper asks for numbered structures and hides the diagram key', async ({ page }) => {
+  test.setTimeout(90_000);
+  await page.goto('/#/sinav?k=pratik');
+  await expect(page.locator('.exam-setup-head h1')).toBeVisible();
+  await expect(page.locator('.exam-choices button', { hasText: 'Şema pratiği' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.exam-scope-hint')).toContainText('numaralı yapıyı');
+  const poolTotal = await page.locator('.exam-pool-total strong').innerText();
+  expect(Number(poolTotal)).toBeGreaterThanOrEqual(20);
+  // Keep the run short: a 10-question paper.
+  await page.locator('.exam-choices.lengths button', { hasText: '10 soru' }).click();
+  await page.getByRole('button', { name: /Sınava başla/ }).click();
+  await expect(page.locator('.exam-running')).toBeVisible();
+  await expect(page.locator('.quiz-figure img').first()).toBeVisible();
+  // The numbered label key would give the answer away; it stays hidden while running.
+  expect(await page.locator('.quiz-figure-key').count()).toBe(0);
+  await expect(page.locator('.exam-question-head em').first()).toContainText('Şema pratiği');
+  // Answer the whole paper with the first option, then hand it in.
+  const total = await page.locator('.exam-palette-grid button').count();
+  for (let i = 0; i < total; i += 1) {
+    await page.locator('.quiz-options label').first().click();
+    const next = page.getByRole('button', { name: 'Sonraki soru' });
+    if (await next.count()) await next.click();
+  }
+  await page.getByRole('button', { name: /Sınavı bitir/ }).first().click();
+  await expect(page.locator('.exam-results')).toBeVisible();
+  expect(await page.locator('.exam-result-block', { hasText: 'Set set doğruluk' }).count()).toBe(0);
+  await expect(page.locator('.quiz-hard-mark').first()).toBeVisible();
+  const history = JSON.parse(await page.evaluate(() => localStorage.getItem('anatomi-quiz-history-v1') || '[]'));
+  expect(history[0].mode).toBe('practical');
+  // Wrong (or blank) practical questions land in the spaced repetition queue.
+  const queue = JSON.parse(await page.evaluate(() => localStorage.getItem('anatomi-review-queue-v1') || '{}'));
+  const visualIds = Object.keys(queue).filter(id => id.startsWith('visual:'));
+  expect(visualIds.length).toBeGreaterThan(0);
+});
+
+test('the review page surfaces due spaced repetition cards and weekly stats', async ({ page }) => {
+  test.setTimeout(60_000);
+  const d1 = 'Sistemik dolaşımı süren, duvarı en kalın odacık hangisidir?';
+  await page.addInitScript(() => {
+    localStorage.setItem('anatomi-review-queue-v1', JSON.stringify({
+      'quiz:dolasim:d1': { stage: 0, due: Date.now() - 1000 },
+    }));
+    localStorage.setItem('anatomi-favorites', JSON.stringify([
+      { la: 'Clavicula', tr: 'Köprücük kemiği', lesson: 4 },
+    ]));
+  });
+  await page.goto('/#/tekrar');
+  await expect(page.locator('.review-queue-head h2').first()).toContainText('Bugünün tekrar kuyruğu');
+  const card = page.locator('.review-card', { hasText: d1 });
+  await expect(card).toBeVisible();
+  await expect(card).toContainText('Dolaşım sistemi');
+  // The sidebar badge shows the actionable due count.
+  await expect(page.locator('.nav-item', { hasText: 'Tekrar Edilecekler' }).locator('.nav-count')).toHaveText('1');
+  // "I knew it" advances the card one ladder step (1 → 3 days) and empties today.
+  await card.getByRole('button', { name: 'Biliyordum' }).click();
+  await expect(page.locator('.review-card')).toHaveCount(0);
+  const queue = JSON.parse(await page.evaluate(() => localStorage.getItem('anatomi-review-queue-v1')));
+  expect(queue['quiz:dolasim:d1'].stage).toBe(1);
+  // Ladder step after the first recall: three days out.
+  expect(queue['quiz:dolasim:d1'].due).toBeGreaterThan(Date.now() + 2 * 86400000);
+  expect(queue['quiz:dolasim:d1'].due).toBeLessThan(Date.now() + 4 * 86400000);
+  await expect(page.locator('.review-stats')).toContainText('Bu haftanın özeti');
+  await expect(page.locator('.review-week .review-day').first()).toBeVisible();
+  // Starred terms can enter the queue with the "struggled" mark.
+  await page.locator('.review-terms').getByRole('button', { name: 'Zorlandım', exact: true }).first().click();
+  const queueAfterTerm = JSON.parse(await page.evaluate(() => localStorage.getItem('anatomi-review-queue-v1')));
+  expect(Object.keys(queueAfterTerm).some(id => id.startsWith('term:'))).toBeTruthy();
+});
+
+test('research lens links the matched diagram to its quiz set and the section lab', async ({ page }) => {
+  await page.goto('/#/mercek?q=radius');
+  await expect(page.locator('.lens-figure.interactive')).toBeVisible();
+  const next = page.locator('.lens-next');
+  await expect(next).toContainText('Bu konuyu pekiştir');
+  await expect(next.locator('a', { hasText: 'quizini çöz' })).toHaveAttribute('href', '#/quizler/ekstremite');
+  await expect(next.locator('a', { hasText: 'Kesit Laboratuvarı' })).toHaveAttribute('href', '#/kesit/v1');
+  // The deep link really routes to the quiz set in one click.
+  await next.locator('a', { hasText: 'quizini çöz' }).click();
+  await expect(page.locator('.quiz-detail-heading h1')).toContainText('ekstremite');
+});
