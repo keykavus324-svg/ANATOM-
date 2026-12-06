@@ -1,16 +1,16 @@
 // Original, authored web explanations — not extracted slide text.
-import lesson0 from './content/lessons/0.js';
-import lesson1 from './content/lessons/1.js';
-import lesson2 from './content/lessons/2.js';
-import lesson3 from './content/lessons/3.js';
-import lesson4 from './content/lessons/4.js';
-import lesson5 from './content/lessons/5.js';
-import lesson6 from './content/lessons/6.js';
-import lesson7 from './content/lessons/7.js';
-import lesson8 from './content/lessons/8.js';
-import lesson9 from './content/lessons/9.js';
-import lesson10 from './content/lessons/10.js';
-import lesson11 from './content/lessons/11.js';
+import lesson0 from '../content/lessons/0.js';
+import lesson1 from '../content/lessons/1.js';
+import lesson2 from '../content/lessons/2.js';
+import lesson3 from '../content/lessons/3.js';
+import lesson4 from '../content/lessons/4.js';
+import lesson5 from '../content/lessons/5.js';
+import lesson6 from '../content/lessons/6.js';
+import lesson7 from '../content/lessons/7.js';
+import lesson8 from '../content/lessons/8.js';
+import lesson9 from '../content/lessons/9.js';
+import lesson10 from '../content/lessons/10.js';
+import lesson11 from '../content/lessons/11.js';
 
 export const lessons = {
   0: lesson0,
@@ -27,9 +27,9 @@ export const lessons = {
   11: lesson11,
 };
 
-import { diagrams } from './content/diagrams.js';
-import { teachingForLesson } from './content/exam/index.js';
-import { examVisuals } from './content/exam/visuals.js';
+import { diagrams } from '../content/diagrams.js';
+import { teachingForLesson } from '../content/exam/index.js';
+import { examVisuals } from '../content/exam/visuals.js';
 
 // Count the visible instructional material, including nested prose and figure keys.
 // Navigation, review answers and repeated UI labels are deliberately excluded.

@@ -5,7 +5,7 @@ import {
   drivePreviewUrl, driveViewUrl, VIDEO_FOLDER_ID, FEATURED_VIDEO_ID,
 } from '../src/content/videos.js';
 import { lessonVideoIn } from '../src/content/videoI18n.js';
-import { notes } from '../src/data.js';
+import { notes } from '../src/data/data.js';
 import { localizedNote } from '../src/content/localizedContent.js';
 
 test('every published course lesson has exactly one video entry', () => {

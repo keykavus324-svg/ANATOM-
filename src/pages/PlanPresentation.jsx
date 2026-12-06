@@ -6,10 +6,10 @@ import {
   Presentation,
   ArrowUpRight,
 } from 'lucide-react';
-import { useI18n } from './i18n';
-import { lessons } from './lessons';
-import { lessonIn } from './content/lessonI18n';
-import { lessonHash } from './routing';
+import { useI18n } from '../i18n.jsx';
+import { lessons } from '../data/lessons.js';
+import { lessonIn } from '../content/lessonI18n';
+import { lessonHash } from '../routing.js';
 
 export default function PlanPresentation({ plan, topics, onClose }) {
   const { tr, lang, isRtl } = useI18n();

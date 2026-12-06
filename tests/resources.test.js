@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { arabicNote, arabicNotePreviewUrl, arabicNoteViewUrl, openResources } from '../src/resources.js';
+import { arabicNote, arabicNotePreviewUrl, arabicNoteViewUrl, openResources } from '../src/data/resources.js';
 
 test('the Arabic lecture note points at the exact shared Drive file', () => {
   assert.equal(arabicNote.id, '1syfu-piLHAh3dPNlnqRuB2q3GfmURTu6');

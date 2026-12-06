@@ -9,10 +9,10 @@ import {
   ClipboardCheck,
   Trash2,
 } from "lucide-react";
-import { notes } from "./data";
-import { localizedNote } from "./content/localizedContent.js";
-import { translate } from "./i18nPhrases.js";
-import { diagramIn } from "./content/diagramI18n.js";
+import { notes } from "../data/data.js";
+import { localizedNote } from "../content/localizedContent.js";
+import { translate } from "../data/i18nPhrases.js";
+import { diagramIn } from "../content/diagramI18n.js";
 import {
   practiceBank,
   questionById,
@@ -22,9 +22,9 @@ import {
   dueQuestionsIn,
   gradeSession,
   PRACTICE_KEY,
-} from "./practice";
-import "./practice.css";
-import { useI18n } from "./i18n.jsx";
+} from "../data/practice.js";
+import "../styles/practice.css";
+import { useI18n } from "../i18n.jsx";
 const titleFor = (n, lang) => {
   const note = notes.find((item) => item.number === n);
   if (!note) return `${translate(lang, "Ders")} ${n}`;

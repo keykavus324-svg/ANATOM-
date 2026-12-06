@@ -4,12 +4,12 @@ import {
   sectionHash,
   sourceURL,
   coordText,
-} from './sectionSpace.js';
-import { validPaper, paperUrl } from './literature.js';
-import { normalize } from './data.js';
-import { lessons } from './lessons.js';
-import { lessonIn } from './content/lessonI18n.js';
-import { diagramIn } from './content/diagramI18n.js';
+} from '../data/sectionSpace.js';
+import { validPaper, paperUrl } from '../data/literature.js';
+import { normalize } from '../data/data.js';
+import { lessons } from '../data/lessons.js';
+import { lessonIn } from '../content/lessonI18n.js';
+import { diagramIn } from '../content/diagramI18n.js';
 
 export const dossierKey = 'anatomi-research-dossier-v1';
 export const fold = (value) =>

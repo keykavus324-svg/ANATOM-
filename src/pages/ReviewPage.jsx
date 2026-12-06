@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowRight, Star, StarOff } from 'lucide-react';
-import { useFavorites } from './useFavorites.js';
-import { useI18n } from './i18n.jsx';
+import { useFavorites } from '../hooks/useFavorites.js';
+import { useI18n } from '../i18n.jsx';
 
 // Yıldızlanan terimlerin toplandığı yerel tekrar listesi (localStorage).
 export default function ReviewPage({ onLesson }) {

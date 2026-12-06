@@ -583,7 +583,7 @@ test('added long-form tables, quizzes and visual navigation work at 320px and la
 });
 
 const choosePracticeAnswer = async (page, correct = true) => {
-  const {questionBank} = await import('../src/practice.js');
+  const {questionBank} = await import('../src/data/practice.js');
   const text = await page.locator('.practice-session h2').innerText();
   const topic = await page.locator('.practice-topic').innerText();
   const question = questionBank.find(q => q.q === text && topic.endsWith(q.topic));

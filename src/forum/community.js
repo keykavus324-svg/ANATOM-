@@ -4,7 +4,7 @@
 // veya bulut eşitlemesi yoktur (site mimarisinin geri kalanıyla aynı ilke).
 // Bu modül saf işlevler içerir: React kancaları useCommunity.js içindedir ve
 // node --test senaryoları bu dosyayı doğrudan çağırabilir.
-import { normalize } from '../data.js';
+import { normalize } from '../data/data.js';
 
 export const COMMUNITY_STORAGE_KEY = 'anatomi-topluluk';
 export const COMMUNITY_PROFILE_KEY = 'anatomi-topluluk-profil';

@@ -1,9 +1,9 @@
-import { lessons } from "./lessons.js";
-import { diagrams } from "./content/diagrams.js";
-import { teachingForLesson } from "./content/exam/index.js";
-import { teachingIn } from "./content/lessonI18n.js";
-import { diagramIn } from "./content/diagramI18n.js";
-import { translate } from "./i18nPhrases.js";
+import { lessons } from "../data/lessons.js";
+import { diagrams } from "../content/diagrams.js";
+import { teachingForLesson } from "../content/exam/index.js";
+import { teachingIn } from "../content/lessonI18n.js";
+import { diagramIn } from "../content/diagramI18n.js";
+import { translate } from "../data/i18nPhrases.js";
 
 // The practice bank is generated from the exam teaching and the diagrams, so it
 // follows the language of every other piece of content instead of carrying its

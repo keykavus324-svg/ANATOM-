@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowDown, ArrowUp, Check, X } from 'lucide-react';
 import { quizDiagrams } from '../content/quizDiagrams';
 import { quizFigureIn } from '../content/quizI18n.js';
-import { questionType } from '../quiz.js';
+import { questionType } from '../data/quiz.js';
 import { useI18n } from '../i18n.jsx';
 
 // Shared question furniture for the native quizzes and the exam simulator: the

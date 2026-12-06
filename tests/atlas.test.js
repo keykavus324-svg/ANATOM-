@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
-import { ATLAS_SOURCE, atlasUrl } from '../src/atlas.js';
+import { ATLAS_SOURCE, atlasUrl } from '../src/data/atlas.js';
 import { pageHash, routeFromHash } from '../src/routing.js';
 
 test('the atlas page embeds the author’s TUĞRUL ATLAS', () => {

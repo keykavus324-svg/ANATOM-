@@ -4,8 +4,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { quizSets, quizQuestions, quizCategories } from '../src/content/quizBank.js';
 import { quizDiagrams } from '../src/content/quizDiagrams.js';
 import { diagrams } from '../src/content/diagrams.js';
-import { notes, categories } from '../src/data.js';
-import { QUESTION_TYPES, shuffle, buildAttempt, gradeAttempt } from '../src/quiz.js';
+import { notes, categories } from '../src/data/data.js';
+import { QUESTION_TYPES, shuffle, buildAttempt, gradeAttempt } from '../src/data/quiz.js';
 import { routeFromHash, pageHash, quizHash } from '../src/routing.js';
 
 const all = Object.values(quizQuestions).flat();

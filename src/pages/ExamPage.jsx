@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Brain, CheckCircle2, ClipboardCheck, Clock3, ListChecks, RotateCcw, ShieldCheck, Timer, X } from 'lucide-react';
-import { quizSetsIn, quizQuestionsIn, findQuizSetIn } from './content/quizI18n.js';
-import { localizedNote } from './content/localizedContent.js';
-import { notes } from './data';
-import { buildAttempt, gradeAttempt, gradeBySet, isAnswerCorrect, isAnswered, answerText, correctText, questionType, pickBalanced, examSeconds, formatClock, EXAM_LENGTHS } from './quiz';
-import { makeAttemptRecord, weakTopics, weakSets, setMastery } from './quizProgress';
-import { QuizFigure, QuestionInput, ScoreRing, MeterBars, blankAnswerFor } from './components/QuizQuestion.jsx';
-import './quiz.css';
-import { useI18n } from './i18n.jsx';
+import { quizSetsIn, quizQuestionsIn, findQuizSetIn } from '../content/quizI18n.js';
+import { localizedNote } from '../content/localizedContent.js';
+import { notes } from '../data/data.js';
+import { buildAttempt, gradeAttempt, gradeBySet, isAnswerCorrect, isAnswered, answerText, correctText, questionType, pickBalanced, examSeconds, formatClock, EXAM_LENGTHS } from '../data/quiz.js';
+import { makeAttemptRecord, weakTopics, weakSets, setMastery } from '../data/quizProgress.js';
+import { QuizFigure, QuestionInput, ScoreRing, MeterBars, blankAnswerFor } from '../components/QuizQuestion.jsx';
+import '../styles/quiz.css';
+import { useI18n } from '../i18n.jsx';
 
 // Exam simulator: a timed, mixed paper drawn from the same local bank as the
 // quizzes. Answers are not revealed while the paper runs; the report at the end

@@ -17,8 +17,8 @@ import {
   FileText,
   X,
 } from 'lucide-react';
-import { useI18n } from './i18n';
-import { notes as originals } from './data';
+import { useI18n } from '../i18n.jsx';
+import { notes as originals } from '../data/data.js';
 import {
   buildResearchIndex,
   findPassages,
@@ -30,12 +30,12 @@ import {
   exportDossier,
   dossierKey,
   readDossier,
-} from './researchLens';
-import { diagramPins } from './content/diagramPins';
-import './researchLens.css';
+} from '../data/researchLens.js';
+import { diagramPins } from '../content/diagramPins';
+import '../styles/researchLens.css';
 import LiteratureSearch from './LiteratureSearch';
-import { paperUrl, papersRIS } from './literature';
-import { sectionHash, sourceURL } from './sectionSpace';
+import { paperUrl, papersRIS } from '../data/literature.js';
+import { sectionHash, sourceURL } from '../data/sectionSpace.js';
 import DossierPresentation from './DossierPresentation';
 
 const subscribe = (f) => {

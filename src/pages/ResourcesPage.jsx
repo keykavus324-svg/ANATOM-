@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BookOpen, ExternalLink, FileText, Languages, RotateCcw, ShieldCheck, X } from 'lucide-react';
-import { useI18n } from './i18n.jsx';
-import { arabicNote, arabicNotePreviewUrl, arabicNoteViewUrl, licenceIn, openResources } from './resources.js';
-import { DRIVE_URL } from './data.js';
-import './resources.css';
+import { useI18n } from '../i18n.jsx';
+import { arabicNote, arabicNotePreviewUrl, arabicNoteViewUrl, licenceIn, openResources } from '../data/resources.js';
+import { DRIVE_URL } from '../data/data.js';
+import '../styles/resources.css';
 
 function NoteViewer({ note, onClose }) {
   const { lang, tr } = useI18n();

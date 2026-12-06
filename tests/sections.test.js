@@ -14,9 +14,9 @@ import {
   readSection,
   volumeId,
   validPoint,
-} from '../src/sectionSpace.js';
+} from '../src/data/sectionSpace.js';
 import { routeFromHash } from '../src/routing.js';
-import { readDossier, exportDossier } from '../src/researchLens.js';
+import { readDossier, exportDossier } from '../src/data/researchLens.js';
 test('all three views and display picks select the same underlying voxel, including edges', () => {
   const data = readFileSync(
     new URL(`../public/sections/${volumeId}.u8`, import.meta.url),
@@ -77,7 +77,7 @@ test('MRI dossier records export reproducible coordinates and actual template so
 });
 
 test('exercise links preserve a bounded teacher prompt and tolerate only supported radii', async () => {
-  const { readExercise, exerciseHash } = await import('../src/sectionSpace.js');
+  const { readExercise, exerciseHash } = await import('../src/data/sectionSpace.js');
   const p = [59, 58, 44],
     prompt = 'Sağ yarıkürede A & B?';
   const url = exerciseHash(p, prompt, 6);

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ArrowUpRight, GraduationCap } from 'lucide-react';
-import { useI18n } from './i18n';
-import { distance, exerciseHash, radii, world } from './sectionSpace';
+import { useI18n } from '../i18n.jsx';
+import { distance, exerciseHash, radii, world } from '../data/sectionSpace.js';
 export function ExerciseBuilder({ point, ready }) {
   const { tr } = useI18n();
   const [prompt, P] = useState(''),

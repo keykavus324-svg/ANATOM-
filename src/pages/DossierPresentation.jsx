@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, X, Presentation } from 'lucide-react';
 import SectionViews from './SectionViews';
-import { useI18n } from './i18n';
+import { useI18n } from '../i18n.jsx';
 
 // A slide is always a selected passage, never a generated summary of its source.
 export default function DossierPresentation({

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Compass, Info, Layers, Loader, Maximize2, Minimize2, MousePointerClick, RefreshCw, Rotate3d, ShieldCheck, Sparkles, TriangleAlert } from 'lucide-react';
-import { ATLAS_SOURCE } from './atlas';
-import { useI18n } from './i18n.jsx';
-import './atlas.css';
+import { ATLAS_SOURCE } from '../data/atlas.js';
+import { useI18n } from '../i18n.jsx';
+import '../styles/atlas.css';
 
 const SLOW_LOAD_MS = 12000;
 

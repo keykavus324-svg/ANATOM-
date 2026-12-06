@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, BookOpen, Search, Plus, Check } from 'lucide-react';
-import { parsePaper, paperUrl } from './literature';
-import { useI18n } from './i18n';
+import { parsePaper, paperUrl } from '../data/literature.js';
+import { useI18n } from '../i18n.jsx';
 
 export default function LiteratureSearch({ initial, clips, toggle }) {
   const { tr } = useI18n();

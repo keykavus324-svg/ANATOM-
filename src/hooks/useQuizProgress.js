@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { QUIZ_HISTORY_KEY, cleanHistory, recordAttempt } from './quizProgress.js';
+import { QUIZ_HISTORY_KEY, cleanHistory, recordAttempt } from '../data/quizProgress.js';
 
 // Device-local attempt history for the quiz section. Storage is optional: when the
 // browser blocks it the hook keeps working in memory and reports `storageError`,

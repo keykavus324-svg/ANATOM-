@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Bookmark, BookOpen, Brain, CheckCircle2, ClipboardCheck, Eye, Flame, Heart, Layers, ListChecks, Maximize2, RotateCcw, Search, ShieldCheck, Sparkles, Timer, Trash2, TrendingUp, X } from 'lucide-react';
-import { quizQuestions, quizCategories } from './content/quizBank';
-import { quizSetsIn, quizQuestionsIn, findQuizSetIn } from './content/quizI18n.js';
-import { localizedNote } from './content/localizedContent.js';
-import { notes } from './data';
-import { buildAttempt, gradeAttempt, gradeBySet, isAnswerCorrect, answerText, correctText, questionType, formatClock } from './quiz';
-import { makeAttemptRecord, overallMastery, coverage, streakDays, weakTopics, weakSets, unstartedSets, setMastery, recentTrend, totals as historyTotals } from './quizProgress';
-import { QuizFigure, QuestionInput, ScoreRing, MeterBars, blankAnswerFor, figureSrc } from './components/QuizQuestion.jsx';
-import './quiz.css';
-import { useI18n, useLocalizedContent } from './i18n.jsx';
+import { quizQuestions, quizCategories } from '../content/quizBank';
+import { quizSetsIn, quizQuestionsIn, findQuizSetIn } from '../content/quizI18n.js';
+import { localizedNote } from '../content/localizedContent.js';
+import { notes } from '../data/data.js';
+import { buildAttempt, gradeAttempt, gradeBySet, isAnswerCorrect, answerText, correctText, questionType, formatClock } from '../data/quiz.js';
+import { makeAttemptRecord, overallMastery, coverage, streakDays, weakTopics, weakSets, unstartedSets, setMastery, recentTrend, totals as historyTotals } from '../data/quizProgress.js';
+import { QuizFigure, QuestionInput, ScoreRing, MeterBars, blankAnswerFor, figureSrc } from '../components/QuizQuestion.jsx';
+import '../styles/quiz.css';
+import { useI18n, useLocalizedContent } from '../i18n.jsx';
 
 const icons = { temel: BookOpen, hareket: Layers, eklem: Maximize2, ekstremite: ListChecks, iskelet: Layers, kas: Layers, dolasim: Heart, sindirim: Sparkles, sinir: Brain, urogenital: Eye, solunum: Layers, duyu: Eye };
 const TOTAL = Object.values(quizQuestions).reduce((sum, list) => sum + list.length, 0);

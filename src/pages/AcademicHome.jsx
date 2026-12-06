@@ -8,7 +8,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
-import { useI18n } from './i18n';
+import { useI18n } from '../i18n.jsx';
 
 const modules = [
   ['library', 'Ders Kütüphanesi', 'Konu anlatımları ve özgün notlar'],

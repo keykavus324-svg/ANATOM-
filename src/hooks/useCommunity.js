@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import * as store from './forum/community.js';
-import { isRemoteConfigured } from './forum/config.js';
-import * as remote from './forum/remote.js';
+import * as store from '../forum/community.js';
+import { isRemoteConfigured } from '../forum/config.js';
+import * as remote from '../forum/remote.js';
 
 // Supabase yapılandırılıysa pano herkese açık bir tablodur; yoksa siteyi kuran
 // ilke bozulmadan yalnız cihazda tutulan pano kullanılır.

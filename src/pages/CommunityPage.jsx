@@ -16,9 +16,9 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { useI18n, useLocalizedContent } from './i18n.jsx';
-import { useCommunity } from './useCommunity.js';
-import { getActorId } from './forum/remote.js';
+import { useI18n, useLocalizedContent } from '../i18n.jsx';
+import { useCommunity } from '../hooks/useCommunity.js';
+import { getActorId } from '../forum/remote.js';
 import {
   COMMUNITY_MAX_BODY,
   COMMUNITY_TAGS,
@@ -29,9 +29,9 @@ import {
   initialsOf,
   relativeAgeParts,
   sortPosts,
-} from './forum/community.js';
-import { notes } from './data.js';
-import './community.css';
+} from '../forum/community.js';
+import { notes } from '../data/data.js';
+import '../styles/community.css';
 
 const RELATIVE_KEYS = {
   minute: '{n} dakika önce',

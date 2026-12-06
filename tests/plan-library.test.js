@@ -7,7 +7,7 @@ import {
   deletePlan,
   LEGACY_PLAN_KEY,
   PLAN_LIBRARY_KEY,
-} from '../src/planLibrary.js';
+} from '../src/data/planLibrary.js';
 const notes = [{ id: 'brain' }, { id: 'heart' }];
 function memory() {
   const data = new Map();

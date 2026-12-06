@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useI18n } from './i18n';
+import { useI18n } from '../i18n.jsx';
 import {
   volumeId,
   volumeShape,
@@ -8,8 +8,8 @@ import {
   project,
   pick,
   world,
-} from './sectionSpace';
-import './sectionLab.css';
+} from '../data/sectionSpace.js';
+import '../styles/sectionLab.css';
 
 let pending;
 function getVolume() {

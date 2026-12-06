@@ -4,10 +4,10 @@ import {
   QUIZ_HISTORY_KEY, HISTORY_LIMIT, QUIZ_MODES, cleanHistory, recordAttempt, attemptAccuracy,
   setScores, setMastery, masteryMap, overallMastery, coverage, topicMastery, weakTopics,
   weakSets, unstartedSets, streakDays, recentTrend, totals, makeAttemptRecord,
-} from '../src/quizProgress.js';
+} from '../src/data/quizProgress.js';
 import { quizSets, quizQuestions } from '../src/content/quizBank.js';
 import { parseExamScope, examHash, routeFromHash } from '../src/routing.js';
-import { buildAttempt, gradeAttempt, gradeBySet } from '../src/quiz.js';
+import { buildAttempt, gradeAttempt, gradeBySet } from '../src/data/quiz.js';
 
 const SET_IDS = quizSets.map(set => set.id);
 const DAY = 86400000;

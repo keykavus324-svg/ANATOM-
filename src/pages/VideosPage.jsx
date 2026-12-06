@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, CheckCircle2, Clock3, ExternalLink, FolderOpen, Play, Sparkles, X } from 'lucide-react';
-import { notes } from './data';
-import { lessons } from './lessons';
-import { courseVideos, featuredVideo, formatDuration, drivePreviewUrl, driveViewUrl, VIDEO_FOLDER_URL, totalVideoSeconds, pendingLessons } from './content/videos.js';
-import { lessonVideoIn } from './content/videoI18n.js';
-import { useI18n, useLocalizedContent } from './i18n.jsx';
-import './videos.css';
+import { notes } from '../data/data.js';
+import { lessons } from '../data/lessons.js';
+import { courseVideos, featuredVideo, formatDuration, drivePreviewUrl, driveViewUrl, VIDEO_FOLDER_URL, totalVideoSeconds, pendingLessons } from '../content/videos.js';
+import { lessonVideoIn } from '../content/videoI18n.js';
+import { useI18n, useLocalizedContent } from '../i18n.jsx';
+import '../styles/videos.css';
 
 const PAD = n => String(n).padStart(2, '0');
 

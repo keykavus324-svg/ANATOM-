@@ -10,7 +10,7 @@ import {
   FlipHorizontal2,
   RotateCcw,
 } from 'lucide-react';
-import { useI18n } from './i18n';
+import { useI18n } from '../i18n.jsx';
 import { ExerciseBuilder, ExercisePrompt } from './SectionExercise';
 import SectionViews from './SectionViews';
 import {
@@ -25,8 +25,8 @@ import {
   sectionHash,
   coordText,
   sourceURL,
-} from './sectionSpace';
-import { dossierKey, readDossier } from './researchLens';
+} from '../data/sectionSpace.js';
+import { dossierKey, readDossier } from '../data/researchLens.js';
 
 export default function SectionLab() {
   const { tr, lang } = useI18n();

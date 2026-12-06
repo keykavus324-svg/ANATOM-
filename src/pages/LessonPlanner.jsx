@@ -10,10 +10,10 @@ import {
   ChevronUp,
   ChevronDown,
 } from 'lucide-react';
-import { lessonHash } from './routing';
-import { useI18n } from './i18n';
+import { lessonHash } from '../routing.js';
+import { useI18n } from '../i18n.jsx';
 
-import { emptyPlan, loadLibrary, storePlan, deletePlan } from './planLibrary';
+import { emptyPlan, loadLibrary, storePlan, deletePlan } from '../data/planLibrary.js';
 import PlanPresentation from './PlanPresentation';
 
 export default function LessonPlanner({ notes }) {
