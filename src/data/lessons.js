@@ -11,6 +11,7 @@ import lesson8 from '../content/lessons/8.js';
 import lesson9 from '../content/lessons/9.js';
 import lesson10 from '../content/lessons/10.js';
 import lesson11 from '../content/lessons/11.js';
+import lesson12 from '../content/lessons/12.js';
 
 export const lessons = {
   0: lesson0,
@@ -25,6 +26,7 @@ export const lessons = {
   9: lesson9,
   10: lesson10,
   11: lesson11,
+  12: lesson12,
 };
 
 import { diagrams } from '../content/diagrams.js';

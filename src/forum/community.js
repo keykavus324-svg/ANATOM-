@@ -4,7 +4,7 @@
 // veya bulut eşitlemesi yoktur (site mimarisinin geri kalanıyla aynı ilke).
 // Bu modül saf işlevler içerir: React kancaları useCommunity.js içindedir ve
 // node --test senaryoları bu dosyayı doğrudan çağırabilir.
-import { normalize } from '../data/data.js';
+import { normalize, notes } from '../data/data.js';
 
 export const COMMUNITY_STORAGE_KEY = 'anatomi-topluluk';
 export const COMMUNITY_PROFILE_KEY = 'anatomi-topluluk-profil';
@@ -126,7 +126,7 @@ export function createPost(board, draft) {
   const tag = COMMUNITY_TAGS.includes(draft.tag) ? draft.tag : 'genel';
   const title = clean(draft.title, 120);
   const body = String(draft.body ?? '').trim();
-  const lesson = Number.isInteger(draft.lesson) && draft.lesson >= 1 && draft.lesson <= 11 ? draft.lesson : null;
+  const lesson = Number.isInteger(draft.lesson) && draft.lesson >= 1 && notes.some(n => n.number === draft.lesson) ? draft.lesson : null;
   if (!author) return { ok: false, error: 'author' };
   if (body.length < 4) return { ok: false, error: 'body' };
   if (body.length > COMMUNITY_MAX_BODY) return { ok: false, error: 'tooLong' };

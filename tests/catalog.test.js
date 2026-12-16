@@ -2,17 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { notes, categories, normalize, filterNotes } from '../src/data/data.js';
 
-test('all 12 verified Drive documents have unique IDs and complete metadata', () => {
-  assert.equal(notes.length, 12);
-  assert.equal(new Set(notes.map(n => n.id)).size, 12);
-  assert.deepEqual(notes.map(n => n.number).sort((a,b) => a-b), Array.from({length:12}, (_, i) => i));
+test('all 13 verified Drive documents have unique IDs and complete metadata', () => {
+  assert.equal(notes.length, 13);
+  assert.equal(new Set(notes.map(n => n.id)).size, 13);
+  assert.deepEqual(notes.map(n => n.number).sort((a,b) => a-b), Array.from({length:13}, (_, i) => i));
   for (const note of notes) {
     assert.match(note.id, /^[\w-]+$/);
     assert.ok(categories.includes(note.category));
     assert.ok(note.title && note.latin && note.original.endsWith('.pdf'));
   }
 });
-test('default ordering keeps 11 lessons followed by the resource guide', () => {
+test('default ordering keeps 12 lessons followed by the resource guide', () => {
   assert.equal(filterNotes()[0].number, 1);
   assert.equal(filterNotes().at(-1).number, 0);
 });
@@ -29,7 +29,7 @@ test('search supports Latin names and original source filenames', () => {
 });
 test('category, search and saved filters compose', () => {
   assert.equal(filterNotes({category:'Hareket sistemi'}).length, 5);
-  assert.equal(filterNotes({category:'Organ sistemleri'}).length, 5);
+  assert.equal(filterNotes({category:'Organ sistemleri'}).length, 6);
   assert.equal(filterNotes({category:'Kaynaklar'}).length, 1);
   assert.equal(filterNotes({category:'Hareket sistemi', query:'sindirim'}).length, 0);
   const saved = [notes[0].id, notes[3].id];
@@ -60,6 +60,7 @@ test('source IDs match the instructor folder listing, not response position', ()
     9:'1A11xUnKZUnLgplM0J961T96wLYMJ74_B',
     10:'1A5bZk8u6HiFIXukYCbnRizu3a8q_8lMI',
     11:'1A3NHH_BjunRlYqAATPruig4wOadjD4_3',
+    12:'1p1m-Ge5CjGECtwhC5R6e8cNOWZIi3sAd',
   };
   for (const note of notes) assert.equal(note.id, ids[note.number], note.title);
 });

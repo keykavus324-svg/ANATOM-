@@ -64,6 +64,11 @@ export default {
       description: 'Male and female reproductive organs, gamete pathways, fertilisation and implantation.',
       keywords: 'urogenital testis epididymis ductus deferens seminal vesicle prostate penis urethra ovary uterine tube uterus endometrium vagina vulva fertilisation implantation',
     },
+    uriner: {
+      title: 'Urinary system',
+      description: 'Kidney structure, nephron, vascular route, ureteric constrictions, bladder and urethra.',
+      keywords: 'urinary kidney ren nephros nephron glomerulus bowman henle renal pelvis calyx ureter bladder vesica urinaria urethra trigone urine retroperitoneal',
+    },
   },
   questions: {
     t1: {
@@ -785,6 +790,66 @@ export default {
       text: 'Which statement describes the position of the openings in the vestibule?',
       options: ['The external urethral opening is anterior and the vaginal opening further posterior', 'The vaginal opening is anterior and the urethral opening further posterior', 'Both openings unite in a single canal', 'The urethral opening lies outside the labia majora'],
       why: 'In the vestibule between the labia minora the external urethral opening lies behind the clitoris and more anteriorly, while the vaginal opening is placed more posteriorly. The vulva is the whole of the external genital structures and the vagina is the muscular-membranous canal between the cervix and the vestibule; they are not the same structure.',
+    },
+    ur1: {
+      topic: 'Kidney position',
+      text: 'What is the main anatomical reason the right kidney lies roughly 1.5 cm lower than the left kidney?',
+      options: ['The large right lobe of the liver occupies space above it', 'The spleen lies in the right upper quadrant', 'The right ureter is markedly longer than the left', 'The left kidney has an intraperitoneal position'],
+      why: 'Because the large right lobe of the liver sits above it, the right kidney lies roughly 1.5 cm lower than the left. Posteriorly, the left kidney therefore relates to both the 11th and 12th ribs, while the right usually relates only to the 12th rib; both kidneys are retroperitoneal.',
+    },
+    ur2: {
+      topic: 'Collecting pathways',
+      text: 'In what order does urine advance through the collecting structures inside the kidney?',
+      options: ['Papilla renalis', 'Calyx renalis minor', 'Calyx renalis major', 'Pelvis renalis', 'Ureter'],
+      why: 'Urine leaving the collecting ducts drips from the papilla renalis at the apex of a pyramid into a calyx renalis minor; two or three minor calyces unite to form a calyx renalis major, which in turn join to form the pelvis renalis. Emerging from the hilum, the pelvis renalis narrows into the ureter.',
+    },
+    ur3: {
+      topic: 'Kidney coverings',
+      text: 'Which option lists the three principal coverings of the kidney in order from outside to inside?',
+      options: ['Fascia renalis → capsula adiposa → capsula fibrosa', 'Capsula fibrosa → capsula adiposa → fascia renalis', 'Capsula adiposa → fascia renalis → capsula fibrosa', 'Fascia renalis → capsula fibrosa → capsula adiposa'],
+      why: 'Outermost is the fascia renalis with anterior and posterior layers, in the middle is the protective fatty cushion of the capsula adiposa, and innermost is the capsula fibrosa tightly wrapping the renal parenchyma. The second option gives the reverse (inside-to-outside) order.',
+    },
+    ur4: {
+      topic: 'Nephron function',
+      text: 'In which tubular segment of the nephron are most of the filtered water, glucose and amino acids reabsorbed into the blood?',
+      options: ['Proximal convoluted tubule', 'Bowman capsule', 'Distal convoluted tubule', 'Papilla renalis'],
+      why: 'Filtration takes place between the glomerulus and the Bowman capsule; the bulk of reabsorption (most water, glucose, amino acids and salts) happens immediately afterwards in the proximal convoluted tubule. The distal tubule performs fine-tuning, and the collecting duct handles final water adjustment under ADH.',
+    },
+    ur5: {
+      topic: 'Renal circulation',
+      text: 'The efferent arteriole leaving the glomerulus is a venule and carries blood directly into an interlobular vein.',
+      options: ['True', 'False'],
+      why: 'The efferent arteriole is an arteriole, not a venule. The renal circulation has two capillary beds in series; after leaving the glomerulus, blood first enters the peritubular capillaries or vasa recta, and then drains through interlobular, arcuate and interlobar veins into the renal vein.',
+    },
+    ur6: {
+      topic: 'Ureteric constrictions',
+      text: 'Which of the following are among the three physiological constrictions of the ureter?',
+      options: ['Exit from the renal pelvis (ureteropelvic junction)', 'Crossing over the iliac vessels entering the lesser pelvis', 'Inside the bladder wall (pars intramuralis)', 'Fossa navicularis urethrae'],
+      why: 'The three physiological constrictions of the ureter are the exit from the renal pelvis, the crossing of the linea terminalis and iliac vessels, and the pars intramuralis inside the bladder wall. The fossa navicularis is not in the ureter; it is a dilation of the male urethra inside the glans penis.',
+    },
+    ur7: {
+      topic: 'Ureteric stones',
+      text: 'Which is the narrowest part of the ureter, where kidney stones lodge most frequently?',
+      options: ['Pars intramuralis (inside the bladder wall)', 'Middle of the pars abdominalis', 'Roof of the renal pelvis', 'Calyx renalis major'],
+      why: 'The pars intramuralis (ureterovesical junction), where the ureter pierces the bladder wall obliquely, is the narrowest of the three constrictions and the most frequent site of stone impaction. This oblique passage also acts as a valve that helps prevent reflux of urine towards the kidney.',
+    },
+    ur8: {
+      topic: 'Bladder interior',
+      text: 'What is the name of the triangular area on the bladder floor between the two ureteric orifices and the ostium urethrae internum that stays smooth even when empty?',
+      options: ['Trigonum vesicae', 'Apex vesicae', 'Sinus renalis', 'Hilum renale'],
+      why: 'When the bladder is empty its inner mucosa forms folds called rugae vesicales; only the trigonum vesicae on the fundus between the two ostia ureteris and the ostium urethrae internum remains permanently smooth and free of folds.',
+    },
+    ur9: {
+      topic: 'Male urethra',
+      text: 'Considering the constrictions and dilations of the male urethra (urethra masculina), which one is a dilation rather than a constriction?',
+      options: ['Pars prostatica', 'Ostium urethrae internum', 'Pars membranacea', 'Ostium urethrae externum'],
+      why: 'The three constrictions of the male urethra are the ostium urethrae internum, pars membranacea and ostium urethrae externum. Its three dilations are the pars prostatica, fossa bulbaris and fossa navicularis urethrae; the narrow segment encircled by the striated external sphincter is the pars membranacea.',
+    },
+    ur10: {
+      topic: 'Nephron sequence',
+      text: 'In what order does filtrate passing through the Bowman capsule move along the nephron?',
+      options: ['Proximal convoluted tubule', 'Loop of Henle', 'Distal convoluted tubule', 'Collecting duct'],
+      why: 'Filtrate collected in the Bowman capsule first enters the proximal convoluted tubule, then passes through the loop of Henle dipping into and returning from the medulla, undergoes fine-tuning in the distal convoluted tubule, and empties into a collecting duct shared by several nephrons.',
     },
   },
 };

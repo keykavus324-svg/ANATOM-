@@ -142,6 +142,6 @@ export function courseVideos() {
 
 // Kaydı henüz Drive klasörüne eklenmemiş dersler. Bu dersler sayfada “hazırlanıyor”
 // olarak listelenir; video eklendiğinde yukarıdaki kataloğa bir satır eklemek yeterlidir.
-export const pendingLessons = [8, 9, 10, 11].filter(number => !videoForLesson(number));
+export const pendingLessons = [8, 9, 10, 11, 12].filter(number => !videoForLesson(number));
 
 export const totalVideoSeconds = courseVideos().reduce((sum, video) => sum + video.seconds, 0);

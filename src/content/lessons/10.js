@@ -1,7 +1,7 @@
 // Authored from Bekir Dağdeviren’s source notes; see docs/content-notes.md.
 export default {
   "subtitle": "Üreme organlarını yapı ve konumla anlamak.",
-  "intro": "Bu dosyanın adı “Ürogenital sistem” olsa da çıkarılabilen metni erkek ve kadın üreme organlarını ele alır. Web notunun kapsamı da bu içerikle sınırlıdır; ayrı bir böbrek veya üriner sistem anlatımı eklenmemiştir.",
+  "intro": "Bu dosyanın adı “Ürogenital sistem” olsa da çıkarılabilen metni erkek ve kadın üreme organlarını ele alır. Bu dersin kapsamı da bu içerikle sınırlıdır; böbrek, nefron ve idrar yollarının ayrıntılı anlatımı ayrı bir ders olan Üriner Sistem (Ders 12) sayfasında yer alır.",
   "image": "/atlas/reproductive.webp",
   "imageAlt": "Uterus, tuba uterina ve ovariumların eğitim amaçlı temsili atlas çizimi",
   "glossary": [
@@ -51,7 +51,7 @@ export default {
       "sourcePages": "1–3, 19–21",
       "source": "PDF · s. 1–3, 19–21",
       "paragraphs": [
-        "Bu kaynak dosyasının başlığı ürogenital sistem olsa da işlenen konu erkek ve kadın üreme organlarıdır. Böbrek, üreter ve mesanenin ayrıntılı üriner anatomisi ayrı bir ders gibi burada sunulmaz. Üreme organlarının idrar yollarıyla komşulukları ve erkek üretrasının ortak yol oluşu açıklanır.",
+        "Bu kaynak dosyasının başlığı ürogenital sistem olsa da işlenen konu erkek ve kadın üreme organlarıdır. Böbrek, üreter ve mesanenin ayrıntılı üriner anatomisi burada değil, ayrı bir ders olan Üriner Sistem (Ders 12) altında sunulur. Bu derste üreme organlarının idrar yollarıyla komşulukları ve erkek üretrasının ortak yol oluşu açıklanır.",
         "Gonadlar üreme hücrelerini ve cinsiyet hormonlarını üretir. Kanallar hücrelerin taşınmasını, yardımcı bezler salgıların eklenmesini, dış genital yapılar ise üreme ve ilgili işlevleri destekler. Organları bu görev zinciri içinde yerleştirmek, iç–dış organ listesinin anlamını kurar."
       ],
       "subsections": [
@@ -66,7 +66,7 @@ export default {
           "title": "Üreme sistemini üretim, taşıma ve destek basamaklarıyla anlamak",
           "paragraphs": [
             "Erkek gonadı testis sperm hücresi üretirken kadın gonadı ovarium oosit gelişimini destekler. Hormon üretimi gonadın kana verdiği iç salgı işlevi, gametlerin kanallara veya çevre boşluğa bırakılması farklı bir süreçtir. Ductus deferens sperm üretmez; uterus oosit üretmez; yardımcı bezler gamet değil sıvı bileşenleri sağlar. Organ adlarının görevlerle eşleştirilmesi benzer görünen kanal ve bezlerin karıştırılmasını önler.",
-            "Pelvik organların ön-arka komşuluğu cinsiyet anatomisine göre değişir. Erkekte mesane boynunun altında prostat ve arkasında rectum bulunur. Kadında uterus mesane ile rectum arasına yerleşir; vagina mesane/urethranın arkasında, rectumun önünde ilerler. Her iki düzende pelvis tabanı organ desteği ve açıklıkların kontrolüne katkı verir. Ürogenital başlığı kaynakta esas olarak üreme anatomisini kapsar; burada böbrek-nefron fizyolojisi anlatılmış gibi sunulmaz."
+            "Pelvik organların ön-arka komşuluğu cinsiyet anatomisine göre değişir. Erkekte mesane boynunun altında prostat ve arkasında rectum bulunur. Kadında uterus mesane ile rectum arasına yerleşir; vagina mesane/urethranın arkasında, rectumun önünde ilerler. Her iki düzende pelvis tabanı organ desteği ve açıklıkların kontrolüne katkı verir. Ürogenital başlığı kaynakta esas olarak üreme anatomisini kapsar; böbrek, nefron ve idrar yollarının ayrıntıları Üriner Sistem (Ders 12) dersinde ele alınır."
           ]
         }
       ]
@@ -313,5 +313,5 @@ export default {
       ]
     }
   ],
-  "scope": "Kaynak dosyanın adı “Ürogenital sistem”dir; içeriği erkek ve kadın üreme anatomisidir. Testis ve iletim yolları, yardımcı bezler, penis-scrotum, ovarium-tuba-uterus-vagina ve vulva ele alınır; bağımsız bir üriner sistem dersi içermez."
+  "scope": "Kaynak dosyanın adı “Ürogenital sistem”dir; içeriği erkek ve kadın üreme anatomisidir. Testis ve iletim yolları, yardımcı bezler, penis-scrotum, ovarium-tuba-uterus-vagina ve vulva ele alınır; böbrekler ve idrar yolları bağımsız olarak Ders 12’de (Üriner Sistem) işlenir."
 };

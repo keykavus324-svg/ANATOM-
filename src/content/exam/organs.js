@@ -122,5 +122,40 @@ export default [
       'Linea pectinata anal kanalın önemli gelişimsel ve mukozal geçiş çizgisidir. Yukarı ve aşağı bölgeler damar, lenf ve duyu ilişkileri bakımından farklıdır. Üst rectal ven portal sisteme inferior mesenteric yoluyla yönelirken orta ve alt rectal venler sistemik venöz yollara katılır. Bu nedenle bütün rectal dönüşü tek vene ve tek dolaşım sistemine bağlamak yanlıştır. Pectinate çizgiyi sigmoid–rectum geçiş düzeyiyle de karıştırma: biri anal kanal içi sınır, diğeri S3 düzeyindeki organ devamlılığıdır.'
     ], headers: ['Karşılaştırma', 'İç / üst', 'Dış / alt'], rows: [['Anal sfinkter', 'İç: düz kas', 'Dış: çizgili kas'], ['Venöz yol', 'Üst rectal: portal bağlantı', 'Orta / alt rectal: sistemik bağlantı'], ['Düzey', 'Sigmoid–rectum: S3', 'Linea pectinata: anal kanal içinde']],
     checks: [{ q: 'Doğru eşleştirme hangisidir?', options: ['İç anal sfinkter – düz kas', 'Dış anal sfinkter – sadece düz kas', 'Üst rectal ven – doğrudan aortaya dönüş'], correct: 0, why: 'İç sfinkter düz, dış sfinkter çizgili kastır. Üst rectal ven inferior mesenteric yoluyla portal sisteme bağlanır; venöz dönüş aortaya açılmaz.' }]
+  },
+  {
+    id: 'bobrek-damar-yolu', lesson: 12, section: 'damarlar', title: 'Böbrekte iki kapiller yatak: efferent arteriol ve segmental damar ayrımı', evidence: [],
+    paragraphs: [
+      'Böbrek dolaşımı sıradan bir organ dolaşımından farklı olarak seri bağlı iki kapiller yatak taşır. Arteria renalis beş bağımsız segmental artere ayrılır; ardından interlobar, arkuat ve interlobuler arterler gelir. Afferent arteriol kanı glomerulusa getirir, efferent arteriol glomerülden çıkarır. Efferent arteriol yüksek basınçlı ilk kapiller yataktan çıkıp düşük basınçlı ikinci kapiller yatağa (kortekste peritubuler kapillerler, derin medullada vasa recta) giden bir arteriyoldür; bu yüzden “venül” diye adlandırılması doğru değildir.',
+      'Benzer bir karışıklık venöz dönüş tarafında yaşanır. Beş segmental arter birbirleriyle anlamlı anastomoz kurmayan uç arterlerdir (end-arter); buna karşılık böbrekte gerçek, izole segmental venler yoktur. Peritubuler kapillerler ve vasa rectadan toplanan kan interlobuler, arkuat ve interlobar venler üzerinden zengin anastomozlarla doğrudan vena renalise dökülür. Ayrıca vena cava inferior orta hattın sağında bulunduğu için sol vena renalis sağdan daha uzundur ve aortanın önünden geçer.'
+    ],
+    headers: ['Yapı / basamak', 'Doğru anatomik rol', 'Sık hata'],
+    rows: [
+      ['Aa. segmentales (5 dal)', 'Anastomozsuz uç arterler (end-arter)', 'Venlerde de aynı izole dallanma olduğunu sanmak.'],
+      ['Arteriola efferens', 'Glomerülü ikinci kapiller yatağa bağlayan arteriol', 'Venül veya doğrudan interlobuler ven saymak.'],
+      ['Peritubuler kapiller / vasa recta', 'Geri emilim ve sekresyonun yapıldığı ikinci kapiller yatak', 'Glomerülden hemen sonra venöz yola atlamak.'],
+      ['Vv. interlobares → v. renalis', 'Zengin anastomozlu venöz dönüş', 'Araya gerçek v. segmentalis eklemek.']
+    ],
+    trap: 'Efferent arteriol sözcüğündeki “çıkan” anlamı onu ven yapmaz; damar hâlâ ikinci bir kapiller yataktan önce bulunan bir arteriyoldür.',
+    checks: [
+      { q: 'Böbrek dolaşımında glomerülden çıkan kanın hemen ardından geçtiği doğru sıra hangisidir?', options: ['Arteriola efferens → peritubuler kapiller ağ / vasa recta → vv. interlobulares', 'V. segmentalis → v. renalis → v. cava inferior', 'Arteriola afferens → aa. arcuatae → aorta'], correct: 0, why: 'Efferent arteriol bir venül değildir; kanı doğrudan vene değil, geri emilimin gerçekleştiği peritubuler kapillerlere veya vasa rectaya taşır. Venöz sistem bundan sonra interlobuler venlerle başlar.' }
+    ]
+  },
+  {
+    id: 'ureter-uretra-darlik', lesson: 12, section: 'ureter', title: 'Üreterin üç darlığı ile erkek üretrasının darlık–genişliklerini ayırmak', evidence: [],
+    paragraphs: [
+      'Üriner sistemdeki darlık soruları iki farklı boru üzerinde sorulur ve birbirine karıştırılmamalıdır. Ureter çift borudur, 25–30 cm uzunluğundadır ve üç fizyolojik darlığı vardır: pelvis renalisten çıkış (üreteropelvik bileşke), pelvis minora girişte linea terminalis ve iliak damar çaprazı, ve mesane duvarı içindeki pars intramuralis. Böbrek taşları en sık en dar yer olan pars intramuraliste takılır. Bu üç darlık arasında “genişlik” sınıflaması yapılmaz.',
+      'Urethra ise tek çıkış yoludur; kadında 3–5 cm ile kısa ve görece düzken erkekte 18–20 cm’dir ve üç darlık ile üç genişlik gösterir. Erkek üretrasının darlıkları ostium urethrae internum, pars membranacea ve ostium urethrae externumdur. Genişlikleri ise pars prostatica, fossa bulbaris ve fossa navicularis urethraedir. “Pars prostatica” bir darlık değil, erkek üretrasının ilk genişliğidir; çizgili dış sfinkterle çevrili dar bölüm pars membranaceadır.'
+    ],
+    headers: ['Kanal', 'Darlıklar', 'Genişlikler / not'],
+    rows: [
+      ['Ureter (çift, 25–30 cm)', '1. Pelvis çıkışı · 2. İliak çapraz · 3. Pars intramuralis', 'En dar yer ve en sık taş takılma noktası: pars intramuralis.'],
+      ['Urethra masculina (18–20 cm)', 'Ostium int. · Pars membranacea · Ostium ext.', 'Genişlikler: pars prostatica, fossa bulbaris, fossa navicularis.'],
+      ['Urethra feminina (3–5 cm)', 'Görece düz ve genişleyebilir', 'Yalnızca idrar taşır; clitorisin ~1,5–2 cm altında açılır.']
+    ],
+    trap: 'Pars prostatica erkek üretrasının darlığı değil genişliğidir; çizgili dış sfinkterle çevrili dar kısım pars membranaceadır.',
+    checks: [
+      { q: 'Böbrek taşlarının en sık takıldığı üreter bölümü hangisidir?', options: ['Pars intramuralis (mesane duvarı içi)', 'Pars abdominalis ortası', 'Fossa navicularis urethrae'], correct: 0, why: 'Pars intramuralis üreterin üçüncü ve en dar fizyolojik darlığıdır; taşlar en sık burada takılır. Fossa navicularis ise üreterin değil, glans penis içindeki erkek üretrasının genişliğidir.' }
+    ]
   }
 ];

@@ -10,6 +10,7 @@ import lesson8 from '../lessons/i18n/en/8.js';
 import lesson9 from '../lessons/i18n/en/9.js';
 import lesson10 from '../lessons/i18n/en/10.js';
 import lesson11 from '../lessons/i18n/en/11.js';
+import lesson12 from '../lessons/i18n/en/12.js';
 import { lessonGaps } from '../lessons/i18n/gaps/index.js';
 import quizBank from '../quizBank/i18n/en.js';
 import quizFigures from '../quizDiagrams/i18n/en.js';
@@ -31,6 +32,7 @@ export default {
     9: lesson9,
     10: lesson10,
     11: lesson11,
+    12: lesson12,
   },
   gaps: lessonGaps,
   quizBank,

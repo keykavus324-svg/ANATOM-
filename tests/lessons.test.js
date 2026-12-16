@@ -5,7 +5,7 @@ import { notes } from '../src/data/data.js';
 import { lessons, readingMinutes } from '../src/data/lessons.js';
 import { routeFromHash, pageHash, lessonHash } from '../src/routing.js';
 
-test('each of the 12 source PDFs has a structured web study note', () => {
+test('each of the 13 source PDFs has a structured web study note', () => {
   assert.equal(Object.keys(lessons).length, notes.length);
   for (const note of notes) {
     const lesson = lessons[note.number];
@@ -38,7 +38,7 @@ test('every atlas asset is local and exists; no Drive document is needed to read
     assert.ok(lesson.imageAlt.length > 20);
   }
   const files = new Set(Object.values(lessons).map(l => l.image));
-  assert.equal(files.size, 10); // existing torso + 9 newly illustrated subjects
+  assert.equal(files.size, 11); // existing torso + 10 newly illustrated subjects
 });
 test('web note URLs round trip and reject invalid lesson numbers', () => {
   for (const note of notes) {
@@ -57,7 +57,7 @@ test('site name is ANATOMİ in title and visible branding', () => {
   assert.doesNotMatch(app, /ANATOM(?!İ)/);
 });
 
-test('editorial reference archive preserves 697 source pages without shipping them in public/', () => {
+test('editorial reference archive preserves 739 source pages without shipping them in public/', () => {
   const manifest=JSON.parse(readFileSync(new URL('../src/courseManifest.json',import.meta.url),'utf8'));
   let total=0;
   for (const note of notes) {
@@ -77,7 +77,7 @@ test('editorial reference archive preserves 697 source pages without shipping th
     }
     total+=content.totalPages;
   }
-  assert.equal(total,697);
+  assert.equal(total,739);
 });
 
 test('authored chapters cover previously omitted regional and distal topics', () => {
@@ -90,7 +90,8 @@ test('authored chapters cover previously omitted regional and distal topics', ()
     7:['ileti','aorta','venler','lenf','saphena'],
     8:['chorda tympani','pharynx','oesophagus','mide','duodenum','jejunum','kolon','rectum','hepatik','pankreas','portal'],
     9:['omurilik','meninks','kranial'], 10:['vagina','vulva','epididymis'],
-    11:['thorax','diaphragma','hilum','rima glottidis']
+    11:['thorax','diaphragma','hilum','rima glottidis'],
+    12:['nefron','glomerül','üreter','mesane','trigonum vesicae','üretra']
   };
   for(const [n,terms]of Object.entries(required)){
     const text=JSON.stringify(lessons[n]).toLocaleLowerCase('tr-TR');

@@ -18,12 +18,12 @@ import { loadTranslationPack } from '../src/content/packs/index.js';
 await Promise.all([loadTranslationPack('en'), loadTranslationPack('ar')]); // translation packs load on demand
 
 test("practice bank retains real lesson anchors, numbered visual keys and valid unique choices", () => {
-  assert.equal(knowledgeQuestions.length, 42);
+  assert.equal(knowledgeQuestions.length, 44);
   assert.equal(
     new Set(questionBank.map((q) => q.id)).size,
     questionBank.length,
   );
-  assert.equal(new Set(visualQuestions.map((q) => q.diagram)).size, 26);
+  assert.equal(new Set(visualQuestions.map((q) => q.diagram)).size, 29);
   for (const q of questionBank) {
     assert.ok(lessons[q.lesson].sections.some((s) => s.id === q.section));
     assert.ok(q.options.length >= 3);
@@ -52,7 +52,7 @@ test("session sampling and option shuffling preserve correct answers without mut
     assert.equal(q.options[q.correct], original.options[original.correct]);
   }
   assert.equal(JSON.stringify(questionBank), before);
-  assert.equal(makeSession(knowledgeQuestions, 100).length, 42);
+  assert.equal(makeSession(knowledgeQuestions, 100).length, 44);
   assert.equal(makeSession([], 10).length, 0);
 });
 test("wrong or blank responses become due tomorrow; repeated correct retrieval expands the interval", () => {

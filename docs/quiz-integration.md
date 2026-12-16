@@ -9,11 +9,11 @@
 
 ## Soru bankası
 
-- `src/content/quizBank.js`: **12 konu seti × 10 soru = 120 özgün soru.** Sorular, seçenekler ve açıklamalar bu proje için yazıldı; yayıncı soru metni, görseli veya cevap anahtarı kullanılmaz.
-- Setler ders kütüphanesine bağlıdır: `temel` (1), `hareket` (2), `eklem` (3), `ekstremite` (4), `iskelet` (5), `kas` (6), `dolasim` (7), `sindirim` (8), `sinir` (9), `urogenital` (10), `solunum` (11) ve ders numarası olmayan `duyu` (duyu organları). Böylece 1–11 arasındaki her ders en az bir setle kapsanır.
-- Katalog grupları (`quizCategories`): Temel anatomi (1 set), Hareket sistemi (5 set), Organ sistemleri (6 set). Her setin kategorisi bağlı olduğu dersin kategorisiyle aynıdır; `duyu` Organ sistemleri içinde durur.
-- **Dört yanıt biçimi:** 104 çoktan seçmeli (`choice`, 4 seçenek, tek doğru), 5 doğru/yanlış (`truefalse`, sabit `Doğru`/`Yanlış` etiketleri), 5 çoklu seçim (`multi`, en az 2 doğru, hepsi birden istenir), 6 sıralama (`order`, seçenekler kaynak sırasındadır ve karıştırılarak sorulur; sıra konuma göre puanlanır). Yeni beş setin her birinde birer doğru/yanlış, çoklu seçim ve sıralama sorusu vardır.
-- 86 soru şekillidir; 30 ayrı şekil kullanılır: 24'ü ders şemalarından, 6'sı quiz plakalarından (vertebra, sarcomere, heart, eye, ear, brain). Yedinci plaka (nephron) çizilmiş ve üç dile çevrilmiş olarak durur; ürogenital set kaynak derste üreme anatomisini işlediği için bu bankada henüz bir soruya bağlanmaz.
+- `src/content/quizBank.js`: **13 konu seti × 10 soru = 130 özgün soru.** Sorular, seçenekler ve açıklamalar bu proje için yazıldı; yayıncı soru metni, görseli veya cevap anahtarı kullanılmaz.
+- Setler ders kütüphanesine bağlıdır: `temel` (1), `hareket` (2), `eklem` (3), `ekstremite` (4), `iskelet` (5), `kas` (6), `dolasim` (7), `sindirim` (8), `sinir` (9), `urogenital` (10), `solunum` (11), `uriner` (12) ve ders numarası olmayan `duyu` (duyu organları). Böylece 1–12 arasındaki her ders en az bir setle kapsanır.
+- Katalog grupları (`quizCategories`): Temel anatomi (1 set), Hareket sistemi (5 set), Organ sistemleri (7 set). Her setin kategorisi bağlı olduğu dersin kategorisiyle aynıdır; `duyu` Organ sistemleri içinde durur.
+- **Dört yanıt biçimi:** 110 çoktan seçmeli (`choice`, 4 seçenek, tek doğru), 6 doğru/yanlış (`truefalse`, sabit `Doğru`/`Yanlış` etiketleri), 6 çoklu seçim (`multi`, en az 2 doğru, hepsi birden istenir), 8 sıralama (`order`, seçenekler kaynak sırasındadır ve karıştırılarak sorulur; sıra konuma göre puanlanır).
+- 94 soru şekillidir; 33 ayrı şekil kullanılır: 26'sı ders şemalarından, 7'si quiz plakalarından (vertebra, sarcomere, heart, nephron, eye, ear, brain). Ders 12 (`uriner`) seti önceden çizilmiş `nephron` plakasını ve yeni `kidney-section` / `urinary-tract` ders plakalarını bağlar.
 
 ## Şekiller
 
@@ -42,7 +42,7 @@
 
 ## Çok dillilik
 
-- Set başlıkları/açıklamaları/anahtar kelimeleri ve 120 sorunun tamamı (konu, soru metni, seçenekler, açıklama) İngilizce ve Arapça olarak `src/content/quizBank/i18n/{en,ar}.js` içinde durur ve yalnız ilgili dil seçildiğinde yüklenir.
+- Set başlıkları/açıklamaları/anahtar kelimeleri ve 130 sorunun tamamı (konu, soru metni, seçenekler, açıklama) İngilizce ve Arapça olarak `src/content/quizBank/i18n/{en,ar}.js` içinde durur ve yalnız ilgili dil seçildiğinde yüklenir.
 - Çeviri, Türkçe aslın yapısını bozamaz: aynı soru sayısı, aynı seçenek sayısı, aynı `correct`, aynı `type` ve aynı `figure`; metinler ise gerçekten farklı olmak zorundadır. Arapçada soru metni ve seçenekler `dir="auto"` ile yazılır, belge yönü `rtl` olur.
 
 ## Depolama ve dürüstlük sınırları
@@ -53,8 +53,8 @@
 
 ## Doğrulama
 
-- `tests/quiz-bank.test.js`: 12 set × 10 soru, tekil ID, biçime göre seçenek/doğru kuralları, açıklama uzunluğu, ders ve kategori eşlemesi, her dersin kapsanması, biçim dağılımı, şekil SVG'lerinin diskte varlığı ve pin/etiket tutarlılığı, deterministik karıştırma, konu bazlı puanlama, rota dönüşleri.
+- `tests/quiz-bank.test.js`: 13 set × 10 soru, tekil ID, biçime göre seçenek/doğru kuralları, açıklama uzunluğu, ders ve kategori eşlemesi, her dersin kapsanması, biçim dağılımı, şekil SVG'lerinin diskte varlığı ve pin/etiket tutarlılığı, deterministik karıştırma, konu bazlı puanlama, rota dönüşleri.
 - `tests/quiz-engine.test.js`: dört biçimin karıştırma ve puanlama davranışı (doğru/yanlış etiketleri sabit, çoklu seçim küme olarak ve hep-ya-hiç, sıralama konuma duyarlı ve kaynak sırasını geri verir), dengeli çekim, boş yanıtlar, saat biçimi.
 - `tests/quiz-progress.test.js`: kayıt temizleme/onarma, 80 deneme sınırı, set puanlarının karışık sınavdan beslenmesi, ustalık karışımı, kapsam/zayıf konu/zayıf set sıralaması, çalışma serisi, deneme kaydının üretimi ve sınav kapsamının adreste taşınması.
-- `tests/quiz-i18n.test.js`: EN/AR bankasının 12 seti ve 120 soruyu kapsadığı, yapı alanlarının aynı, metin alanlarının farklı olduğu.
-- Tarayıcı senaryoları (`tests/browser.spec.js`, 63 senaryo): katalog (12 kart, kategori filtresi, arama, favoriler + yeniden yükleme), tam çevrimdışı çözüm akışı, dört yanıt biçiminin koşucuda puanlanması ve dökümde adlandırılması, biten setin geçmişi yazması ve ustalık haritasını doldurması (yeniden yükleme + temizleme), sınav simülasyonu (kurulum → zamanlı kâğıt → yanıt gizliliği → paleti/Alt+ok → boş onayı → rapor → harici istek yok → 320 px), adreslenebilir kapsam ve bayat anahtar, ders sayfasındaki quiz köprüsü, üç dilde merkez ve sınav.
+- `tests/quiz-i18n.test.js`: EN/AR bankasının 13 seti ve 130 soruyu kapsadığı, yapı alanlarının aynı, metin alanlarının farklı olduğu.
+- Tarayıcı senaryoları (`tests/browser.spec.js`, 63 senaryo): katalog (13 kart, kategori filtresi, arama, favoriler + yeniden yükleme), tam çevrimdışı çözüm akışı, dört yanıt biçiminin koşucuda puanlanması ve dökümde adlandırılması, biten setin geçmişi yazması ve ustalık haritasını doldurması (yeniden yükleme + temizleme), sınav simülasyonu (kurulum → zamanlı kâğıt → yanıt gizliliği → paleti/Alt+ok → boş onayı → rapor → harici istek yok → 320 px), adreslenebilir kapsam ve bayat anahtar, ders sayfasındaki quiz köprüsü, üç dilde merkez ve sınav.

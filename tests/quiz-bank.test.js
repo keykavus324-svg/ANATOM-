@@ -11,9 +11,9 @@ import { routeFromHash, pageHash, quizHash } from '../src/routing.js';
 const all = Object.values(quizQuestions).flat();
 const typeOf = question => question.type || 'choice';
 
-test('twelve local sets carry ten original questions each with valid anatomy content', () => {
-  assert.equal(quizSets.length, 12);
-  assert.equal(all.length, 120);
+test('thirteen local sets carry ten original questions each with valid anatomy content', () => {
+  assert.equal(quizSets.length, 13);
+  assert.equal(all.length, 130);
   assert.equal(new Set(all.map(q => q.id)).size, all.length);
   for (const set of quizSets) {
     const items = quizQuestions[set.id];
@@ -58,7 +58,7 @@ test('every anatomy lesson is covered by at least one native quiz set', () => {
     if (note.number === 0) continue; // the atlas/book guide is a source list, not a topic
     assert.ok(quizSets.some(set => set.lesson === note.number), `lesson ${note.number} (${note.title}) has no quiz set`);
   }
-  assert.equal(new Set(quizSets.filter(set => set.lesson !== null).map(set => set.lesson)).size, 11);
+  assert.equal(new Set(quizSets.filter(set => set.lesson !== null).map(set => set.lesson)).size, 12);
   assert.ok(quizSets.some(set => set.lesson === null), 'the sense-organ set stays lesson-independent');
 });
 

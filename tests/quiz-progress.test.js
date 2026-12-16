@@ -113,7 +113,7 @@ test('the hub numbers stay honest before the first attempt', () => {
   // The hub ring is the mean mastery of the three sets this history touched.
   assert.equal(overallMastery(history, SET_IDS), 62);
   const cover = coverage(history, SET_IDS);
-  assert.deepEqual(cover, { started: 3, total: 12, ratio: 0.25 });
+  assert.deepEqual(cover, { started: 3, total: 13, ratio: 3 / 13 });
   assert.deepEqual(unstartedSets(history, SET_IDS).slice(0, 3), ['temel', 'hareket', 'ekstremite']);
 });
 

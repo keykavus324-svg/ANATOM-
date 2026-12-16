@@ -22,17 +22,17 @@ test('each clinical chapter has authored explanatory subsections, not source-pag
       }
     }
   }
-  assert.equal(count, 230);
+  assert.equal(count, 250);
 });
 
-test('26 original local diagrams are attached to relevant lessons with complete text legends', () => {
+test('29 original local diagrams are attached to relevant lessons with complete text legends', () => {
   const used = [];
   for (const [number, lesson] of Object.entries(lessons)) {
     const figures = lesson.sections.filter(s => s.diagram).map(s => s.diagram);
     if (number !== '0') assert.ok(figures.length >= 2, number);
     used.push(...figures);
   }
-  assert.equal(used.length, 26);
+  assert.equal(used.length, 29);
   assert.deepEqual([...used].sort(), Object.keys(diagrams).sort());
   for (const id of used) {
     const figure = diagrams[id];
@@ -69,8 +69,8 @@ test('reading-time calculation includes nested explanations, table headers and f
 });
 
 test('enriched edition retains source references and exceeds the short edition without counting UI duplication', () => {
-  assert.equal(Object.values(lessons).reduce((n,l) => n + l.sections.length, 0), 119);
-  assert.equal(Object.values(lessons).reduce((n,l) => n + l.review.length, 0), 58);
+  assert.equal(Object.values(lessons).reduce((n,l) => n + l.sections.length, 0), 129);
+  assert.equal(Object.values(lessons).reduce((n,l) => n + l.review.length, 0), 64);
   assert.ok(Object.values(lessons).reduce((n,l) => n + lessonWords(l), 0) > 44000);
   for (const lesson of Object.values(lessons)) {
     assert.equal(new Set(lesson.review.map(q => q.q)).size, lesson.review.length);
@@ -80,8 +80,8 @@ test('enriched edition retains source references and exceeds the short edition w
 
 test('every clinical chapter has an individually authored full-course expansion and source-topic mapping', () => {
   const coverage = JSON.parse(readFileSync(new URL('../docs/full-course-coverage.json', import.meta.url),'utf8'));
-  assert.equal(coverage.chapters.length, 115);
-  assert.equal(new Set(coverage.chapters.map(c => `${c.lesson}/${c.chapter}`)).size,115);
+  assert.equal(coverage.chapters.length, 125);
+  assert.equal(new Set(coverage.chapters.map(c => `${c.lesson}/${c.chapter}`)).size,125);
   for (const item of coverage.chapters) {
     const section = lessons[item.lesson].sections.find(s => s.id === item.chapter);
     assert.ok(section, `${item.lesson}/${item.chapter}`);
@@ -105,6 +105,7 @@ test('regional explanations include concrete relationships, not just a longer in
     9:['transdüksiyon','internal capsule','C8','arachnoid granulation'],
     10:['pampiniform','suspensory','cardinal','paraurethral'],
     11:['surfactant','Costodiaphragmatic','cricoarytenoid','alveolar duct'],
+    12:['retroperitoneal','vasa recta','pars intramuralis','trigonum vesicae'],
   };
   for (const [n,terms] of Object.entries(expected)) {
     const lesson = JSON.stringify(lessons[n]).toLocaleLowerCase('tr-TR');

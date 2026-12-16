@@ -11,10 +11,12 @@
   "growth-plate",
   "heart-flow",
   "joint-motion",
+  "kidney-section",
   "long-bone",
   "male-path",
   "meninges",
   "muscle-bundle",
+  "nephron-unit",
   "neuron",
   "planes",
   "portal",
@@ -23,6 +25,7 @@
   "spine",
   "synovial",
   "tooth",
+  "urinary-tract",
   "uterus",
   "villus"
 ]

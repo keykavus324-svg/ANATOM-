@@ -1,9 +1,9 @@
 // English translation of lesson 10 — human-written, reviewed, not machine translated.
 export default {
   subtitle: 'Understanding the reproductive organs through structure and position.',
-  intro: 'Although the name of this file is “urogenital system”, the extractable text deals with the male and female reproductive organs. The scope of the web note is limited to that content as well; no separate account of the kidneys or the urinary system has been added here.',
+  intro: 'Although the name of this file is “urogenital system”, the extractable text deals with the male and female reproductive organs. The scope of this lesson is limited to that content as well; the detailed account of the kidneys, nephrons and urinary tract is presented separately in Lesson 12 (Urinary system).',
   imageAlt: 'Representative educational atlas drawing of the uterus, uterine tube and ovaries',
-  scope: 'The source file is named “urogenital system”; its content is male and female reproductive anatomy. The testis and its conducting pathways, the accessory glands, penis–scrotum, ovary–uterine tube–uterus–vagina and the vulva are covered; it does not contain an independent lesson on the urinary system.',
+  scope: 'The source file is named “urogenital system”; its content is male and female reproductive anatomy. The testis and its conducting pathways, the accessory glands, penis–scrotum, ovary–uterine tube–uterus–vagina and the vulva are covered; the kidneys and urinary tract are covered independently in Lesson 12 (Urinary system).',
   glossary: [
     ['Epididymis', 'The duct system associated with sperm maturation and storage.'],
     ['Ovarium', 'The ovary.'],
@@ -21,7 +21,7 @@ export default {
     kapsam: {
       title: 'Reproductive anatomy under the urogenital heading',
       paragraphs: [
-        'Although the title of this source file is the urogenital system, the topic treated is the male and female reproductive organs. A detailed urinary anatomy of the kidney, ureter and bladder is not presented here as a separate lesson. What is explained is the neighbourhood of the reproductive organs to the urinary tract and the fact that the male urethra forms a common route.',
+        'Although the title of this source file is the urogenital system, the topic treated is the male and female reproductive organs. Detailed urinary anatomy of the kidney, ureter and bladder is presented separately under Lesson 12 (Urinary system) rather than here. This lesson explains the neighbourhood of the reproductive organs to the urinary tract and the fact that the male urethra forms a common route.',
         'The gonads produce reproductive cells and sex hormones. The ducts carry the cells, the accessory glands add secretions, and the external genital structures support reproduction and related functions. Placing the organs inside this chain of tasks builds the meaning of the internal–external organ list.',
       ],
       subsections: [
@@ -36,7 +36,7 @@ export default {
           title: 'Understanding the reproductive system through production, transport and support',
           paragraphs: [
             'The male gonad, the testis, produces sperm cells while the female gonad, the ovary, supports oocyte development. Hormone production is the endocrine function a gonad releases into the blood; the release of gametes into ducts or into the surrounding cavity is a different process. The ductus deferens does not produce sperm; the uterus does not produce oocytes; the accessory glands provide fluid components, not gametes. Matching organ names to tasks prevents confusion between ducts and glands that look alike.',
-            'The anterior–posterior neighbourhood of the pelvic organs differs with the sex. In the male the prostate lies below the bladder neck and the rectum behind it. In the female the uterus sits between the bladder and the rectum; the vagina runs behind the bladder and urethra and in front of the rectum. In both arrangements the pelvic floor contributes to organ support and to control of the openings. In the source the urogenital heading covers mainly reproductive anatomy; kidney–nephron physiology is not presented here as if it had been taught.',
+            'The anterior–posterior neighbourhood of the pelvic organs differs with the sex. In the male the prostate lies below the bladder neck and the rectum behind it. In the female the uterus sits between the bladder and the rectum; the vagina runs behind the bladder and urethra and in front of the rectum. In both arrangements the pelvic floor contributes to organ support and to control of the openings. In the source the urogenital heading covers mainly reproductive anatomy; details of the kidney, nephron and urinary tract are covered in Lesson 12 (Urinary system).',
           ],
         },
       ],
