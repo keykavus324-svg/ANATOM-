@@ -129,12 +129,7 @@ export const TERMS = [
   { la: 'Oculus', tr: 'Göz', en: 'eye', lesson: 9 },
   { la: 'Retina', tr: 'Ağ tabaka', en: 'retina', lesson: 9 },
   { la: 'Cochlea', tr: 'İç kulak salyangozu', en: 'cochlea', lesson: 9 },
-  // 10 · Ürogenital
-  { la: 'Ren', tr: 'Böbrek', en: 'kidney', lesson: 10 },
-  { la: 'Nephron', tr: 'Nefron', en: 'nephron', lesson: 10 },
-  { la: 'Ureter', tr: 'İdrar borusu', en: 'ureter', lesson: 10 },
-  { la: 'Vesica urinaria', tr: 'İdrar kesesi', en: 'urinary bladder', lesson: 10 },
-  { la: 'Urethra', tr: 'İdrar yolu', en: 'urethra', lesson: 10 },
+  // 10 · Ürogenital (üreme organları)
   { la: 'Testis', tr: 'Testis', en: 'testis', lesson: 10 },
   { la: 'Epididymis', tr: 'Epididim', en: 'epididymis', lesson: 10 },
   { la: 'Ductus deferens', tr: 'Sperm kanalı', en: 'ductus deferens', lesson: 10 },
@@ -150,6 +145,20 @@ export const TERMS = [
   { la: 'Larynx', tr: 'Gırtlak', en: 'larynx', lesson: 11 },
   { la: 'Pharynx', tr: 'Yutak', en: 'pharynx', lesson: 11 },
   { la: 'Mediastinum', tr: 'Mediasten', en: 'mediastinum', lesson: 11 },
+  // 12 · Üriner sistem
+  { la: 'Ren', tr: 'Böbrek', en: 'kidney', lesson: 12 },
+  { la: 'Nephron', tr: 'Nefron', en: 'nephron', lesson: 12 },
+  { la: 'Ureter', tr: 'İdrar borusu', en: 'ureter', lesson: 12 },
+  { la: 'Vesica urinaria', tr: 'İdrar kesesi', en: 'urinary bladder', lesson: 12 },
+  { la: 'Urethra', tr: 'İdrar yolu', en: 'urethra', lesson: 12 },
+  { la: 'Hilum renale', tr: 'Böbrek hilumu', en: 'renal hilum', lesson: 12 },
+  { la: 'Sinus renalis', tr: 'Böbrek sinüsü', en: 'renal sinus', lesson: 12 },
+  { la: 'Cortex renalis', tr: 'Böbrek korteksi', en: 'renal cortex', lesson: 12 },
+  { la: 'Medulla renalis', tr: 'Böbrek medullası', en: 'renal medulla', lesson: 12 },
+  { la: 'Corpusculum renale', tr: 'Böbrek cisimciği', en: 'renal corpuscle', lesson: 12 },
+  { la: 'Pelvis renalis', tr: 'Böbrek pelvisi', en: 'renal pelvis', lesson: 12 },
+  { la: 'Trigonum vesicae', tr: 'Mesane üçgeni', en: 'trigone of bladder', lesson: 12 },
+  { la: 'Fascia renalis', tr: 'Böbrek fasyası', en: 'renal fascia', lesson: 12 },
 ];
 
 // Türkçe karakter duyarsız eşleştirme: i/ı/İ, ş/s, ğ/g, ü/u, ö/o, ç/c ve

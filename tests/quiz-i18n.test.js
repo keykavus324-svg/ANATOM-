@@ -22,7 +22,7 @@ test('translated quiz sets keep their ids, diagrams, lessons and categories', ()
   for (const lang of ['en', 'ar']) {
     const sets = quizSetsIn(lang);
     assert.deepEqual(sets.map(set => set.id), setIds);
-    assert.equal(sets.length, 12);
+    assert.equal(sets.length, 13);
     sets.forEach((set, i) => {
       assert.notEqual(set.title, quizSets[i].title, `${lang} ${set.id} title is untranslated`);
       assert.notEqual(set.description, quizSets[i].description, `${lang} ${set.id} description is untranslated`);

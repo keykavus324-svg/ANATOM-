@@ -20,7 +20,7 @@ test('term search folds Turkish characters and matches Latin and Turkish spellin
 
 test('terminology covers every lesson with unique Latin and Turkish entries', () => {
   const lessons = new Set(TERMS.map(term => term.lesson));
-  for (let n = 1; n <= 11; n++) assert.ok(lessons.has(n), `lesson ${n}`);
+  for (let n = 1; n <= 12; n++) assert.ok(lessons.has(n), `lesson ${n}`);
   assert.ok(termsIn(4).some(term => term.la === 'Clavicula'));
   const la = TERMS.map(term => term.la);
   assert.equal(new Set(la).size, la.length);
@@ -29,8 +29,8 @@ test('terminology covers every lesson with unique Latin and Turkish entries', ()
   }
 });
 
-test('clinical correlation boxes exist trilingual for lessons 1-11', () => {
-  for (let n = 1; n <= 11; n++) {
+test('clinical correlation boxes exist trilingual for lessons 1-12', () => {
+  for (let n = 1; n <= 12; n++) {
     const notes = CLINICAL_NOTES[n];
     assert.equal(notes.length, 2, `lesson ${n}`);
     for (const note of notes) for (const lang of ['tr', 'en', 'ar']) {

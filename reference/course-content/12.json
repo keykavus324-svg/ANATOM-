@@ -1,0 +1,769 @@
+{
+  "number": 12,
+  "sourceId": "1p1m-Ge5CjGECtwhC5R6e8cNOWZIi3sAd",
+  "sourceName": "Üriner-Sistem BD_202612142037_01809.pdf",
+  "totalPages": 42,
+  "sourceSha256": "2facc58d923b53719fee49a2cbc039338c82d1b318e4964dd8cb211b35add859",
+  "importedAt": "2026-12-16",
+  "extraction": "PyMuPDF native text blocks; every page has a rendered visual fallback; no OCR",
+  "pages": [
+    {
+      "number": 1,
+      "title": "ÜRİNER SİSTEM ANATOMİSİ",
+      "blocks": [
+        "ÜRİNER SİSTEM ANATOMİSİ"
+      ],
+      "text": "ÜRİNER SİSTEM ANATOMİSİ",
+      "image": "pages/12/001.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 2,
+      "title": "Üriner Sistem",
+      "blocks": [
+        "Üriner Sistem",
+        "1.",
+        "Böbrekler",
+        "2. İdrar yolları\nÜreterler",
+        "•\n•",
+        "Vesica\nUrinaria",
+        "•",
+        "Üretra"
+      ],
+      "text": "Üriner Sistem\n\n1.\n\nBöbrekler\n\n2. İdrar yolları\nÜreterler\n\n•\n•\n\nVesica\nUrinaria\n\n•\n\nÜretra",
+      "image": "pages/12/002.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 3,
+      "title": "Renes (böbrekler): İdrarın oluştuğu yer",
+      "blocks": [
+        "",
+        "Renes (böbrekler): İdrarın\noluştuğu yer",
+        "",
+        "Vesica urinaria, Mesane:\nİdrarın toplandığı yer\nİdrar yolları",
+        "ureter İdrarı böbreklerden\nmesaneye taşıyan çift boru\nsistemi",
+        "urethra Mesanedeki idrarı\ndış oama taşıyan tek boru\nsistemi"
+      ],
+      "text": "\n\nRenes (böbrekler): İdrarın\noluştuğu yer\n\n\n\nVesica urinaria, Mesane:\nİdrarın toplandığı yer\nİdrar yolları\n\nureter İdrarı böbreklerden\nmesaneye taşıyan çift boru\nsistemi\n\nurethra Mesanedeki idrarı\ndış oama taşıyan tek boru\nsistemi",
+      "image": "pages/12/003.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 4,
+      "title": "Renes (böbrekler): İdrarın oluştuğu yer",
+      "blocks": [],
+      "text": "",
+      "image": "pages/12/004.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": false
+    },
+    {
+      "number": 5,
+      "title": "Boşaltımın amacı aık maddeleri vücut dışına atmaktır. Boşaltıma yardımcı sistemler şunlardır:",
+      "blocks": [
+        "Boşaltımın amacı aık maddeleri vücut dışına atmaktır. Boşaltıma\nyardımcı sistemler şunlardır:",
+        "•",
+        "1. DERİ: Su az olarak nitrojen ve tuzlar (terleme)",
+        "•",
+        "2. SOLUNUM SİSTEMİ CO2 – Su",
+        "•",
+        "3. SİNDİRİM SİSTEMİ Su, bazı tuzlar, safra ve sindirim aık (gaita)",
+        "•",
+        "4. ÜRİNER SİSTEM Su, Nitrojen, Madensel tuzlar, ilaçlar (idrar)"
+      ],
+      "text": "Boşaltımın amacı aık maddeleri vücut dışına atmaktır. Boşaltıma\nyardımcı sistemler şunlardır:\n\n•\n\n1. DERİ: Su az olarak nitrojen ve tuzlar (terleme)\n\n•\n\n2. SOLUNUM SİSTEMİ CO2 – Su\n\n•\n\n3. SİNDİRİM SİSTEMİ Su, bazı tuzlar, safra ve sindirim aık (gaita)\n\n•\n\n4. ÜRİNER SİSTEM Su, Nitrojen, Madensel tuzlar, ilaçlar (idrar)",
+      "image": "pages/12/005.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 6,
+      "title": "REN, NEPHROS, BÖBREKLER REN, NEPHROS, BÖBREKLER",
+      "blocks": [
+        "REN, NEPHROS,\nBÖBREKLER\nREN, NEPHROS,\nBÖBREKLER",
+        "Su, tuz metabolizmasını\nayarlar, en önemli\nboşaltım organıdır.\nBöbreklerde idrar\noluşurken 3 işlem\ngörülür.",
+        "1.",
+        "SÜZME (FİLTRASYON)",
+        "2.",
+        "SALGILAMA\n(SEKRESYON)",
+        "3.",
+        "EMİLİM (ABSORBSİYON)",
+        "Bu işlevler su, elektrolit ve",
+        "asit baz dengesinin\nsağlanmasında önemli."
+      ],
+      "text": "REN, NEPHROS,\nBÖBREKLER\nREN, NEPHROS,\nBÖBREKLER\n\nSu, tuz metabolizmasını\nayarlar, en önemli\nboşaltım organıdır.\nBöbreklerde idrar\noluşurken 3 işlem\ngörülür.\n\n1.\n\nSÜZME (FİLTRASYON)\n\n2.\n\nSALGILAMA\n(SEKRESYON)\n\n3.\n\nEMİLİM (ABSORBSİYON)\n\nBu işlevler su, elektrolit ve\n\nasit baz dengesinin\nsağlanmasında önemli.",
+      "image": "pages/12/006.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 7,
+      "title": "FONKSİYONLARI",
+      "blocks": [
+        "FONKSİYONLARI",
+        "Nitrojen aıklarını, toksinleri, iyonları idrarla atılmak\nüzere kandan süzer.\nKan hacmini ve kimyasal kompozisyonunu düzenler (su,\ntuz, asit, baz dengesi)\nDüzenleyici enzimler üretir:\n(Renin – kan basıncını ve böbrek fonksiyonlarını düzenler.)\n(Ethropoietin – kemik iliğinde kırmızı kan hücre yapımını",
+        "uyarır.)\nVitamin D’nin aktif forma geçişi böbreklerde olur.\nSuyun ve protein metabolizmasının uç ürünlerinin\natımı(üre)"
+      ],
+      "text": "FONKSİYONLARI\n\nNitrojen aıklarını, toksinleri, iyonları idrarla atılmak\nüzere kandan süzer.\nKan hacmini ve kimyasal kompozisyonunu düzenler (su,\ntuz, asit, baz dengesi)\nDüzenleyici enzimler üretir:\n(Renin – kan basıncını ve böbrek fonksiyonlarını düzenler.)\n(Ethropoietin – kemik iliğinde kırmızı kan hücre yapımını\n\nuyarır.)\nVitamin D’nin aktif forma geçişi böbreklerde olur.\nSuyun ve protein metabolizmasının uç ürünlerinin\natımı(üre)",
+      "image": "pages/12/007.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 8,
+      "title": "Yer ve şekli..",
+      "blocks": [
+        "Yer ve şekli..",
+        "•",
+        "•",
+        "•",
+        "•",
+        "Karın boşluğunun\nüst arka duvarında\nRetroperitoneal..\nT11-L3 seviyesi\nFasulye şeklinde..",
+        "•",
+        "Bir çift organ.."
+      ],
+      "text": "Yer ve şekli..\n\n•\n\n•\n\n•\n\n•\n\nKarın boşluğunun\nüst arka duvarında\nRetroperitoneal..\nT11-L3 seviyesi\nFasulye şeklinde..\n\n•\n\nBir çift organ..",
+      "image": "pages/12/008.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 9,
+      "title": "Yer ve şekli..",
+      "blocks": [],
+      "text": "",
+      "image": "pages/12/009.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": false
+    },
+    {
+      "number": 10,
+      "title": "ÖN KOMŞULUK ÖN KOMŞULUK",
+      "blocks": [
+        "ÖN KOMŞULUK\nÖN KOMŞULUK",
+        "Sağ suprarenal bez",
+        "Sol suprarenal bez",
+        "Mide",
+        "Karaciğer",
+        "Dalak",
+        "Duodenum",
+        "Pankreas",
+        "Colon\ndescendens",
+        "Kolon\n(exura coli",
+        "İnce barsak (jejunum)",
+        "dex.)",
+        "İnce barsak (ileum)"
+      ],
+      "text": "ÖN KOMŞULUK\nÖN KOMŞULUK\n\nSağ suprarenal bez\n\nSol suprarenal bez\n\nMide\n\nKaraciğer\n\nDalak\n\nDuodenum\n\nPankreas\n\nColon\ndescendens\n\nKolon\n(exura coli\n\nİnce barsak (jejunum)\n\ndex.)\n\nİnce barsak (ileum)",
+      "image": "pages/12/010.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 11,
+      "title": "Sol suprarenal bez",
+      "blocks": [
+        "Sol suprarenal bez",
+        "komşuluğu",
+        "Sağ suprarenal bez",
+        "komşuluğu",
+        "Dalak",
+        "Mide",
+        "Pankreas",
+        "Sol Vena renalis",
+        "Sağ Vena renalis",
+        "İnce barsak",
+        "(jejunum)",
+        "Karaciğer sağ lobu",
+        "2.parçası",
+        "Duodenum",
+        "Colon\ndescendens",
+        "(exura coli sin.",
+        "Kolon\n(exura coli",
+        "dex.)",
+        "Ureter",
+        "Ureter",
+        "İnce barsak",
+        "(ileum)",
+        "Ön Komşuluk"
+      ],
+      "text": "Sol suprarenal bez\n\nkomşuluğu\n\nSağ suprarenal bez\n\nkomşuluğu\n\nDalak\n\nMide\n\nPankreas\n\nSol Vena renalis\n\nSağ Vena renalis\n\nİnce barsak\n\n(jejunum)\n\nKaraciğer sağ lobu\n\n2.parçası\n\nDuodenum\n\nColon\ndescendens\n\n(exura coli sin.\n\nKolon\n(exura coli\n\ndex.)\n\nUreter\n\nUreter\n\nİnce barsak\n\n(ileum)\n\nÖn Komşuluk",
+      "image": "pages/12/011.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 12,
+      "title": "Diaphragma",
+      "blocks": [
+        "Diaphragma",
+        "ARKA KOMŞULUK\nARKA KOMŞULUK",
+        "aoa\nv. cava inf.",
+        "Diaphragma",
+        "11.\nkaburga",
+        "12.\nkaburga",
+        "12.\nkaburga",
+        "Musculus\nquadratus\nlumborum",
+        "Musculus\nquadratus\nlumborum",
+        "m. psoas major",
+        "a.v.n. subcostalis\nn. iliohypogastricus\nn. ilioinguinalis\nm. transversus abdominis aponerozu"
+      ],
+      "text": "Diaphragma\n\nARKA KOMŞULUK\nARKA KOMŞULUK\n\naoa\nv. cava inf.\n\nDiaphragma\n\n11.\nkaburga\n\n12.\nkaburga\n\n12.\nkaburga\n\nMusculus\nquadratus\nlumborum\n\nMusculus\nquadratus\nlumborum\n\nm. psoas major\n\na.v.n. subcostalis\nn. iliohypogastricus\nn. ilioinguinalis\nm. transversus abdominis aponerozu",
+      "image": "pages/12/012.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 13,
+      "title": "Dış kenarı konveks, iç kenarı konkav",
+      "blocks": [
+        "Dış kenarı konveks, iç kenarı konkav",
+        "Konkav kenardaki yarık: Hilum Renalis\n(Üreter’in, damarların ve sinirlerin girip\nçıktığı yer) L2 omurların seviyesinde",
+        "Hilus’dan girilen boşluk: Sinus Renalis",
+        "125-175 gr ağırlık",
+        "Extremitas superior",
+        "2 ucu",
+        "Extremitas inferior",
+        "Facies Anterior",
+        "2 yüzü",
+        "Facies Posterior",
+        "Margo medialis",
+        "2 kenarı",
+        "Margo Lateralis"
+      ],
+      "text": "Dış kenarı konveks, iç kenarı konkav\n\nKonkav kenardaki yarık: Hilum Renalis\n(Üreter’in, damarların ve sinirlerin girip\nçıktığı yer) L2 omurların seviyesinde\n\nHilus’dan girilen boşluk: Sinus Renalis\n\n125-175 gr ağırlık\n\nExtremitas superior\n\n2 ucu\n\nExtremitas inferior\n\nFacies Anterior\n\n2 yüzü\n\nFacies Posterior\n\nMargo medialis\n\n2 kenarı\n\nMargo Lateralis",
+      "image": "pages/12/013.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 14,
+      "title": "Sağ böbrek",
+      "blocks": [
+        "T12",
+        "T12",
+        "Sağ böbrek",
+        "L3",
+        "Ureter",
+        "Vesica urinaria"
+      ],
+      "text": "T12\n\nT12\n\nSağ böbrek\n\nL3\n\nUreter\n\nVesica urinaria",
+      "image": "pages/12/014.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 15,
+      "title": "Sağ böbrek soldakinden 1,5 cm aşağıdadır (karaciğerden dolayı)",
+      "blocks": [
+        "Sağ böbrek soldakinden 1,5 cm aşağıdadır (karaciğerden dolayı)"
+      ],
+      "text": "Sağ böbrek soldakinden 1,5 cm aşağıdadır (karaciğerden dolayı)",
+      "image": "pages/12/015.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 16,
+      "title": "Moolojisi..",
+      "blocks": [
+        "Moolojisi..",
+        "6",
+        "11",
+        "Margo\nlateralis",
+        "Konveks",
+        "yüzler",
+        "Ureter",
+        "3"
+      ],
+      "text": "Moolojisi..\n\n6\n\n11\n\nMargo\nlateralis\n\nKonveks\n\nyüzler\n\nUreter\n\n3",
+      "image": "pages/12/016.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 17,
+      "title": "Böbreği Saran Zarlar",
+      "blocks": [
+        "Böbreği Saran Zarlar",
+        "Dıştan içe doğru:\nA-) Fascia renalis B-) Capsula adiposa C-) Capsula brosa"
+      ],
+      "text": "Böbreği Saran Zarlar\n\nDıştan içe doğru:\nA-) Fascia renalis B-) Capsula adiposa C-) Capsula brosa",
+      "image": "pages/12/017.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 18,
+      "title": "Böbreği Saran Kılıar (içten dışa doğru)",
+      "blocks": [
+        "Böbreği Saran Kılıar (içten dışa doğru)",
+        "Fascia renalis",
+        "Ön yaprak (fascia prerenalis)",
+        "Arka yaprak (fascia retrorenalis)",
+        "Capsula\nadiposa",
+        "Capsula brosa",
+        "m. quadratus lumborum\nm. psoas major",
+        "Böbreği yerinde tutan en önemli oluşumlar böbreğin damarları ve fascia renalis’tir\nAyrıca capsula adiposa ve pararenal yağ tabakası da böbreği yerinde tutan diğer oluşumlardandır"
+      ],
+      "text": "Böbreği Saran Kılıar (içten dışa doğru)\n\nFascia renalis\n\nÖn yaprak (fascia prerenalis)\n\nArka yaprak (fascia retrorenalis)\n\nCapsula\nadiposa\n\nCapsula brosa\n\nm. quadratus lumborum\nm. psoas major\n\nBöbreği yerinde tutan en önemli oluşumlar böbreğin damarları ve fascia renalis’tir\nAyrıca capsula adiposa ve pararenal yağ tabakası da böbreği yerinde tutan diğer oluşumlardandır",
+      "image": "pages/12/018.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 19,
+      "title": "Hilum Renalis : Veikal yarık şeklindeki içe öne bakan yapı. İçinde v.a. renalis ve pelvis renalis…",
+      "blocks": [
+        "Hilum Renalis : Veikal yarık şeklindeki içe öne\nbakan yapı. İçinde v.a. renalis ve pelvis renalis\nbulunur.",
+        "Sinus Renalis: Hilumun çıkarıldığında görülen\nboşluk.",
+        "Calix minör, major ve pelvis renalis: sinüs\niçinde yer alır. calix minör içindeki kabaılara\npapillae renalis denir. Bu kabaılar üzerinde\nforamina papillaria denen toplayıcı kanallar yer\nalır. her bir papilla bir calix minör tarafından\nsarılmıştır. Calix minörlerin 2 yada 3 tanesi\nbirleşip calix major oluşturur. Calix majörlerin\nbirleşmesi ile de pelvis renalis oluşur. Buradan\nsonrada L1 seviyesinde ureter olarak devam\neder."
+      ],
+      "text": "Hilum Renalis : Veikal yarık şeklindeki içe öne\nbakan yapı. İçinde v.a. renalis ve pelvis renalis\nbulunur.\n\nSinus Renalis: Hilumun çıkarıldığında görülen\nboşluk.\n\nCalix minör, major ve pelvis renalis: sinüs\niçinde yer alır. calix minör içindeki kabaılara\npapillae renalis denir. Bu kabaılar üzerinde\nforamina papillaria denen toplayıcı kanallar yer\nalır. her bir papilla bir calix minör tarafından\nsarılmıştır. Calix minörlerin 2 yada 3 tanesi\nbirleşip calix major oluşturur. Calix majörlerin\nbirleşmesi ile de pelvis renalis oluşur. Buradan\nsonrada L1 seviyesinde ureter olarak devam\neder.",
+      "image": "pages/12/019.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 20,
+      "title": "Böbrek parankiması 2 ayrı cevherden oluşur.",
+      "blocks": [
+        "Böbrek parankiması 2 ayrı cevherden oluşur.",
+        "Coex renalis\nBowman kapsülü",
+        "Glomerulus\nİdrar kanalları",
+        "Medulla renalis",
+        "İdrar kanalları",
+        "Pelvis renalis\nİdrar toplanır."
+      ],
+      "text": "Böbrek parankiması 2 ayrı cevherden oluşur.\n\nCoex renalis\nBowman kapsülü\n\nGlomerulus\nİdrar kanalları\n\nMedulla renalis\n\nİdrar kanalları\n\nPelvis renalis\nİdrar toplanır.",
+      "image": "pages/12/020.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 21,
+      "title": "Coex renalis",
+      "blocks": [
+        "Coex renalis",
+        "Medulla renalis",
+        "Calix renalis minor",
+        "Calix renalis major",
+        "Pelvis renalis"
+      ],
+      "text": "Coex renalis\n\nMedulla renalis\n\nCalix renalis minor\n\nCalix renalis major\n\nPelvis renalis",
+      "image": "pages/12/021.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 22,
+      "title": "Coex renalis",
+      "blocks": [],
+      "text": "",
+      "image": "pages/12/022.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": false
+    },
+    {
+      "number": 23,
+      "title": "Coex renalis",
+      "blocks": [
+        "Coex renalis nefrogen dokudan gelişmiştir. İdrarı yapan\noluşumları içerir. (Malpighi cisimcikleri). Malpighi piramid\ntabanından böbreğin dış yüzüne doğru dik giden çizgilere\nFerrein uzantıları denir.",
+        "Malpighi cisimciği içinde Bowmann kapsülü ve glomerulus\nyer alır. Bowman kapsulu içinde glomerulus bunlara ait idrar\nkanalları ve idrarı oluşturan küçük bir ünite yer alır. Bu küçük\nüniteye Nefron adı verilir."
+      ],
+      "text": "Coex renalis nefrogen dokudan gelişmiştir. İdrarı yapan\noluşumları içerir. (Malpighi cisimcikleri). Malpighi piramid\ntabanından böbreğin dış yüzüne doğru dik giden çizgilere\nFerrein uzantıları denir.\n\nMalpighi cisimciği içinde Bowmann kapsülü ve glomerulus\nyer alır. Bowman kapsulu içinde glomerulus bunlara ait idrar\nkanalları ve idrarı oluşturan küçük bir ünite yer alır. Bu küçük\nüniteye Nefron adı verilir.",
+      "image": "pages/12/023.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 24,
+      "title": "Nefron",
+      "blocks": [
+        "Nefron",
+        "Böbreğin en küçük fonksiyonel ünitesidir. Üç kısımdan oluşur:",
+        "Glomerül,",
+        "Bowman kapsülü,",
+        "Böbrek tubulileri"
+      ],
+      "text": "Nefron\n\nBöbreğin en küçük fonksiyonel ünitesidir. Üç kısımdan oluşur:\n\nGlomerül,\n\nBowman kapsülü,\n\nBöbrek tubulileri",
+      "image": "pages/12/024.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 25,
+      "title": "ince",
+      "blocks": [
+        "ince",
+        "plazma",
+        "Tubuller\nGlomerul",
+        "kalın",
+        "Bowman kapsülü",
+        "1500-1800 litre kan"
+      ],
+      "text": "ince\n\nplazma\n\nTubuller\nGlomerul\n\nkalın\n\nBowman kapsülü\n\n1500-1800 litre kan",
+      "image": "pages/12/025.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 26,
+      "title": "Tubulus distalis contous",
+      "blocks": [
+        "Tubulus distalis contous",
+        "Toplayıcı",
+        "kanal\nTubulus\nproximalis",
+        "contous",
+        "Su\nemilimi\nidrarda\nkoyulaş",
+        "ma\nADH\nhormon",
+        "a. arcuata",
+        "v. arcuata",
+        "Henle kulpu"
+      ],
+      "text": "Tubulus distalis contous\n\nToplayıcı\n\nkanal\nTubulus\nproximalis\n\ncontous\n\nSu\nemilimi\nidrarda\nkoyulaş\n\nma\nADH\nhormon\n\na. arcuata\n\nv. arcuata\n\nHenle kulpu",
+      "image": "pages/12/026.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 27,
+      "title": "venül Eerent aeriol",
+      "blocks": [
+        "venül\nEerent aeriol",
+        "Aerent aeriol",
+        "NEFRON\nnefron",
+        "Toplayıcı",
+        "kanal",
+        "Bowman kapsülü"
+      ],
+      "text": "venül\nEerent aeriol\n\nAerent aeriol\n\nNEFRON\nnefron\n\nToplayıcı\n\nkanal\n\nBowman kapsülü",
+      "image": "pages/12/027.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 28,
+      "title": "venül Eerent aeriol",
+      "blocks": [],
+      "text": "",
+      "image": "pages/12/028.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": false
+    },
+    {
+      "number": 29,
+      "title": "İdrarı ileten yollar",
+      "blocks": [
+        "İdrarı ileten yollar",
+        "Toplayıcı tüpler\nToplayıcı tüpler",
+        "Papilla renalis\nPapilla renalis",
+        "calyx minor\ncalyx minor",
+        "calyx major\ncalyx major",
+        "pelvis renalis\npelvis renalis",
+        "ureter\nureter\nPapilla renalis"
+      ],
+      "text": "İdrarı ileten yollar\n\nToplayıcı tüpler\nToplayıcı tüpler\n\nPapilla renalis\nPapilla renalis\n\ncalyx minor\ncalyx minor\n\ncalyx major\ncalyx major\n\npelvis renalis\npelvis renalis\n\nureter\nureter\nPapilla renalis",
+      "image": "pages/12/029.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 30,
+      "title": "BÖBREKLERİN DAMARLARI\u0001\u0001 \u0001",
+      "blocks": [
+        "BÖBREKLERİN DAMARLARI\u0001\u0001\n\u0001",
+        "Kardiak kan atımının % 20-25’i böbreklerden geçer.\u0001",
+        "BÖBREKLERİN DAMARLARI\u0001\u0001\n\u0001\nKardiak kan atımının % 20-25’i böbreklerden geçer.\u0001",
+        "a. renalis",
+        "v. renalis\na. segmentalis",
+        "v. interlobaris",
+        "a. interlobaris",
+        "v. arcuata",
+        "a. arcuata",
+        "v. interlobularis",
+        "a. interlobularis",
+        "Aerent aeriol\nEerent aeriol",
+        "(venül)",
+        "NEFRON"
+      ],
+      "text": "BÖBREKLERİN DAMARLARI\u0001\u0001\n\u0001\n\nKardiak kan atımının % 20-25’i böbreklerden geçer.\u0001\n\nBÖBREKLERİN DAMARLARI\u0001\u0001\n\u0001\nKardiak kan atımının % 20-25’i böbreklerden geçer.\u0001\n\na. renalis\n\nv. renalis\na. segmentalis\n\nv. interlobaris\n\na. interlobaris\n\nv. arcuata\n\na. arcuata\n\nv. interlobularis\n\na. interlobularis\n\nAerent aeriol\nEerent aeriol\n\n(venül)\n\nNEFRON",
+      "image": "pages/12/030.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 31,
+      "title": "a. segmentalis apicalis (sup.)",
+      "blocks": [
+        "a. segmentalis apicalis (sup.)",
+        "a. segmentalis anterior sup.",
+        "a. interlobaris",
+        "a. arcuata",
+        "Aeria renalis",
+        "a. interlobularis",
+        "a. segmentalis posterior",
+        "a. segmentalis anterior inf.",
+        "a. segmentalis inferior",
+        "Vas aerents- glomerulus-vas eerens-v. interlobularis-v.arcuata-v.interlobaris-",
+        "v.segmenatlis- v renalis- vena cava infeior"
+      ],
+      "text": "a. segmentalis apicalis (sup.)\n\na. segmentalis anterior sup.\n\na. interlobaris\n\na. arcuata\n\nAeria renalis\n\na. interlobularis\n\na. segmentalis posterior\n\na. segmentalis anterior inf.\n\na. segmentalis inferior\n\nVas aerents- glomerulus-vas eerens-v. interlobularis-v.arcuata-v.interlobaris-\n\nv.segmenatlis- v renalis- vena cava infeior",
+      "image": "pages/12/031.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 32,
+      "title": "URETER",
+      "blocks": [
+        "URETER",
+        "Pelvis renalis’den başlayan ve idrarı\nidrar kesesine taşıyan ince bir borudur.",
+        "Uzunluğu 25- 30 cm ve kalınlığı 0.8-1\ncm",
+        "Uretlerin duvarları oldukça kalındır.\nLümeni 3-5 mm kadardır.",
+        "Sol ureter 1 cm daha uzundur.",
+        "Mesanenin fundus kısmına açılır.",
+        "Ureter bulunduğu yere göre üç kısmda",
+        "incelenir:",
+        "pars abdominalis,",
+        "-pars pelvina",
+        "-pars intramuralis"
+      ],
+      "text": "URETER\n\nPelvis renalis’den başlayan ve idrarı\nidrar kesesine taşıyan ince bir borudur.\n\nUzunluğu 25- 30 cm ve kalınlığı 0.8-1\ncm\n\nUretlerin duvarları oldukça kalındır.\nLümeni 3-5 mm kadardır.\n\nSol ureter 1 cm daha uzundur.\n\nMesanenin fundus kısmına açılır.\n\nUreter bulunduğu yere göre üç kısmda\n\nincelenir:\n\npars abdominalis,\n\n-pars pelvina\n\n-pars intramuralis",
+      "image": "pages/12/032.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 33,
+      "title": "DARLIKLARI DARLIKLARI",
+      "blocks": [
+        "DARLIKLARI\nDARLIKLARI",
+        "1.",
+        "Pelvis renalis’ten çıktığı\nyer\nPelvis renalis’ten çıktığı\nyer",
+        "2.",
+        "Pelvis minor’a girdiği yer\n(Linea terminalisi\nçaprazladığı yer)",
+        "Pelvis minor’a girdiği yer\n(Linea terminalisi\nçaprazladığı yer)",
+        "3.",
+        "Mesane duvarında,\nintramural parça\nMesane duvarında,\nintramural parça\n\n(en dar yer)\n(en dar yer)\n\nTaşlar daha çok bu darlıkta",
+        "kalır.\nTaşlar daha çok bu darlıkta",
+        "kalır.\n! !"
+      ],
+      "text": "DARLIKLARI\nDARLIKLARI\n\n1.\n\nPelvis renalis’ten çıktığı\nyer\nPelvis renalis’ten çıktığı\nyer\n\n2.\n\nPelvis minor’a girdiği yer\n(Linea terminalisi\nçaprazladığı yer)\n\nPelvis minor’a girdiği yer\n(Linea terminalisi\nçaprazladığı yer)\n\n3.\n\nMesane duvarında,\nintramural parça\nMesane duvarında,\nintramural parça\n\n(en dar yer)\n(en dar yer)\n\nTaşlar daha çok bu darlıkta\n\nkalır.\nTaşlar daha çok bu darlıkta\n\nkalır.\n! !",
+      "image": "pages/12/033.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 34,
+      "title": "Üreter seyri boyunca komşu olduğu damarlardan gelen",
+      "blocks": [
+        "Üreter seyri boyunca komşu\nolduğu damarlardan gelen",
+        "r. Ureterici ‘ ler ile beslenir.",
+        "A. renalis\nAoa abdominalis\nA. testicularis (ovarica)\nA. iliaca communis\nA. iliaca interna\nAa. vesicales superiores\nA. vesicalis inferior\nA. uterina"
+      ],
+      "text": "Üreter seyri boyunca komşu\nolduğu damarlardan gelen\n\nr. Ureterici ‘ ler ile beslenir.\n\nA. renalis\nAoa abdominalis\nA. testicularis (ovarica)\nA. iliaca communis\nA. iliaca interna\nAa. vesicales superiores\nA. vesicalis inferior\nA. uterina",
+      "image": "pages/12/034.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 35,
+      "title": "Vesica urinaria (mesane)",
+      "blocks": [
+        "Vesica urinaria (mesane)",
+        "•",
+        "İdrarın dışarı atılıncaya kadar depo edildiği,",
+        "•",
+        "Kas ve zardan yapılmış torba eklinde bir organdır.",
+        "•",
+        "Normal hacmi 220 ml civarında olup 500 ml ye kadarda idrar toplanabilir.",
+        "•",
+        "İç yüzünde urethranın iç deliği (ostium urethra internum) bulunur.",
+        "•",
+        "Kadınlarda prostat olmadığı için daha aşağıdadır."
+      ],
+      "text": "Vesica urinaria (mesane)\n\n•\n\nİdrarın dışarı atılıncaya kadar depo edildiği,\n\n•\n\nKas ve zardan yapılmış torba eklinde bir organdır.\n\n•\n\nNormal hacmi 220 ml civarında olup 500 ml ye kadarda idrar toplanabilir.\n\n•\n\nİç yüzünde urethranın iç deliği (ostium urethra internum) bulunur.\n\n•\n\nKadınlarda prostat olmadığı için daha aşağıdadır.",
+      "image": "pages/12/035.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 36,
+      "title": "Apex vesicae: Üst tepe kısmı Fundus vesicae: Arka alt kısım Corpus vesicae: Apex ile fundus arası…",
+      "blocks": [
+        "Apex vesicae: Üst tepe kısmı\nFundus vesicae: Arka alt kısım\nCorpus vesicae: Apex ile fundus arası\nCeix vesicae: hareketsiz, ön altta kalan kısım",
+        "Fossa retroureterica",
+        "Ostium ureteris"
+      ],
+      "text": "Apex vesicae: Üst tepe kısmı\nFundus vesicae: Arka alt kısım\nCorpus vesicae: Apex ile fundus arası\nCeix vesicae: hareketsiz, ön altta kalan kısım\n\nFossa retroureterica\n\nOstium ureteris",
+      "image": "pages/12/036.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 37,
+      "title": "URETHRA (İDRAR YOLU= SİYEK)",
+      "blocks": [
+        "URETHRA (İDRAR YOLU= SİYEK)",
+        "•",
+        "Mesaneden sonra gelen",
+        "URETHRA\nMASCULİNA",
+        "kısımdır.",
+        "•",
+        "Kadında (urethra feminina)",
+        "urethradan sadece idrar",
+        "geçerken, erkekte (urethra",
+        "masculina) hem idrar hem",
+        "de ejeculat geçer.",
+        "•",
+        "18-20 cm uzunluğundadır.",
+        "•",
+        "3-12 mm çapındadır.",
+        "•",
+        "Ostium urethra",
+        "internumdam başlar. Glans",
+        "penis’teki ostium urethra",
+        "externum’da sonlanır."
+      ],
+      "text": "URETHRA (İDRAR YOLU= SİYEK)\n\n•\n\nMesaneden sonra gelen\n\nURETHRA\nMASCULİNA\n\nkısımdır.\n\n•\n\nKadında (urethra feminina)\n\nurethradan sadece idrar\n\ngeçerken, erkekte (urethra\n\nmasculina) hem idrar hem\n\nde ejeculat geçer.\n\n•\n\n18-20 cm uzunluğundadır.\n\n•\n\n3-12 mm çapındadır.\n\n•\n\nOstium urethra\n\ninternumdam başlar. Glans\n\npenis’teki ostium urethra\n\nexternum’da sonlanır.",
+      "image": "pages/12/037.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 38,
+      "title": "BÖLÜMLERİ",
+      "blocks": [
+        "BÖLÜMLERİ",
+        "•",
+        "Pars İntramuralis",
+        "•",
+        "Pars prostatica",
+        "•",
+        "Pars membranecea",
+        "•",
+        "Pars spongiosum",
+        "M.\nSphincter",
+        "urethra\nexternus"
+      ],
+      "text": "BÖLÜMLERİ\n\n•\n\nPars İntramuralis\n\n•\n\nPars prostatica\n\n•\n\nPars membranecea\n\n•\n\nPars spongiosum\n\nM.\nSphincter\n\nurethra\nexternus",
+      "image": "pages/12/038.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 39,
+      "title": "Darlıkları",
+      "blocks": [
+        "Darlıkları",
+        "ostium urethra int.",
+        "*\n*\n*",
+        "1. Pars Prostatica\n1. Pars prostatica",
+        "x",
+        "3-4 cm.\n3-4 cm.",
+        "Membranöz urethra",
+        "2. Pars membranacea",
+        "1-2cm.\n1-2cm.",
+        "*",
+        "x",
+        "2. Fossa Bulbaris",
+        "15cm.\n15cm.",
+        "3. Pars\nspongiosum",
+        "Genişlikleri",
+        "18-20 cm.\n18-20 cm.",
+        "x",
+        "fossa navicularis urethra",
+        "ostium urethra ext.",
+        "*\n*\n*"
+      ],
+      "text": "Darlıkları\n\nostium urethra int.\n\n*\n*\n*\n\n1. Pars Prostatica\n1. Pars prostatica\n\nx\n\n3-4 cm.\n3-4 cm.\n\nMembranöz urethra\n\n2. Pars membranacea\n\n1-2cm.\n1-2cm.\n\n*\n\nx\n\n2. Fossa Bulbaris\n\n15cm.\n15cm.\n\n3. Pars\nspongiosum\n\nGenişlikleri\n\n18-20 cm.\n18-20 cm.\n\nx\n\nfossa navicularis urethra\n\nostium urethra ext.\n\n*\n*\n*",
+      "image": "pages/12/039.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 40,
+      "title": "URETHRA FEMİNİNA",
+      "blocks": [
+        "URETHRA FEMİNİNA",
+        "•",
+        "•",
+        "•",
+        "3-5 cm uzunluğunda 6-7\nmm çapında bir yapıdır.\nOstium urethra\ninternum’dan başlar\nVestibulum vagina’da\nclitoris’in 1,5-2 cm altında\nostium urethra externum’da\nsonlanır.",
+        "•",
+        "Kadın urethrasının düz\nolması ve daha fazla\ngenişleme kabiliyeti\nnedeniyle sonda ve\nsistoskopi’ye daha müsait."
+      ],
+      "text": "URETHRA FEMİNİNA\n\n•\n\n•\n\n•\n\n3-5 cm uzunluğunda 6-7\nmm çapında bir yapıdır.\nOstium urethra\ninternum’dan başlar\nVestibulum vagina’da\nclitoris’in 1,5-2 cm altında\nostium urethra externum’da\nsonlanır.\n\n•\n\nKadın urethrasının düz\nolması ve daha fazla\ngenişleme kabiliyeti\nnedeniyle sonda ve\nsistoskopi’ye daha müsait.",
+      "image": "pages/12/040.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    },
+    {
+      "number": 41,
+      "title": "URETHRA FEMİNİNA",
+      "blocks": [],
+      "text": "",
+      "image": "pages/12/041.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": false
+    },
+    {
+      "number": 42,
+      "title": "İYİ GÜNLER",
+      "blocks": [
+        "İYİ GÜNLER"
+      ],
+      "text": "İYİ GÜNLER",
+      "image": "pages/12/042.webp",
+      "width": 1600,
+      "height": 1132,
+      "hasExtractableText": true
+    }
+  ]
+}

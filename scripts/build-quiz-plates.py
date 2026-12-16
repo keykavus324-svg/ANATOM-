@@ -268,6 +268,31 @@ LESSON_PINS = {
         (2, (250, 40), (265, 130)),
         (3, (450, 420), (555, 430)),
     ],
+    'kidney-section': [
+        (1, (585, 82), (464, 118)),
+        (2, (610, 178), (460, 216)),
+        (3, (600, 268), (416, 242)),
+        (4, (548, 372), (390, 292)),
+        (5, (180, 292), (354, 226)),
+        (6, (160, 198), (286, 214)),
+        (7, (185, 384), (296, 370)),
+    ],
+    'nephron-unit': [
+        (1, (82, 198), (206, 118)),
+        (2, (278, 225), (344, 102)),
+        (3, (292, 358), (382, 358)),
+        (4, (502, 218), (514, 126)),
+        (5, (682, 265), (596, 265)),
+    ],
+    'urinary-tract': [
+        (1, (155, 108), (292, 128)),
+        (2, (595, 108), (468, 108)),
+        (3, (155, 192), (328, 152)),
+        (4, (155, 272), (335, 268)),
+        (5, (155, 355), (334, 344)),
+        (6, (585, 355), (392, 372)),
+        (7, (570, 422), (382, 422)),
+    ],
 }
 
 EXAM_H = 480
@@ -361,6 +386,9 @@ def build_lesson_plates():
     meta = lesson_meta()
     targets = {}
     for name, pins in LESSON_PINS.items():
+        if not os.path.exists(os.path.join(SRC, f'{name}.png')):
+            print(f'skip lesson (no source in this checkout): {name}')
+            continue
         data = lesson_image(name)
         markers = ''.join(pin(n, label, target) for n, label, target in pins)
         figure = meta[name]
@@ -398,8 +426,13 @@ def sync_diagram_pins(targets):
             '// Coordinates are SVG viewBox space (760 × 460).\n'
             'export const diagramPins = ' + json.dumps(pins, separators=(',', ':')) + ';\n'
         )
-    with open(os.path.join(ROOT, 'scripts', 'plated-lessons.json'), 'w', encoding='utf-8') as handle:
-        handle.write(json.dumps(sorted(targets), indent=2) + '\n')
+    plated_path = os.path.join(ROOT, 'scripts', 'plated-lessons.json')
+    existing = set()
+    if os.path.exists(plated_path):
+        with open(plated_path, encoding='utf-8') as handle:
+            existing = set(json.load(handle))
+    with open(plated_path, 'w', encoding='utf-8') as handle:
+        handle.write(json.dumps(sorted(existing | set(targets)), indent=2) + '\n')
     print('diagramPins.js synced for', ', '.join(sorted(targets)))
 
 
@@ -501,8 +534,14 @@ def build_exam_plates():
             handle.write(svg + '\n')
         plated.append(name)
         print(f'exam/{name}.svg: {len(svg) // 1024} KB, {len(pins)} pins')
-    with open(os.path.join(ROOT, 'scripts', 'plated-exam.json'), 'w', encoding='utf-8') as handle:
-        handle.write(json.dumps(sorted(plated), indent=2) + '\n')
+    exam_plated_path = os.path.join(ROOT, 'scripts', 'plated-exam.json')
+    if plated or not os.path.exists(exam_plated_path):
+        existing = set()
+        if os.path.exists(exam_plated_path):
+            with open(exam_plated_path, encoding='utf-8') as handle:
+                existing = set(json.load(handle))
+        with open(exam_plated_path, 'w', encoding='utf-8') as handle:
+            handle.write(json.dumps(sorted(existing | set(plated)), indent=2) + '\n')
     return plated
 
 

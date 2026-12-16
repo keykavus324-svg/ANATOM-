@@ -5,8 +5,8 @@ import { examTeaching, examSources, teachingForLesson, teachingForSection } from
 import { examVisuals } from '../src/content/exam/visuals.js';
 import { lessons, lessonWords } from '../src/data/lessons.js';
 
-test('42 authored explanations attach to real lesson sections with substantive prose, comparisons and rationales', () => {
-  assert.equal(examTeaching.length, 42);
+test('44 authored explanations attach to real lesson sections with substantive prose, comparisons and rationales', () => {
+  assert.equal(examTeaching.length, 44);
   assert.equal(new Set(examTeaching.map(item => item.id)).size, examTeaching.length);
   for (const item of examTeaching) {
     assert.ok(lessons[item.lesson].sections.some(section => section.id === item.section), item.id);
@@ -23,7 +23,7 @@ test('42 authored explanations attach to real lesson sections with substantive p
     }
     assert.ok(teachingForSection(item.lesson, item.section).includes(item));
   }
-  for (let n = 1; n <= 11; n++) assert.ok(teachingForLesson(n).length, `lesson ${n}`);
+  for (let n = 1; n <= 12; n++) assert.ok(teachingForLesson(n).length, `lesson ${n}`);
   assert.equal(teachingForLesson(0).length, 0);
 });
 
@@ -66,7 +66,7 @@ test('6 additional instructional visuals exist with self-contained accessible le
 });
 
 test('reading time counts added teaching and visual keys exactly once, without counting quiz UI', () => {
-  for (let n = 1; n <= 11; n++) {
+  for (let n = 1; n <= 12; n++) {
     const lesson = lessons[n];
     const baseWords = lessonWords(structuredClone(lesson));
     const additions = teachingForLesson(n).flatMap(item => {

@@ -16,7 +16,7 @@ import { loadTranslationPack } from '../src/content/packs/index.js';
 import { routeFromHash } from '../src/routing.js';
 const index = buildResearchIndex('tr', notes);
 test('lens evidence has unique stable IDs, real source sections, and shared hits within a single passage', () => {
-  assert.equal(index.figures.length, 26);
+  assert.equal(index.figures.length, 29);
   assert.equal(new Set(index.rows.map((r) => r.id)).size, index.rows.length);
   for (const row of index.rows)
     assert.equal(

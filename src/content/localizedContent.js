@@ -52,6 +52,10 @@ export const noteTranslations = {
     en: { title: 'Respiratory system', description: 'The anatomical structure of the airways and the lungs.' },
     ar: { title: 'الجهاز التنفسي', description: 'البنية التشريحية للمجاري التنفسية والرئتين.' },
   },
+  12: {
+    en: { title: 'Urinary system', description: 'Anatomical structure of the kidneys, ureters, bladder and urethra.' },
+    ar: { title: 'الجهاز البولي', description: 'البنية التشريحية للكليتين والحالبين والمثانة والإحليل.' },
+  },
 };
 
 export const categorySlugs = {

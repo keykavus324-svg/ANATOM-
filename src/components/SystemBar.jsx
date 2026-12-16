@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bone, Dumbbell, HeartPulse, Brain, Wind, UtensilsCrossed } from 'lucide-react';
+import { Bone, Dumbbell, HeartPulse, Brain, Wind, UtensilsCrossed, Droplets } from 'lucide-react';
 import { useI18n } from '../i18n.jsx';
 
 const SYSTEMS = [
@@ -9,6 +9,7 @@ const SYSTEMS = [
   { lesson: 9, label: 'Sinir', Icon: Brain },
   { lesson: 11, label: 'Solunum', Icon: Wind },
   { lesson: 8, label: 'Sindirim', Icon: UtensilsCrossed },
+  { lesson: 12, label: 'Üriner', Icon: Droplets },
 ];
 
 // Sistemler arası tek dokunuşluk geçiş: sayfa kaydırmadan derse atlar.

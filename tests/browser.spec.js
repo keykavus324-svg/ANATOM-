@@ -4,7 +4,7 @@ test('catalog, Turkish/Latin search, filtering, sorting and view controls', asyn
   const errors = [];
   page.on('pageerror', err => errors.push(err.message));
   await page.goto('/');
-  await expect(page.locator('.note-card')).toHaveCount(12);
+  await expect(page.locator('.note-card')).toHaveCount(13);
   await page.getByRole('searchbox').fill('DOLASIM');
   await expect(page.locator('.note-card')).toHaveCount(1);
   await expect(page.locator('.note-card h3')).toHaveText('Dolaşım Sistemi');
@@ -16,7 +16,7 @@ test('catalog, Turkish/Latin search, filtering, sorting and view controls', asyn
   await page.getByRole('searchbox').fill('xyznotfound');
   await expect(page.locator('.empty-state')).toBeVisible();
   await page.getByRole('button', {name:'Filtreleri temizle'}).click();
-  await expect(page.locator('.note-card')).toHaveCount(12);
+  await expect(page.locator('.note-card')).toHaveCount(13);
   await page.getByLabel('Notları sırala').selectOption('reverse');
   await expect(page.locator('.note-card h3').first()).toHaveText('Önerilen Atlaslar ve Kitaplar');
   await page.getByLabel('Liste görünümü').click();
@@ -54,7 +54,7 @@ test('reader uses exact source IDs, next/previous, completion, and Escape', asyn
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
   await page.reload();
-  await expect(page.locator('.study-note')).toContainText('1 / 12');
+  await expect(page.locator('.study-note')).toContainText('1 / 13');
   await page.getByRole('button',{name:'Okumaya devam et'}).click();
   await expect(page.getByRole('dialog').locator('h2')).toHaveText('Anatomiye Giriş');
 });
@@ -80,9 +80,9 @@ test('narrow mobile layout has no horizontal overflow and navigation works', asy
   await expect(page.locator('.sidebar')).not.toBeVisible();
   await page.screenshot({path:'.playwright/mobile.png',fullPage:true});
   await page.getByRole('button',{name:'Menüyü aç'}).click();
-  await page.getByRole('button',{name:'Ders Kütüphanesi 12',exact:true}).click();
+  await page.getByRole('button',{name:'Ders Kütüphanesi 13',exact:true}).click();
   await expect(page.locator('.plate-hero')).toHaveCount(0);
-  await expect(page.locator('.note-card')).toHaveCount(12);
+  await expect(page.locator('.note-card')).toHaveCount(13);
   await page.getByRole('button',{name:'Menüyü aç'}).click();
   await page.getByRole('button',{name:'Hocamız Hakkında',exact:true}).click();
   await expect(page.locator('.profile-panel')).toBeVisible();
@@ -92,7 +92,7 @@ test('narrow mobile layout has no horizontal overflow and navigation works', asy
 test('desktop screenshot and corrupt-storage recovery', async ({ page }) => {
   await page.addInitScript(()=>{ localStorage.setItem('anatom-saved','broken JSON'); localStorage.setItem('anatom-completed','{"bad":true}'); });
   await page.goto('/');
-  await expect(page.locator('.note-card')).toHaveCount(12);
+  await expect(page.locator('.note-card')).toHaveCount(13);
   await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:'.playwright/desktop.png',fullPage:true});
 });
@@ -101,8 +101,8 @@ test('web and PDF readers are separate modes with consistent source attribution'
   await page.route('https://drive.google.com/file/d/**/preview', route => route.fulfill({contentType:'text/html',body:'<html><body>PDF fixture</body></html>'}));
   await page.goto('/');
   await expect(page).toHaveTitle(/ANATOMİ/);
-  await expect(page.locator('.card-web-button')).toHaveCount(12);
-  await expect(page.locator('.card-pdf-button')).toHaveCount(12);
+  await expect(page.locator('.card-web-button')).toHaveCount(13);
+  await expect(page.locator('.card-pdf-button')).toHaveCount(13);
   await page.getByRole('button',{name:'Dolaşım Sistemi: sitede oku',exact:true}).click();
   await expect(page).toHaveURL(/#\/ders\/7$/);
   await expect(page.locator('.lesson-hero h1')).toHaveText('Dolaşım Sistemi');
@@ -138,7 +138,7 @@ test('web reading tools, table of contents, review answers and shared saved stat
   await expect(question.locator('p')).toBeVisible();
   await expect(question.locator('p')).toContainText('Ön ve arka');
   await page.locator('.lesson-completion').getByRole('button',{name:'Okundu olarak işaretle',exact:true}).click();
-  await expect(page.locator('.study-note')).toContainText('1 / 12');
+  await expect(page.locator('.study-note')).toContainText('1 / 13');
   await page.getByRole('button',{name:'Kütüphaneye dön'}).click();
   await expect(page.locator('.note-card').first().locator('.bookmark-button')).toHaveAttribute('aria-pressed','true');
   await expect(page.locator('.note-card').first()).toContainText('Okundu');
@@ -152,19 +152,19 @@ test('web routes support browser back/forward and invalid links safely', async (
   await page.goBack();
   await expect(page.locator('.lesson-hero h1')).toHaveText('Anatomiye Giriş');
   await page.goBack();
-  await expect(page.locator('.note-card')).toHaveCount(12);
+  await expect(page.locator('.note-card')).toHaveCount(13);
   await page.goForward();
   await expect(page.locator('.lesson-hero h1')).toHaveText('Anatomiye Giriş');
   await page.goto('/#/ders/99');
   await expect(page.locator('.plate-hero')).toBeVisible();
 });
 
-test('all 12 web notes and illustrations load without Google requests', async ({ page }) => {
+test('all 13 web notes and illustrations load without Google requests', async ({ page }) => {
   const googleRequests = [];
   page.on('request',request=>{if(request.url().includes('google.com')) googleRequests.push(request.url());});
   const errors = [];
   page.on('pageerror',error=>errors.push(error.message));
-  for(let number=0; number<12; number++) {
+  for(let number=0; number<13; number++) {
     await page.goto(`/#/ders/${number}`);
     await expect(page.locator('.lesson-hero h1')).toBeVisible();
     await expect(page.locator('.lesson-content')).toBeVisible();
@@ -180,7 +180,7 @@ test('all 12 web notes and illustrations load without Google requests', async ({
 test('mobile web notes stay within the viewport, including long titles and tables', async ({ page }) => {
   for(const width of [320,390,768]) {
     await page.setViewportSize({width,height:844});
-    for(const number of [1,4,5,7,8,9,10,11]) {
+    for(const number of [1,4,5,7,8,9,10,11,12]) {
       await page.goto(`/#/ders/${number}`);
       await page.evaluate(()=>document.fonts.ready);
       expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), `overflow at ${width}, lesson ${number}`).toBeTruthy();
@@ -227,14 +227,14 @@ test('maximum reading size remains usable in long tables and mobile contents', a
   await expect(page.locator('.reading-progress')).toHaveAttribute('aria-valuenow',/^[0-9]{1,3}$/);
 });
 
-test('all 26 inline diagrams load locally with captions and no console errors', async ({ page }) => {
+test('all 29 inline diagrams load locally with captions and no console errors', async ({ page }) => {
   test.setTimeout(60000);
   const errors = [];
   const external = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (!request.url().startsWith('http://localhost:5175')) external.push(request.url()); });
   let count = 0;
-  for (let number = 1; number <= 11; number++) {
+  for (let number = 1; number <= 12; number++) {
     await page.goto(`/#/ders/${number}`);
     await expect(page.locator('.lesson-subsection').first()).toBeAttached();
     const figures = page.locator('.instructional-figure');
@@ -250,7 +250,7 @@ test('all 26 inline diagrams load locally with captions and no console errors', 
       count++;
     }
   }
-  expect(count).toBe(26);
+  expect(count).toBe(29);
   expect(errors).toEqual([]);
   expect(external).toEqual([]);
 });
@@ -426,7 +426,7 @@ test('3D atlas page embeds TUĞRUL ATLAS, credits its author and keeps the new-t
   await expect(page.locator('.atlas-overlay-slow')).toHaveCount(0);
   expect(await page.locator('body').innerText()).not.toMatch(/zygote/i);
   await page.locator('.atlas-breadcrumb').getByRole('button', { name: 'Kütüphaneye dön' }).click();
-  await expect(page.locator('.note-card')).toHaveCount(12);
+  await expect(page.locator('.note-card')).toHaveCount(13);
   expect(errors).toEqual([]);
 });
 
@@ -536,7 +536,7 @@ test('all added reading material and diagrams render locally; no PDF or exam arc
   page.on('pageerror', error => errors.push(error.message));
   let total = 0;
   let visuals = 0;
-  for (let n = 1; n <= 11; n++) {
+  for (let n = 1; n <= 12; n++) {
     await page.goto(`/#/ders/${n}`);
     const items = teachingForLesson(n);
     await expect(page.locator('.exam-teaching')).toHaveCount(items.length);
@@ -552,7 +552,7 @@ test('all added reading material and diagrams render locally; no PDF or exam arc
       }
     }
   }
-  expect(total).toBe(42);
+  expect(total).toBe(44);
   expect(visuals).toBe(6);
   expect(externalRequests).toEqual([]);
   expect(errors).toEqual([]);
@@ -562,7 +562,7 @@ test('added long-form tables, quizzes and visual navigation work at 320px and la
   const { teachingForLesson } = await import('../src/content/exam/index.js');
   await page.setViewportSize({width:320,height:800});
   await page.addInitScript(() => localStorage.setItem('anatomi-reading-size','20'));
-  for (const n of [1,2,3,4,5,6,7,8,9,10,11]) {
+  for (const n of [1,2,3,4,5,6,7,8,9,10,11,12]) {
     await page.goto(`/#/ders/${n}`);
     const map = page.getByRole('region', {name:'Soru konularına göre ayrıntılı anlatım'});
     await map.getByRole('button').last().click();
@@ -773,13 +773,13 @@ test('native quiz library lists local sets, filters favorites and preserves prac
   page.on('request', r => { if (!r.url().startsWith('http://localhost')) requests.push(r.url()); });
   await page.goto('/#/quizler');
   await expect(page.getByRole('heading', { name: 'Anatomi Quizleri', exact: true })).toBeVisible();
-  await expect(page.locator('.quiz-card')).toHaveCount(12);
-  await expect(page.getByText('120 yerel soru')).toBeVisible();
-  await expect(page.getByText('12 konu seti')).toBeVisible();
+  await expect(page.locator('.quiz-card')).toHaveCount(13);
+  await expect(page.getByText('130 yerel soru')).toBeVisible();
+  await expect(page.getByText('13 konu seti')).toBeVisible();
   await page.locator('.quiz-category-row').getByRole('button', { name: 'Hareket sistemi' }).click();
   await expect(page.locator('.quiz-card')).toHaveCount(5);
   await page.locator('.quiz-category-row').getByRole('button', { name: 'Tümü' }).click();
-  await expect(page.locator('.quiz-card')).toHaveCount(12);
+  await expect(page.locator('.quiz-card')).toHaveCount(13);
   await page.getByRole('searchbox', { name: 'Quizlerde ara' }).fill('kalp');
   await expect(page.locator('.quiz-card')).toHaveCount(1);
   await page.getByRole('button', { name: 'Dolaşım sistemi: favorilere ekle' }).click();
@@ -846,11 +846,11 @@ test('quiz preferences, resume and lesson links survive reloads and browser back
 
 test('quiz library handles empty results, invalid deep links and narrow screens', async ({ page }) => {
   await page.goto('/#/quizler/unknown');
-  await expect(page.locator('.quiz-card')).toHaveCount(12);
+  await expect(page.locator('.quiz-card')).toHaveCount(13);
   await page.getByRole('searchbox', { name: 'Quizlerde ara' }).fill('olmayanbirquiz');
   await expect(page.locator('.quiz-card')).toHaveCount(0);
   await page.getByRole('button', { name: 'Tüm quizleri göster' }).click();
-  await expect(page.locator('.quiz-card')).toHaveCount(12);
+  await expect(page.locator('.quiz-card')).toHaveCount(13);
   for (const size of [390, 320]) {
     await page.setViewportSize({ width: size, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -866,7 +866,7 @@ test('quiz preferences tolerate corrupt or unavailable browser storage', async (
     localStorage.setItem('anatomi-quiz-last', 'removed');
   });
   await page.goto('/#/quizler');
-  await expect(page.locator('.quiz-card')).toHaveCount(12);
+  await expect(page.locator('.quiz-card')).toHaveCount(13);
   await expect(page.locator('.quiz-resume')).toHaveCount(0);
   await page.addInitScript(() => {
     Storage.prototype.getItem = () => { throw new Error('storage disabled'); };
@@ -990,7 +990,7 @@ test('a finished set writes the attempt history and fills the mastery map', asyn
   await page.getByRole('button', { name: 'Başka quiz seç' }).click();
   await expect(page).toHaveURL(/#\/quizler$/);
   await expect(page.locator('.quiz-mastery-body')).toBeVisible();
-  await expect(page.locator('.quiz-mastery-score dl')).toContainText('1 / 12');
+  await expect(page.locator('.quiz-mastery-score dl')).toContainText('1 / 13');
   await expect(page.locator('.quiz-mastery-score dl')).toContainText('10');
   await expect(page.locator('.quiz-trend .trend-bar')).toHaveCount(1);
   await expect(page.locator('.quiz-weak-list li').first()).toBeVisible();
@@ -1000,7 +1000,7 @@ test('a finished set writes the attempt history and fills the mastery map', asyn
   await expect(dolasim.locator('.quiz-not-started')).toHaveCount(0);
   await page.reload();
   await expect(page.locator('.quiz-mastery-body')).toBeVisible();
-  await expect(page.locator('.quiz-mastery-score dl')).toContainText('1 / 12');
+  await expect(page.locator('.quiz-mastery-score dl')).toContainText('1 / 13');
   // A second attempt on the same set updates mastery instead of adding a second set.
   await page.getByRole('button', { name: 'Zayıf konulara çalış' }).click();
   await expect(page).toHaveURL(/#\/sinav\?k=weak$/);
@@ -1018,8 +1018,8 @@ test('exam simulator runs a timed mixed paper, hides answers and reports at the 
   page.on('request', r => { if (!r.url().startsWith('http://localhost')) requests.push(r.url()); });
   await page.goto('/#/sinav');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Karışık kâğıt');
-  await expect(page.locator('.exam-pool-total')).toContainText('120');
-  await expect(page.locator('.exam-pool-list li')).toHaveCount(12);
+  await expect(page.locator('.exam-pool-total')).toContainText('130');
+  await expect(page.locator('.exam-pool-list li')).toHaveCount(13);
   await expect(page.getByRole('button', { name: /Zayıf konularım/ })).toBeDisabled();
   await page.locator('.exam-choices.lengths').getByRole('button', { name: /10 soru/ }).click();
   await expect(page.getByRole('button', { name: /Süre sayacı açık · 7:30/ })).toHaveAttribute('aria-pressed', 'true');
@@ -1104,11 +1104,11 @@ test('the exam scope is addressable and a stale key falls back to the mixed pape
   await expect(page.getByRole('button', { name: /Zayıf konularım/ })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Sınava başla' })).toBeEnabled();
   await page.goto('/#/quizler');
-  await expect(page.locator('.quiz-mastery-score dl')).toContainText('1 / 12');
+  await expect(page.locator('.quiz-mastery-score dl')).toContainText('1 / 13');
   await expect(page.getByRole('button', { name: 'Zayıf konulara çalış' })).toBeEnabled();
   await page.goto('/#/sinav?k=olmayan');
-  await expect(page.locator('.exam-pool-total')).toContainText('120');
-  await expect(page.locator('.exam-pool-list li')).toHaveCount(12);
+  await expect(page.locator('.exam-pool-total')).toContainText('130');
+  await expect(page.locator('.exam-pool-list li')).toHaveCount(13);
 });
 
 test('a lesson page bridges to its own quiz set and the exam simulator', async ({ page }) => {
@@ -1145,15 +1145,15 @@ test('a lesson page bridges to its own quiz set and the exam simulator', async (
 test('the quiz hub and the exam simulator follow the interface language', async ({ page }) => {
   await page.goto('/#/quizler');
   await page.getByRole('button', { name: 'English' }).click();
-  await expect(page.locator('.quiz-card')).toHaveCount(12);
+  await expect(page.locator('.quiz-card')).toHaveCount(13);
   await expect(page.locator('.quiz-card h3 button').first()).toHaveText('Basic anatomy and terminology');
-  await expect(page.getByText('120 local questions')).toBeVisible();
+  await expect(page.getByText('130 local questions')).toBeVisible();
   const search = page.getByRole('searchbox', { name: 'Search quizzes' });
   await search.fill('digestive');
   await expect(page.locator('.quiz-card')).toHaveCount(1);
   await expect(page.locator('.quiz-card h3 button').first()).toHaveText('Digestive system');
   await page.getByRole('button', { name: 'Clear the quiz search' }).click();
-  await expect(page.locator('.quiz-card')).toHaveCount(12);
+  await expect(page.locator('.quiz-card')).toHaveCount(13);
   await page.locator('.quiz-card h3 button').first().click();
   await expect(page.locator('.quiz-intro-types')).toContainText('Multiple choice');
   await page.getByRole('button', { name: 'Solve step by step' }).click();
@@ -1169,11 +1169,11 @@ test('the quiz hub and the exam simulator follow the interface language', async 
   await page.goto('/#/');
   await page.locator('.quiz-native-band').getByRole('button', { name: 'محاكاة الامتحان' }).click();
   await expect(page.locator('.exam-setup-head')).toBeVisible();
-  await expect(page.locator('.exam-pool-list li')).toHaveCount(12);
+  await expect(page.locator('.exam-pool-list li')).toHaveCount(13);
   await expect(page.getByRole('button', { name: 'ابدأ الامتحان' })).toBeVisible();
   await page.getByRole('button', { name: 'Türkçe' }).click();
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  await expect(page.locator('.exam-pool-total')).toContainText('120');
+  await expect(page.locator('.exam-pool-total')).toContainText('130');
   await expect(page.getByRole('button', { name: 'Sınava başla' })).toBeVisible();
 });
 

@@ -347,3 +347,29 @@ anahtarıyla (alfa rampası + kenar tüyü + magenta unmix) transparan kesildi; 
 15. **Mobil alt çekmece:** <760px'te konu metni sürüklenebilir bottom-sheet (46/72/92 vh snap).
 
 Doğrulama: 127 birim testi (yeni `tests/features.test.js` dahil), tam Playwright dizisi, PWA çıktısı (`dist/sw.js`).
+
+
+## 16 Aralık 2026: Ders 12 — Üriner Sistem (Systema urinarium) eklendi
+
+- **Kaynak PDF:** `Üriner-Sistem BD_202612142037_01809.pdf` (Google Drive ID: `1p1m-Ge5CjGECtwhC5R6e8cNOWZIi3sAd`, 42 sayfa, 1167 sözcük, SHA-256 `2facc58d923b53719fee49a2cbc039338c82d1b318e4964dd8cb211b35add859`, yalnızca görsel içeren 5 sayfa: `4, 9, 22, 28, 41`). Orijinal 12 dosyalık ders klasöründen ayrı paylaşıldığı için mevcut `0–11` numaralandırması, rotalar ve `localStorage` anahtarları bozulmadan `11` ile `0` arasına **Ders 12** olarak eklendi.
+- **Referans arşivi:** `reference/course-content/12.json` ve `reference/course-content/pages/12/001.webp`–`042.webp` (diğer derslerle aynı şemada) oluşturuldu; `src/courseManifest.json` ve `docs/full-course-coverage.json` güncellendi (toplam 739 referans sayfası, 125 bölüm).
+- **Görseller ve plakalar:**
+  - Kapak: `public/atlas/urinary.webp` (896×1200 RGB, 43 KB, temsili gravür).
+  - Ders plakaları (`scripts/build-quiz-plates.py` + `scripts/plated-lessons.json` + `src/content/diagramPins.js`, toplam 29 ders şekli): `kidney-section` (7 pin), `urinary-tract` (7 pin) ve mevcut `public/diagrams/quiz/nephron.svg` gömülü görselinden kenarlığı kırpılıp 760:460 oranına uyarlanan `nephron-unit` (5 pin).
+  - Quiz plakası: önceden hazırlanmış üç dilli `nephron` plakası yeni `uriner` quiz setine bağlandı.
+- **İçerik, çeviri ve eklentiler:**
+  - `src/content/lessons/12.js` (10 bölüm, 20 alt bölüm, 8 sözlük maddesi, 6 tekrar sorusu) ile `src/content/lessons/i18n/{en,ar}/12.js` tam insan çevirisi ve `src/content/packs/{en,ar}.js` kayıtları.
+  - `src/content/studyGuides.js` (12), `src/content/exam/organs.js` (ders notu destekli, arşiv sınav eşleşmesi uydurmamak için `evidence: []` ile 2 öğretim bloğu: `bobrek-damar-yolu`, `ureter-uretra-darlik`).
+  - `src/content/terminology.js`: `Ren`, `Nephron`, `Ureter`, `Vesica urinaria`, `Urethra` terimleri Ders 10'dan Ders 12'ye taşındı; 8 yeni özgün üriner terim eklendi (Ders 10'da 6 üreme terimi kaldı).
+  - `src/content/clinicalNotes.js`: üreter taşı / piyelonefrit notu Ders 10'dan Ders 12'ye taşındı ve ikinci üriner not (kadın/erkek üretra karşılaştırması) eklendi; Ders 10'a ektopik gebelik (tuba uterina) notu konuldu.
+  - `src/content/quizBank.js` + `i18n/{en,ar}.js`: `uriner` seti (`ur1`–`ur10`, toplam 13 set / 130 soru).
+  - Ders 10 metinleri (TR/EN/AR) ayrı üriner dersin bulunmadığını söyleyen ifadelerden Ders 12'ye yönlendirme yapacak biçimde güncellendi.
+  - Video klasöründe üriner sistem kaydı bulunmadığından sahte video eklenmedi; `12`, `src/content/videos.js` içinde `pendingLessons` listesine eklendi.
+  - Arayüz: `SystemBar` içine `Üriner` (`Droplets`) düğmesi eklendi; `LessonPage.jsx` içinde `FIG.` numarası ders 0 ile çakışmaması için `note.number || notes.length` yapıldı; `src/forum/community.js` ders numarası doğrulaması `notes` dizisine bağlandı; Hakkında sayfası (13 PDF) ve ana sayfa quiz bandı (13 set / 130 soru) metinleri `i18nPhrases.js` ile eşzamanlı güncellendi.
+- **Kaynak slaytlarındaki düzeltmeler ve açıklayıcı notlar:**
+  - *s. 30–31 (efferent arteriol ve segmental ven):* Glomerülden çıkan `arteriola efferens` bir venül değildir; kanı doğrudan `v. interlobularis`'e değil önce ikinci kapiller yatağa (peritubuler kapillerler / `vasa recta`) taşır. Ayrıca böbrekte 5 anastomozsuz segmental arter vardır; ancak arterlerdeki gibi gerçek, izole segmental venler yoktur (`vv. interlobares` zengin anastomozlarla doğrudan `v. renalis`'e dökülür).
+  - *s. 25 (1500–1800 L/gün):* Bu değer günlük idrar veya filtrat miktarı değil, böbreklerden geçen toplam renal kan akımıdır (~kalp debisinin %20–25'i). Günlük glomerüler filtrat ~150–180 L, atılan idrar ~1–2 L olarak ayırt edildi.
+  - *s. 10 (sağ böbrek ince bağırsak komşuluğu):* Slayt şemasında `ileum` olarak etiketlenen alt-iç alanın standart anatomide ağırlıklı olarak `jejunum` kıvrımlarıyla ilişkili olduğu (hareketli kıvrım değişkenliğiyle birlikte) not edildi.
+  - *s. 4 (üçüncü parti görsel):* Slayttaki dış kaynaklı görselde `v. cava inferior`'u işaret eden `common iliac vein`, `addominal aorta` ve `ereter` yazım hataları yer aldığından bunlar tekrar edilmedi.
+  - *s. 32 (üreter kalınlığı):* Slaytta dış kalınlık `0,8–1 cm` olarak verilmiştir; standart klinik referanslarda dış çapın daha ince (~3–5 mm) olduğu metinde belirtildi.
+
