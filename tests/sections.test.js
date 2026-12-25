@@ -86,3 +86,13 @@ test('exercise links preserve a bounded teacher prompt and tolerate only support
   assert.equal(readExercise(url.replace('r=6', 'r=-1')), null);
   assert.equal(readExercise('#/kesit/v1?task=NoTarget&r=10'), null);
 });
+
+test('all template landmarks lie inside valid volume bounds', async () => {
+  const { landmarks } = await import('../src/data/sectionSpace.js');
+  assert.ok(landmarks.length >= 6);
+  for (const item of landmarks) {
+    assert.ok(item.id && item.label, 'landmark needs id and label');
+    assert.equal(validPoint(item.point), true, `${item.id} point out of bounds`);
+  }
+});
+

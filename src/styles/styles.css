@@ -105,27 +105,22 @@ html[dir="rtl"] .feature-strip>div:last-child{border-left:0;padding-left:0;paddi
 }
 @media(max-width:420px){.language-switch-options button{padding:3px 6px}}
 
-/* The authored lesson and quiz prose is Turkish. Inside the Arabic (RTL)
-   interface those blocks keep left-to-right direction so punctuation, numbers and
-   Latin anatomical terms stay where Turkish readers expect them. */
-html[dir="rtl"] .lesson-content,
-html[dir="rtl"] .lesson-intro,
-html[dir="rtl"] .lesson-subtitle,
-html[dir="rtl"] .lesson-scope,
-html[dir="rtl"] .exam-teaching,
-html[dir="rtl"] .exam-learning-map,
-html[dir="rtl"] .visual-study,
-html[dir="rtl"] .lesson-toc,
-html[dir="rtl"] .mobile-toc,
-html[dir="rtl"] .quiz-runner,
-html[dir="rtl"] .quiz-results,
-html[dir="rtl"] .practice-session,
-html[dir="rtl"] .practice-results,
-html[dir="rtl"] .teaching-figure,
-html[dir="rtl"] .instructional-figure { direction: ltr; text-align: left; }
-html[dir="rtl"] .lesson-breadcrumb, html[dir="rtl"] .lesson-hero-copy { text-align: right; }
-html[dir="rtl"] .lesson-content .lesson-section-title,
-html[dir="rtl"] .lesson-source-footer { text-align: left; }
+/* Untranslated lessons keep Turkish left-to-right prose inside an Arabic UI,
+   while translated Arabic lessons, quizzes and practice sheets flow natively RTL. */
+html[dir="rtl"] .lesson-page[data-translated="false"] .lesson-content,
+html[dir="rtl"] .lesson-page[data-translated="false"] .lesson-intro,
+html[dir="rtl"] .lesson-page[data-translated="false"] .lesson-subtitle,
+html[dir="rtl"] .lesson-page[data-translated="false"] .lesson-scope,
+html[dir="rtl"] .lesson-page[data-translated="false"] .exam-teaching,
+html[dir="rtl"] .lesson-page[data-translated="false"] .exam-learning-map,
+html[dir="rtl"] .lesson-page[data-translated="false"] .visual-study,
+html[dir="rtl"] .lesson-page[data-translated="false"] .lesson-toc,
+html[dir="rtl"] .lesson-page[data-translated="false"] .mobile-toc,
+html[dir="rtl"] .lesson-page[data-translated="false"] .teaching-figure,
+html[dir="rtl"] .lesson-page[data-translated="false"] .instructional-figure { direction: ltr; text-align: left; }
+html[dir="rtl"] .lesson-breadcrumb, html[dir="rtl"] .lesson-hero-copy { text-align: start; }
+html[dir="rtl"] .lesson-page[data-translated="false"] .lesson-content .lesson-section-title,
+html[dir="rtl"] .lesson-page[data-translated="false"] .lesson-source-footer { text-align: left; }
 
 /* Mobile RTL: the hero artwork is decorative and was overlapping the headline. */
 @media(max-width:700px){

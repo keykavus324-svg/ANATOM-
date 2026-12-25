@@ -1,28 +1,45 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   CalendarClock,
   Check,
+  Download,
   Flame,
+  Layers,
+  RotateCw,
+  Shuffle,
   Star,
   StarOff,
   TrendingUp,
+  Upload,
 } from 'lucide-react';
 import { useFavorites } from '../hooks/useFavorites.js';
 import { useReviewQueue } from '../hooks/useReviewQueue.js';
 import { useI18n } from '../i18n.jsx';
 import { quizSetsIn, quizQuestionsIn } from '../content/quizI18n.js';
 import { quizSets } from '../content/quizBank.js';
+import { TERMS } from '../content/terminology.js';
 import { practiceBank } from '../data/practice.js';
 import { daysUntil } from '../data/spacedRepetition.js';
 import { accuracyByCategory, streakDays, weeklyActivity } from '../data/quizProgress.js';
+import { exportStudyBackup, parseStudyBackup, applyStudyBackup } from '../data/studyBackup.js';
 import { quizHash, pageHash } from '../routing.js';
 import { MeterBars } from '../components/QuizQuestion.jsx';
 
+function shuffleList(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
 // Tekrar defteri: yıldızlanan terimler, sınav/quizden gelen aralıklı tekrar
-// kuyruğu ve haftalık çalışma özeti aynı sayfada buluşur. Tüm kayıtlar yalnız
+// kuyruğu, bilgi kartları ve haftalık çalışma özeti aynı sayfada buluşur. Tüm kayıtlar yalnız
 // bu cihazda tutulur; hiçbir veri gönderilmez.
-export default function ReviewPage({ onLesson, savedCount = 0, completedCount = 0, totalCount = 0, progress }) {
+export default function ReviewPage({ onLesson, onRestore, savedCount = 0, completedCount = 0, totalCount = 0, progress }) {
   const { tr, lang } = useI18n();
   const { favorites, toggleFavorite } = useFavorites();
   const review = useReviewQueue();
@@ -40,6 +57,119 @@ export default function ReviewPage({ onLesson, savedCount = 0, completedCount = 
   const week = useMemo(() => weeklyActivity(history), [history]);
   const streak = useMemo(() => streakDays(history), [history]);
   const categories = useMemo(() => accuracyByCategory(history, id => quizSets.find(set => set.id === id)?.category), [history]);
+
+  // Flashcard study deck state
+  const [deckSource, setDeckSource] = useState('terms');
+  const [lessonFilter, setLessonFilter] = useState('all');
+  const [direction, setDirection] = useState('la-tr');
+  const [shuffleSeed, setShuffleSeed] = useState(0);
+  const [cardIndex, setCardIndex] = useState(0);
+  const [flipped, setFlipped] = useState(false);
+
+  const effectiveSource = useMemo(() => {
+    if (deckSource === 'due' && dueCards.length === 0) return favorites.length > 0 ? 'fav' : 'terms';
+    if (deckSource === 'fav' && favorites.length === 0) return dueCards.length > 0 ? 'due' : 'terms';
+    return deckSource;
+  }, [deckSource, dueCards.length, favorites.length]);
+
+  const rawDeck = useMemo(() => {
+    if (effectiveSource === 'due') {
+      return dueCards.map(card => ({
+        id: card.id,
+        la: card.title,
+        tr: card.source,
+        en: card.snippet || '',
+        lesson: card.lesson,
+      }));
+    }
+    if (effectiveSource === 'fav') {
+      return favorites.map(term => ({
+        id: `term:${term.la}`,
+        la: term.la,
+        tr: term.tr || '',
+        en: term.en || '',
+        lesson: term.lesson,
+      }));
+    }
+    const filtered = lessonFilter === 'all' ? TERMS : TERMS.filter(term => term.lesson === Number(lessonFilter));
+    return filtered.map(term => ({
+      id: `term:${term.la}`,
+      la: term.la,
+      tr: term.tr,
+      en: term.en || '',
+      lesson: term.lesson,
+    }));
+  }, [effectiveSource, dueCards, favorites, lessonFilter]);
+
+  const deck = useMemo(() => (shuffleSeed === 0 ? rawDeck : shuffleList(rawDeck)), [rawDeck, shuffleSeed]);
+  const safeIndex = deck.length ? Math.min(cardIndex, deck.length - 1) : 0;
+  const activeCard = deck[safeIndex] || null;
+
+  useEffect(() => {
+    setCardIndex(0);
+    setFlipped(false);
+  }, [effectiveSource, lessonFilter, direction, shuffleSeed]);
+
+  // Backup / restore state
+  const [backupStatus, setBackupStatus] = useState('');
+  const [backupError, setBackupError] = useState(false);
+  const fileRef = useRef(null);
+
+  const handleExport = () => {
+    try {
+      const payload = exportStudyBackup(localStorage);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `anatomi-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setBackupError(false);
+      setBackupStatus(tr('Çalışma verilerin JSON olarak dışa aktarıldı.'));
+    } catch {
+      setBackupError(true);
+      setBackupStatus(tr('Geçersiz yedek dosyası.'));
+    }
+  };
+
+  const handleImport = async event => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = parseStudyBackup(text);
+      if (!parsed.ok) {
+        setBackupError(true);
+        setBackupStatus(tr('Geçersiz yedek dosyası.'));
+        return;
+      }
+      applyStudyBackup(localStorage, parsed);
+      window.dispatchEvent(new Event('storage'));
+      window.dispatchEvent(new Event('anatomi-favorites'));
+      window.dispatchEvent(new Event('anatomi-review-queue'));
+      onRestore?.();
+      setBackupError(false);
+      setBackupStatus(tr('Yedek geri yüklendi.'));
+    } catch {
+      setBackupError(true);
+      setBackupStatus(tr('Geçersiz yedek dosyası.'));
+    }
+  };
+
+  const recordFlashcard = quality => {
+    if (!activeCard) return;
+    review.record(activeCard.id, quality);
+    setFlipped(false);
+    if (deck.length > 1) setCardIndex(i => (i + 1) % deck.length);
+  };
+
+  const frontText = activeCard ? (direction === 'la-tr' ? activeCard.la : activeCard.tr) : '';
+  const backText = activeCard ? (direction === 'la-tr' ? activeCard.tr : activeCard.la) : '';
+  const backSub = activeCard?.en || '';
 
   return <div className="review-page">
     <div className="eyebrow"><span/> {tr('TEKRAR DEFTERİ')} <i>ANATOMİ</i></div>
@@ -72,6 +202,64 @@ export default function ReviewPage({ onLesson, savedCount = 0, completedCount = 
             </div>
           </li>)}
         </ul>}
+    </section>
+
+    <section className="review-flashcards" aria-labelledby="review-flashcards-heading">
+      <header className="review-queue-head">
+        <h2 id="review-flashcards-heading"><Layers size={19}/> {tr('Bilgi kartları')}</h2>
+        <span className="review-queue-count">{deck.length ? `${safeIndex + 1} / ${deck.length}` : '0'}</span>
+      </header>
+      <div className="flashcard-controls">
+        <div className="flashcard-sources" role="group" aria-label={tr('Kart kaynağı')}>
+          {dueCards.length > 0 && <button type="button" aria-pressed={effectiveSource === 'due'} onClick={() => setDeckSource('due')}>{tr('Bugünün kuyruğu')} <span>{dueCards.length}</span></button>}
+          {favorites.length > 0 && <button type="button" aria-pressed={effectiveSource === 'fav'} onClick={() => setDeckSource('fav')}>{tr('Yıldızlı terimler')} <span>{favorites.length}</span></button>}
+          <button type="button" aria-pressed={effectiveSource === 'terms'} onClick={() => setDeckSource('terms')}>{tr('Tüm TA terimleri')} <span>{TERMS.length}</span></button>
+        </div>
+        <div className="flashcard-options">
+          {effectiveSource === 'terms' && <select aria-label={tr('Ders')} value={lessonFilter} onChange={e => setLessonFilter(e.target.value)}>
+            <option value="all">{tr('Tüm dersler')}</option>
+            {Array.from({ length: 12 }, (_, i) => i + 1).map(n => <option key={n} value={String(n)}>{tr('Ders {n}', { n: String(n).padStart(2, '0') })}</option>)}
+          </select>}
+          <button type="button" className="flashcard-dir-btn" onClick={() => setDirection(d => d === 'la-tr' ? 'tr-la' : 'la-tr')}>
+            <RotateCw size={13}/> {direction === 'la-tr' ? tr('Latince → Türkçe') : tr('Türkçe → Latince')}
+          </button>
+          <button type="button" className="flashcard-shuffle-btn" onClick={() => setShuffleSeed(s => s + 1)}>
+            <Shuffle size={13}/> {tr('Karıştır')}
+          </button>
+        </div>
+      </div>
+      {activeCard ? <div className="flashcard-deck">
+        <button
+          type="button"
+          className={`flashcard ${flipped ? 'is-flipped' : ''}`}
+          aria-pressed={flipped}
+          aria-label={tr('Kartı çevir')}
+          onClick={() => setFlipped(f => !f)}
+          onKeyDown={e => {
+            if (e.key === ' ') {
+              e.preventDefault();
+              setFlipped(f => !f);
+            }
+          }}
+        >
+          <span className="flashcard-face flashcard-front">
+            <small>{tr('Ön yüz')}{activeCard.lesson != null ? ` · ${tr('Ders {n}', { n: String(activeCard.lesson).padStart(2, '0') })}` : ''}</small>
+            <strong>{frontText}</strong>
+            <em>{tr('Boşluk tuşuyla çevir')}</em>
+          </span>
+          <span className="flashcard-face flashcard-back">
+            <small>{tr('Arka yüz')}</small>
+            <strong>{backText}</strong>
+            {backSub && <em>{backSub}</em>}
+          </span>
+        </button>
+        <div className="flashcard-actions">
+          <button type="button" className="flashcard-nav-btn" aria-label={tr('Önceki')} disabled={deck.length <= 1} onClick={() => { setFlipped(false); setCardIndex(i => (i - 1 + deck.length) % deck.length); }}><ArrowLeft size={15}/></button>
+          <button type="button" className="review-good" onClick={() => recordFlashcard('good')}><Check size={15}/> {tr('Biliyordum')}</button>
+          <button type="button" className="review-hard" onClick={() => recordFlashcard('hard')}><Flame size={15}/> {tr('Zorlandım')}</button>
+          <button type="button" className="flashcard-nav-btn" aria-label={tr('Sonraki')} disabled={deck.length <= 1} onClick={() => { setFlipped(false); setCardIndex(i => (i + 1) % deck.length); }}><ArrowRight size={15}/></button>
+        </div>
+      </div> : <div className="review-queue-empty"><p>{tr('Çalışılacak kart yok.')}</p></div>}
     </section>
 
     <section className="review-stats" aria-labelledby="review-stats-heading">
@@ -129,6 +317,19 @@ export default function ReviewPage({ onLesson, savedCount = 0, completedCount = 
             </li>;
           })}
         </ul>}
+    </section>
+
+    <section className="review-backup" aria-labelledby="review-backup-heading">
+      <header className="review-queue-head">
+        <h2 id="review-backup-heading"><Download size={19}/> {tr('Veri yedeği ve geri yükleme')}</h2>
+      </header>
+      <p className="review-backup-note">{tr('Çalışma kayıtların yalnız bu cihazda saklanır; başka cihaza taşımak için JSON yedeği indirebilirsin.')}</p>
+      <div className="review-backup-actions">
+        <button type="button" className="primary-button" onClick={handleExport}><Download size={15}/> {tr('Yedeği indir (.json)')}</button>
+        <button type="button" className="review-backup-import" onClick={() => fileRef.current?.click()}><Upload size={15}/> {tr('Yedekten geri yükle')}</button>
+        <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={handleImport}/>
+      </div>
+      {backupStatus && <p className={`review-backup-status ${backupError ? 'is-error' : ''}`} role="status">{backupStatus}</p>}
     </section>
   </div>;
 }

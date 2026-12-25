@@ -89,6 +89,11 @@ export default function VideosPage({ onLesson, initialLesson = null }) {
     if (!video) return null;
     return { video, note: notes.find(item => item.number === video.lesson) || null };
   });
+  useEffect(() => {
+    if (!initialLesson) { setOpenVideo(null); return; }
+    const video = courseVideos().find(item => item.lesson === Number(initialLesson));
+    if (video) setOpenVideo({ video, note: notes.find(item => item.number === video.lesson) || null });
+  }, [initialLesson]);
   const videos = useMemo(() => courseVideos().map(video => ({
     video,
     note: localizedNote(notes.find(item => item.number === video.lesson)),

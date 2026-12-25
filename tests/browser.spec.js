@@ -232,7 +232,7 @@ test('all 29 inline diagrams load locally with captions and no console errors', 
   const errors = [];
   const external = [];
   page.on('pageerror', error => errors.push(error.message));
-  page.on('request', request => { if (!request.url().startsWith('http://localhost:5175')) external.push(request.url()); });
+  page.on('request', request => { const url = request.url(); if (!url.startsWith('http://localhost:5175') && !url.startsWith('https://i.ytimg.com/')) external.push(url); });
   let count = 0;
   for (let number = 1; number <= 12; number++) {
     await page.goto(`/#/ders/${number}`);
@@ -789,7 +789,7 @@ test('native quiz library lists local sets, filters favorites and preserves prac
   await page.reload();
   await page.getByRole('button', { name: /Favorilerim/ }).click();
   await expect(page.locator('.quiz-card')).toHaveCount(1);
-  expect(requests.filter(url => !url.includes('fonts') && !url.includes('localhost'))).toHaveLength(0);
+  expect(requests.filter(url => !url.includes('fonts') && !url.includes('localhost') && !url.startsWith('https://i.ytimg.com/'))).toHaveLength(0);
   await page.locator('.quiz-native-band').getByRole('button', { name: 'Kendini sına' }).click();
   await expect(page).toHaveURL(/#\/calis$/);
 });
@@ -1074,7 +1074,7 @@ test('exam simulator runs a timed mixed paper, hides answers and reports at the 
   await page.locator('.exam-next-links button').first().click();
   await expect(page).toHaveURL(/#\/quizler\/[a-z]+$/);
   await expect(page.locator('.quiz-detail')).toBeVisible();
-  expect(requests.filter(url => !url.includes('fonts') && !url.includes('localhost'))).toHaveLength(0);
+  expect(requests.filter(url => !url.includes('fonts') && !url.includes('localhost') && !url.startsWith('https://i.ytimg.com/'))).toHaveLength(0);
   for (const size of [390, 320]) {
     await page.setViewportSize({ width: size, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -1591,3 +1591,53 @@ test('research lens links the matched diagram to its quiz set and the section la
   await next.locator('a', { hasText: 'quizini çöz' }).click();
   await expect(page.locator('.quiz-detail-heading h1')).toContainText('ekstremite');
 });
+
+test('dark theme uses real semantic surfaces without CSS filter invert and fits mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Koyu tema' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  const shellFilter = await page.locator('.app-shell').evaluate(el => getComputedStyle(el).filter);
+  expect(shellFilter).toBe('none');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: '.playwright/desktop-dark.png', fullPage: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
+
+test('lesson 7 renders each clinical note once and diagram pin hotspots open explorer', async ({ page }) => {
+  await page.goto('/#/ders/7');
+  await expect(page.locator('.clinical-note')).toHaveCount(2);
+  const pin = page.locator('.figure-pin').first();
+  await expect(pin).toBeVisible();
+  await pin.click();
+  await expect(page.locator('.figure-explorer').first()).toBeVisible();
+});
+
+test('exam simulator supports flagging questions for review in the palette', async ({ page }) => {
+  await page.goto('/#/sinav?k=dolasim');
+  await page.getByRole('button', { name: 'Sınava başla' }).click();
+  await page.getByRole('button', { name: 'Sonra bak' }).click();
+  await expect(page.getByRole('button', { name: 'İşaretli' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.exam-palette-grid button').first()).toHaveClass(/is-flagged/);
+});
+
+test('section lab landmark preset jumps to thalamus coordinates', async ({ page }) => {
+  await page.goto('/#/kesit/v1');
+  const btn = page.locator('.slice-preset-list button', { hasText: 'Thalamus' });
+  await expect(btn).toBeEnabled({ timeout: 15_000 });
+  await btn.click();
+  await expect(page.locator('.slice-readout')).toContainText('X 12 · Y -18 · Z 8');
+});
+
+test('review page includes interactive flashcards and backup download control', async ({ page }) => {
+  await page.goto('/#/tekrar');
+  const card = page.locator('.flashcard');
+  await expect(card).toBeVisible();
+  await expect(card).toHaveAttribute('aria-pressed', 'false');
+  await card.click();
+  await expect(card).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Yedeği indir (.json)' })).toBeVisible();
+});
+

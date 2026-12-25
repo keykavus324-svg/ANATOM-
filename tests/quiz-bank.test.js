@@ -134,3 +134,10 @@ test('quiz routes resolve local sets and unknown ids fall back to the library', 
   assert.equal(routeFromHash('#/quizler/unknown').quiz, null);
   assert.equal(routeFromHash('#/quizler').quiz, null);
 });
+
+test('anatomical position question t8 marks forwards (Öne) as the correct answer', () => {
+  const t8 = quizQuestions.temel.find(q => q.id === 't8');
+  assert.ok(t8, 't8 must exist in temel quiz set');
+  assert.equal(t8.options[t8.correct], 'Öne');
+});
+

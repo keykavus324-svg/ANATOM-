@@ -1,0 +1,1893 @@
+/* ==========================================================================
+   ANATOMİ — Theme Polish, New Study Features, True Dark Mode & Print Rules
+   Loaded last in src/main.jsx so semantic tokens & dark surfaces override
+   route-chunk defaults cleanly without filter: invert() hacks.
+   ========================================================================== */
+
+/* --- 1. Route fallback & error boundary --- */
+.route-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44vh;
+  color: var(--edition-muted, #685f61);
+  font-size: 13px;
+}
+
+.error-boundary-panel {
+  max-width: 560px;
+  margin: 64px auto;
+  padding: 36px 32px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+  text-align: center;
+  color: var(--ink);
+}
+.error-boundary-panel > svg {
+  color: var(--rose);
+  margin-bottom: 14px;
+}
+.error-boundary-panel h2 {
+  font: 500 28px/1.2 var(--serif);
+  margin: 0 0 10px;
+}
+.error-boundary-panel p {
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--edition-muted, #685f61);
+  margin: 0 0 22px;
+}
+.error-boundary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* --- 2. Dark Atlas Edition sidebar YouTube cards --- */
+.sidebar .yt-sidebar-label {
+  color: #bca9ae;
+}
+.sidebar .yt-sidebar-label i {
+  background: #4c3940;
+  color: #f2c3a9;
+  border-color: #664c54;
+}
+.sidebar .yt-sidebar-card {
+  background: #342c33;
+  border: 1px solid #4c4048;
+  color: #f1e9e0;
+}
+.sidebar .yt-sidebar-card:hover {
+  background: #3f353d;
+  border-color: #6a555f;
+  color: #fff5ec;
+}
+.sidebar .yt-sidebar-text strong {
+  color: #f1e9e0;
+}
+.sidebar .yt-sidebar-text em {
+  color: #bca9ae;
+}
+.sidebar .yt-sidebar-channel {
+  color: #e2c0b2;
+  border-color: #4c4048;
+  background: #30282f;
+}
+.sidebar .yt-sidebar-channel:hover {
+  background: #3f353d;
+  color: #ffe2cf;
+  border-color: #6a555f;
+}
+
+/* --- 3. Light mode contrast polish & harmonized chrome --- */
+.app-shell .card-content > p,
+.app-shell .section-heading p,
+.app-shell .result-count,
+.app-shell .hero-description,
+.app-shell .attribution-banner p,
+.app-shell .site-footer > div > span,
+.app-shell .site-footer > p,
+.app-shell .breadcrumb,
+.app-shell .review-week-caption,
+.app-shell .review-stat small {
+  color: #5a5652;
+}
+.app-shell .eyebrow.muted,
+.app-shell .feature-strip p > span,
+.app-shell .card-bottom > span,
+.app-shell .lesson-metadata,
+.app-shell .section-source,
+.app-shell .lesson-source-footer small,
+.app-shell .lesson-source-footer > span,
+.app-shell .lesson-credit > div > span,
+.app-shell .ta-grid em {
+  color: #635f59;
+}
+
+.app-shell .system-bar {
+  background: #f5f1ea;
+  border-bottom: 1px solid var(--edition-rule, #dfd9d0);
+}
+.app-shell .system-bar button {
+  background: var(--edition-surface, #fffdf9);
+  border-color: var(--edition-rule, #dfd9d0);
+  color: #4f4648;
+}
+.app-shell .system-bar button:hover {
+  border-color: var(--edition-carmine, #9a4856);
+  color: var(--edition-wine, #7c3642);
+}
+.app-shell .system-bar button.active {
+  background: var(--edition-wine, #7c3642);
+  border-color: var(--edition-wine, #7c3642);
+  color: var(--edition-ivory, #fff7e9);
+}
+
+.app-shell .video-band,
+.app-shell .yt-band,
+.app-shell .atlas-band,
+.app-shell .community-band,
+.app-shell .practice-entry,
+.app-shell .quiz-native-band {
+  border-radius: 12px;
+  margin-block: 28px;
+}
+.app-shell .atlas-band {
+  padding: 28px 30px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+@media (max-width: 700px) {
+  .app-shell .atlas-band {
+    padding: 22px 18px;
+  }
+}
+
+/* --- 4. Homepage Study Strip --- */
+.home-study-strip {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) auto minmax(180px, 1.2fr) auto;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.home-strip-progress {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.home-strip-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 11px;
+  color: #5a5652;
+}
+.home-strip-meta strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  font-size: 12px;
+}
+.home-strip-progress .progress-track {
+  margin: 0;
+  height: 4px;
+  background: #e9e2d8;
+}
+.home-strip-progress .progress-track span {
+  background: var(--rose);
+}
+.home-strip-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+  min-width: 0;
+  white-space: nowrap;
+}
+.home-strip-action span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-strip-action:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+.home-strip-resume {
+  background: var(--edition-blush, #f2e5e2);
+  border-color: #d9beb8;
+  color: var(--rose);
+  font-weight: 600;
+}
+.home-strip-resume:hover {
+  background: #ebd8d4;
+}
+@media (max-width: 1050px) {
+  .home-study-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-strip-progress {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .home-study-strip {
+    grid-template-columns: 1fr;
+    padding: 13px 14px;
+  }
+  .home-strip-action {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* --- 5. Interactive SVG diagram hotspots --- */
+.figure-pin {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  border: 2px solid transparent;
+  background: rgba(124, 54, 66, 0.08);
+  cursor: pointer;
+  z-index: 2;
+  transition: transform 0.16s, border-color 0.16s, background 0.16s, box-shadow 0.16s;
+}
+.figure-pin:hover,
+.figure-pin:focus-visible {
+  background: rgba(124, 54, 66, 0.18);
+  border-color: var(--rose);
+  box-shadow: 0 0 0 4px rgba(124, 54, 66, 0.18);
+  transform: translate(-50%, -50%) scale(1.12);
+}
+.figure-pin.is-active {
+  background: rgba(124, 54, 66, 0.22);
+  border-color: var(--rose);
+  box-shadow: 0 0 0 5px rgba(124, 54, 66, 0.22);
+}
+.figure-legend > div {
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin: -6px -8px;
+  transition: background 0.16s, box-shadow 0.16s;
+}
+.figure-legend > div.is-active {
+  background: #ece3d6;
+  box-shadow: inset 0 0 0 1px #c9b59d;
+}
+.figure-legend dt {
+  cursor: pointer;
+}
+.figure-legend > div.is-active dt > span:first-child {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+}
+
+/* --- 6. TermSearch clear & keyboard highlight --- */
+.term-search-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 50%;
+  color: #635f59;
+  flex-shrink: 0;
+}
+.term-search-clear:hover {
+  background: #eee7dc;
+  color: var(--rose);
+}
+.term-search-results li.is-active > button:first-child {
+  background: #f2e5e2;
+  outline: 1px solid #c99d99;
+}
+
+/* --- 7. Lesson reading polish (%, print, personal notes, back-to-top) --- */
+.reading-pct {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #5a5652;
+  min-width: 34px;
+  text-align: end;
+}
+.lesson-print {
+  width: 30px;
+  height: 30px;
+  color: #5a5652;
+}
+.lesson-notes {
+  margin: 26px 0;
+  border: 1px solid #dfd9d0;
+  border-radius: 10px;
+  background: #fbf8f1;
+}
+.lesson-notes summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 18px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4f4648;
+}
+.lesson-notes summary::-webkit-details-marker {
+  display: none;
+}
+.lesson-notes summary > svg:last-child {
+  margin-inline-start: auto;
+  transition: transform 0.2s;
+}
+.lesson-notes[open] summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.lesson-notes-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rose);
+}
+.lesson-notes-body {
+  padding: 0 18px 18px;
+  display: grid;
+  gap: 10px;
+}
+.lesson-notes-body label {
+  font-size: 11.5px;
+  color: #635f59;
+  line-height: 1.5;
+}
+.lesson-notes-body textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 92px;
+  padding: 12px 14px;
+  border: 1px solid #d5cdc1;
+  border-radius: 8px;
+  background: #fffefa;
+  color: var(--ink);
+  font: 400 13.5px/1.6 Inter, system-ui, sans-serif;
+}
+.lesson-notes-body textarea:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 2px;
+}
+.lesson-back-top {
+  position: fixed;
+  inset-inline-end: 24px;
+  bottom: 24px;
+  z-index: 40;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--rose);
+  color: #fff;
+  box-shadow: 0 8px 24px #251e2530;
+}
+.lesson-back-top:hover:not(:disabled) {
+  background: var(--rose-dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
+@media (max-width: 700px) {
+  .reading-pct {
+    display: none;
+  }
+  .lesson-back-top {
+    inset-inline-end: 14px;
+    bottom: 16px;
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* RTL TOC active gradient */
+html[dir='rtl'] .lesson-toc nav button.active,
+html[dir='rtl'] .mobile-toc nav button.active {
+  background: linear-gradient(270deg, #f0e6dc, transparent);
+}
+
+/* --- 8. Review flashcards & JSON backup/restore --- */
+.review-flashcards,
+.review-backup {
+  margin: 30px 0 0;
+  padding: 18px;
+  border: 1px solid #e2ded1;
+  border-radius: 16px;
+  background: #fbfaf5;
+}
+.flashcard-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.flashcard-sources,
+.flashcard-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.flashcard-sources button,
+.flashcard-options button,
+.flashcard-options select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid #d8d2c2;
+  border-radius: 999px;
+  background: #fffefa;
+  color: #4f4648;
+  font: 600 11.5px/1.1 Inter, sans-serif;
+}
+.flashcard-sources button[aria-pressed='true'] {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+}
+.flashcard-sources button span {
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+.flashcard-deck {
+  display: grid;
+  gap: 14px;
+}
+.flashcard {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 176px;
+  padding: 0;
+  border: 1px solid #d8cec0;
+  border-radius: 14px;
+  background: #fffefa;
+  text-align: center;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 6px 20px -14px #312b2e40;
+}
+.flashcard:hover {
+  border-color: var(--rose);
+}
+.flashcard-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 22px;
+  backface-visibility: hidden;
+  border-radius: 14px;
+}
+.flashcard-face small {
+  font: 600 10px/1 Inter, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7c6760;
+}
+.flashcard-face strong {
+  font: 600 clamp(22px, 3vw, 30px)/1.2 var(--serif);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.flashcard-face em {
+  font: 400 12px/1.4 Inter, sans-serif;
+  color: #635f59;
+  font-style: normal;
+}
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: #f5ede7;
+}
+.flashcard.is-flipped {
+  transform: rotateY(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .flashcard {
+    transition: none;
+    transform-style: flat;
+  }
+  .flashcard.is-flipped {
+    transform: none;
+  }
+  .flashcard-front,
+  .flashcard.is-flipped .flashcard-front {
+    display: flex;
+  }
+  .flashcard.is-flipped .flashcard-front {
+    display: none;
+  }
+  .flashcard-back {
+    display: none;
+    transform: none;
+  }
+  .flashcard.is-flipped .flashcard-back {
+    display: flex;
+  }
+}
+.flashcard-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.flashcard-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid #d8d2c2;
+  border-radius: 9px;
+  background: #fffefa;
+  color: #4f4648;
+  font: 600 12px/1 Inter, sans-serif;
+}
+.flashcard-actions .review-good {
+  border-color: #7fa37a;
+  color: #3e5b43;
+  background: #eff5ec;
+}
+.flashcard-actions .review-hard {
+  border-color: #d8b28f;
+  color: #8f4742;
+  background: #faf2ea;
+}
+.review-backup-note {
+  margin: 8px 0 14px;
+  font: 400 13px/1.6 Inter, sans-serif;
+  color: #5a5652;
+}
+.review-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.review-backup-import {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 11px 16px;
+  border: 1px solid #cfc6b9;
+  border-radius: 5px;
+  background: #fffefa;
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.review-backup-import:hover {
+  border-color: var(--rose);
+  color: var(--rose);
+}
+.review-backup-status {
+  margin: 12px 0 0;
+  font: 500 12.5px/1.5 Inter, sans-serif;
+  color: #3e5b43;
+}
+.review-backup-status.is-error {
+  color: #a33e38;
+}
+
+/* --- 9. Exam flagging --- */
+.exam-question-head-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.exam-flag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid #d5cab9;
+  border-radius: 999px;
+  background: #fffefa;
+  color: #6b5f52;
+  font-size: 11px;
+  font-weight: 600;
+}
+.exam-flag-btn:hover {
+  border-color: #b7791f;
+  color: #975a16;
+}
+.exam-flag-btn.is-flagged {
+  background: #fef3c7;
+  border-color: #d69e2e;
+  color: #92400e;
+}
+.exam-palette-grid button.is-flagged {
+  position: relative;
+  border-color: #d69e2e;
+  box-shadow: inset 0 0 0 1px #d69e2e;
+}
+.exam-palette-grid button.is-flagged::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d69e2e;
+}
+.exam-palette-legend .is-flagged {
+  background: #d69e2e;
+  border-color: #b7791f;
+}
+
+/* --- 10. SectionLab windowing, presets & copy button --- */
+.slice-window-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: #2c242a;
+  color: #e8ddd5;
+  border-top: 1px solid #443841;
+}
+.slice-window-controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #d6c8c3;
+}
+.slice-window-controls input[type='range'] {
+  width: 110px;
+  accent-color: #ecb49a;
+}
+.slice-window-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid #594a54;
+  border-radius: 6px;
+  background: #3a3037;
+  color: #f4ebe2;
+  font-size: 11.5px;
+}
+.slice-window-controls button:hover {
+  border-color: #ecb49a;
+  color: #ffd6be;
+}
+.slice-presets {
+  margin: 14px 0;
+  display: grid;
+  gap: 8px;
+}
+.slice-presets > small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #635f59;
+}
+.slice-preset-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.slice-preset-list button {
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.slice-preset-list button[aria-pressed='true'] {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+}
+.slice-share-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.slice-share-row input {
+  flex: 1;
+  min-width: 0;
+}
+.slice-share-row button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--rose);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.slice-share-row button:hover {
+  background: var(--rose-dark);
+  color: #fff;
+}
+
+/* --- 11. Handcrafted Dark Theme (zero filter: invert) --- */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: #151214;
+  --white: #1e191d;
+  --ink: #f2ebe3;
+  --muted: #b8a9ad;
+  --line: #3a3138;
+  --rose: #e39aa2;
+  --rose-dark: #f0b6bd;
+  --edition-paper: #151214;
+  --edition-surface: #1e191d;
+  --edition-ink: #f2ebe3;
+  --edition-muted: #b8a9ad;
+  --edition-rule: #3a3138;
+  --edition-wine: #e39aa2;
+  --edition-carmine: #ecb49a;
+  --edition-blush: #34262b;
+  --edition-night: #120f12;
+  --edition-copper: #ecb49a;
+  --edition-ivory: #f8efe4;
+  --edition-sage: #8bb3a2;
+  background: #151214;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] body {
+  background: #151214;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] ::selection {
+  background: #5a343d;
+  color: #fff7ee;
+}
+
+/* Shell & Chrome */
+html[data-theme='dark'] .topbar {
+  background: #1c171b;
+  border-bottom-color: #352c33;
+}
+html[data-theme='dark'] .breadcrumb,
+html[data-theme='dark'] .breadcrumb > svg,
+html[data-theme='dark'] .topbar-right {
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .breadcrumb strong,
+html[data-theme='dark'] .mobile-brand {
+  color: #f0c2ae;
+}
+html[data-theme='dark'] .header-search,
+html[data-theme='dark'] .term-search,
+html[data-theme='dark'] .term-search-toggle,
+html[data-theme='dark'] .language-switch-options {
+  background: #251f24;
+  border-color: #3f353d;
+  color: #d6c8c3;
+}
+html[data-theme='dark'] .term-search input {
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .term-search input::placeholder {
+  color: #9e8f93;
+}
+html[data-theme='dark'] .term-search-results {
+  background: #231d22;
+  border-color: #413740;
+  box-shadow: 0 20px 44px -16px #000000aa;
+}
+html[data-theme='dark'] .term-search-results strong {
+  color: #f6ede3;
+}
+html[data-theme='dark'] .term-search-results span {
+  color: #c5b6b9;
+}
+html[data-theme='dark'] .term-search-results em {
+  color: #ecb49a;
+}
+html[data-theme='dark'] .term-search-results li > button:first-child:hover,
+html[data-theme='dark'] .term-search-results li.is-active > button:first-child {
+  background: #36292f;
+  outline-color: #7c565f;
+}
+html[data-theme='dark'] .term-search-clear:hover {
+  background: #362c34;
+  color: #ecb49a;
+}
+html[data-theme='dark'] .language-switch-options button {
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .language-switch-options button:hover:not(:disabled) {
+  background: #332a31;
+  color: #f6ede3;
+}
+html[data-theme='dark'] .language-switch-options button.active {
+  background: #4b343b;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .icon-button {
+  color: #d6c8c3;
+}
+html[data-theme='dark'] .icon-button:hover {
+  background: #30282f;
+  color: #f6ede3;
+}
+html[data-theme='dark'] .app-shell .system-bar {
+  background: #191519;
+  border-bottom-color: #352c33;
+}
+html[data-theme='dark'] .app-shell .system-bar button {
+  background: #241e23;
+  border-color: #3d333b;
+  color: #d8c8c5;
+}
+html[data-theme='dark'] .app-shell .system-bar button.active {
+  background: #6f3542;
+  border-color: #8f4857;
+  color: #fff3ea;
+}
+
+/* Home, Stations, Bands & Library */
+html[data-theme='dark'] .edition-folio {
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .edition-folio b {
+  color: #ecb49a;
+}
+html[data-theme='dark'] .edition-counter {
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .station-library {
+  --tile: #2c2124;
+  --tile-ink: #e9b4b0;
+}
+html[data-theme='dark'] .station-atlas {
+  --tile: #1e2825;
+  --tile-ink: #9ac5b3;
+}
+html[data-theme='dark'] .station-sections {
+  --tile: #24222c;
+  --tile-ink: #c1badd;
+}
+html[data-theme='dark'] .station-planner {
+  --tile: #2b251c;
+  --tile-ink: #e0c187;
+}
+html[data-theme='dark'] .module-links .station small {
+  color: #ccc0c2;
+}
+html[data-theme='dark'] .edition-home .spec-card,
+html[data-theme='dark'] .edition-home .spec-info {
+  background: #221c21;
+  border-color: #3a3138;
+}
+html[data-theme='dark'] .edition-home .spec-no,
+html[data-theme='dark'] .edition-home .spec-expand {
+  color: #c7b8bb;
+  border-color: #4f424b;
+}
+html[data-theme='dark'] .edition-home .spec-thumb {
+  background-color: #f4eee0;
+}
+html[data-theme='dark'] .spec-info small,
+html[data-theme='dark'] .spec-info em,
+html[data-theme='dark'] .spec-info > svg {
+  color: #c2b3b6;
+}
+html[data-theme='dark'] .home-study-strip,
+html[data-theme='dark'] .video-band,
+html[data-theme='dark'] .yt-band,
+html[data-theme='dark'] .atlas-band,
+html[data-theme='dark'] .community-band,
+html[data-theme='dark'] .practice-entry,
+html[data-theme='dark'] .quiz-native-band,
+html[data-theme='dark'] .attribution-banner,
+html[data-theme='dark'] .about-grid article,
+html[data-theme='dark'] .profile-panel {
+  background: #201a1f;
+  border-color: #3b3139;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .yt-band .eyebrow,
+html[data-theme='dark'] .video-band .eyebrow,
+html[data-theme='dark'] .atlas-band .eyebrow,
+html[data-theme='dark'] .community-band .eyebrow {
+  color: #e6b8a2;
+}
+html[data-theme='dark'] .yt-band .eyebrow > i,
+html[data-theme='dark'] .video-band .eyebrow > i,
+html[data-theme='dark'] .atlas-band .eyebrow > i,
+html[data-theme='dark'] .community-band .eyebrow > i {
+  border-color: #6b4c54;
+  color: #f2c3a9;
+  background: #36272d;
+}
+html[data-theme='dark'] .yt-band h2,
+html[data-theme='dark'] .video-band h2,
+html[data-theme='dark'] .atlas-band h2,
+html[data-theme='dark'] .community-band h2,
+html[data-theme='dark'] .practice-entry h2,
+html[data-theme='dark'] .quiz-native-band h2 {
+  color: #f4ebe2;
+}
+html[data-theme='dark'] .video-band h2 em,
+html[data-theme='dark'] .atlas-band h2 em,
+html[data-theme='dark'] .community-band h2 em {
+  color: #ecb49a;
+}
+html[data-theme='dark'] .home-strip-meta,
+html[data-theme='dark'] .practice-entry p,
+html[data-theme='dark'] .video-band p,
+html[data-theme='dark'] .video-band-actions > span,
+html[data-theme='dark'] .yt-band-head > div > p,
+html[data-theme='dark'] .yt-card-summary,
+html[data-theme='dark'] .atlas-band p,
+html[data-theme='dark'] .community-band p,
+html[data-theme='dark'] .quiz-native-band p,
+html[data-theme='dark'] .attribution-banner p,
+html[data-theme='dark'] .about-grid p,
+html[data-theme='dark'] .profile-panel p {
+  color: #c4b5b8;
+}
+html[data-theme='dark'] .yt-channel-link {
+  background: #2b2228;
+  border-color: #54414b;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .yt-channel-link:hover {
+  background: #3a2b33;
+  color: #fff2e6;
+}
+html[data-theme='dark'] .yt-card-eyebrow {
+  color: #c2b3b6;
+}
+html[data-theme='dark'] .yt-card-body h3 {
+  color: #f4ebe2;
+}
+html[data-theme='dark'] .yt-card-actions {
+  border-top-color: #352c33;
+}
+html[data-theme='dark'] .yt-card-play-button {
+  background: #3c2b31;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .yt-card-play-button:hover {
+  background: #4f3740;
+  color: #fff3ea;
+}
+html[data-theme='dark'] .yt-card-youtube {
+  color: #c5b6b9;
+}
+html[data-theme='dark'] .yt-card-youtube:hover {
+  color: #ecb49a;
+}
+html[data-theme='dark'] .home-strip-progress .progress-track {
+  background: #362d34;
+}
+html[data-theme='dark'] .home-strip-action {
+  background: #282127;
+  border-color: #423740;
+  color: #efe7df;
+}
+html[data-theme='dark'] .home-strip-resume {
+  background: #3d282e;
+  border-color: #6b434d;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .video-band-strip button {
+  background: #262026;
+  border-color: #3e343c;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .video-band-strip strong {
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .video-band-strip em {
+  color: #bca9ae;
+}
+html[data-theme='dark'] .ghost-button {
+  background: #262026;
+  border-color: #443841;
+  color: #efe6dc;
+}
+html[data-theme='dark'] .ghost-button:hover:not(:disabled) {
+  background: #33272e;
+  border-color: #6b4c54;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .atlas-hero-card,
+html[data-theme='dark'] .atlas-inline-note,
+html[data-theme='dark'] .atlas-source-card,
+html[data-theme='dark'] .atlas-source-tip {
+  background: #221c21;
+  border-color: #3e343c;
+  color: #d6c8c3;
+}
+html[data-theme='dark'] .atlas-hero-card strong,
+html[data-theme='dark'] .atlas-guide-main h2,
+html[data-theme='dark'] .atlas-source-card strong {
+  color: #f4ebe2;
+}
+html[data-theme='dark'] .atlas-lead,
+html[data-theme='dark'] .atlas-hero-card p,
+html[data-theme='dark'] .atlas-source-card p,
+html[data-theme='dark'] .atlas-summary,
+html[data-theme='dark'] .atlas-steps li {
+  color: #c4b5b8;
+  border-bottom-color: #352c33;
+}
+html[data-theme='dark'] .videos-featured,
+html[data-theme='dark'] .videos-order {
+  background: #221c21;
+  border-color: #3e343c;
+  color: #d6c8c3;
+}
+html[data-theme='dark'] .videos-featured h2,
+html[data-theme='dark'] .video-card-body h3,
+html[data-theme='dark'] .videos-order h2 {
+  color: #f4ebe2;
+}
+html[data-theme='dark'] .videos-featured p,
+html[data-theme='dark'] .videos-hero > div > p,
+html[data-theme='dark'] .videos-order p,
+html[data-theme='dark'] .video-card-summary,
+html[data-theme='dark'] .video-card-lesson {
+  color: #c4b5b8;
+}
+html[data-theme='dark'] .videos-filters button {
+  background: #251f24;
+  border-color: #3f353d;
+  color: #d6c8c3;
+}
+html[data-theme='dark'] .videos-filters button.active {
+  background: #4b343b;
+  border-color: #7c515b;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .video-card-actions {
+  border-top-color: #352c33;
+}
+html[data-theme='dark'] .video-card-play-button {
+  background: #3c2b31;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .video-dialog,
+html[data-theme='dark'] .yt-dialog {
+  background: #1e191d;
+  color: #f2ebe3;
+  border: 1px solid #3f353d;
+}
+html[data-theme='dark'] .search-field,
+html[data-theme='dark'] .sort-select {
+  background: #221c21;
+  border-color: #3e343c;
+  color: #c4b5b8;
+}
+html[data-theme='dark'] .search-field input,
+html[data-theme='dark'] .sort-select select {
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .search-field input::placeholder {
+  color: #9b8c90;
+}
+html[data-theme='dark'] .search-field kbd {
+  border-color: #453a43;
+  color: #bca9ae;
+}
+html[data-theme='dark'] .view-switch {
+  border-color: #3e343c;
+}
+html[data-theme='dark'] .view-switch .selected {
+  background: #3b2d33;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .category-filters button {
+  background: #221c21;
+  border-color: #3e343c;
+  color: #c8b8bc;
+}
+html[data-theme='dark'] .category-filters button.active {
+  background: #6f3542;
+  border-color: #8f4857;
+  color: #fff4ec;
+}
+html[data-theme='dark'] .note-card {
+  background: #201a1f;
+  border-color: #3a3138;
+  --wash: #2b2328;
+  --circle: #463840;
+  --art: #e6b4a6;
+  --accent: #d8a296;
+}
+html[data-theme='dark'] .note-card.rose {
+  --wash: #2f2226;
+  --circle: #4e373e;
+  --art: #efb4ae;
+}
+html[data-theme='dark'] .note-card.sage {
+  --wash: #202926;
+  --circle: #364741;
+  --art: #a2cbb9;
+}
+html[data-theme='dark'] .note-card.lavender {
+  --wash: #26222d;
+  --circle: #40384b;
+  --art: #cbbde0;
+}
+html[data-theme='dark'] .note-card .card-content h3 button {
+  color: #f6ede3;
+}
+html[data-theme='dark'] .app-shell .note-card .card-content > p {
+  color: #c1b2b5;
+}
+html[data-theme='dark'] .card-bottom {
+  border-top-color: #342c33;
+}
+html[data-theme='dark'] .card-bottom .card-web-button {
+  color: #ecb49a;
+}
+html[data-theme='dark'] .card-bottom .card-pdf-button {
+  color: #c0b3b6;
+}
+html[data-theme='dark'] .bookmark-button {
+  background: #1b1619cc;
+  border-color: #4f424a;
+  color: #d6c8c3;
+}
+html[data-theme='dark'] .bookmark-button.is-saved {
+  background: #4b2d34;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .section-heading h2 > span {
+  background: #2c242a;
+  border-color: #443841;
+  color: #e4d4d0;
+}
+html[data-theme='dark'] .empty-state {
+  border-color: #443841;
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .empty-state h3 {
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .hero-maker,
+html[data-theme='dark'] .site-footer .site-maker,
+html[data-theme='dark'] .site-footer .site-maker strong,
+html[data-theme='dark'] .hero-maker strong {
+  color: #f0e6dc;
+}
+html[data-theme='dark'] .site-footer {
+  border-top-color: #352c33;
+}
+html[data-theme='dark'] .site-footer a,
+html[data-theme='dark'] .text-button {
+  color: #ecb49a;
+}
+html[data-theme='dark'] .primary-button {
+  background: #8a3f4e;
+  border-color: #a45162;
+  color: #fff6ee;
+}
+html[data-theme='dark'] .primary-button:hover:not(:disabled) {
+  background: #a44d5f;
+  color: #fff;
+}
+html[data-theme='dark'] .attribution-banner h3,
+html[data-theme='dark'] .profile-panel h2,
+html[data-theme='dark'] .about-grid h3 {
+  color: #f4ebe2;
+}
+html[data-theme='dark'] .attribution-banner > button {
+  color: #ecb49a;
+}
+html[data-theme='dark'] .attribution-icon {
+  border-color: #4d3e47;
+  color: #ecb49a;
+}
+html[data-theme='dark'] .expertise,
+html[data-theme='dark'] .rights-note {
+  color: #c2b3b6;
+}
+html[data-theme='dark'] .library-end {
+  color: #9f8f94;
+}
+html[data-theme='dark'] .library-end > span:first-child,
+html[data-theme='dark'] .library-end > span:last-child {
+  background: #3d333b;
+}
+
+/* Lesson Page & Plates */
+html[data-theme='dark'] .lesson-breadcrumb,
+html[data-theme='dark'] .lesson-intro,
+html[data-theme='dark'] .lesson-metadata,
+html[data-theme='dark'] .lesson-credit > div > span,
+html[data-theme='dark'] .lesson-illustration figcaption,
+html[data-theme='dark'] .lesson-illustration figcaption small {
+  color: #c0b1b5;
+}
+html[data-theme='dark'] .lesson-credit strong,
+html[data-theme='dark'] .lesson-section h2,
+html[data-theme='dark'] .glossary-section h2,
+html[data-theme='dark'] .review-section h2,
+html[data-theme='dark'] .lesson-subsection h3,
+html[data-theme='dark'] .lesson-quiz-bridge h2,
+html[data-theme='dark'] .lesson-quiz-copy h3 {
+  color: #f3eae1;
+}
+html[data-theme='dark'] .lesson-illustration {
+  border-radius: 16px;
+}
+html[data-theme='dark'] .lesson-illustration img {
+  mix-blend-mode: normal;
+  background: radial-gradient(circle, #f4eee0 42%, #2c242b 88%);
+  border-radius: 20px;
+  padding: 10px;
+  mask-image: none;
+}
+html[data-theme='dark'] .illustration-orbit {
+  border-color: #4a3d46;
+}
+html[data-theme='dark'] .illustration-orbit:after {
+  border-color: #3f343d;
+}
+html[data-theme='dark'] .lesson-toolbar {
+  background: #1a1519ee;
+  border-color: #3a3138;
+}
+html[data-theme='dark'] .reading-modes {
+  background: #251e24;
+  border-color: #3f353d;
+}
+html[data-theme='dark'] .reading-modes > .current-mode {
+  background: #3d2c32;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .reading-modes > button {
+  color: #c7b8bc;
+}
+html[data-theme='dark'] .reading-modes > button:hover {
+  background: #312830;
+}
+html[data-theme='dark'] .reading-pct,
+html[data-theme='dark'] .lesson-print,
+html[data-theme='dark'] .lesson-save {
+  color: #d6c8c3;
+  border-inline-start-color: #3f353d;
+}
+html[data-theme='dark'] .font-controls button {
+  border-color: #443942;
+  color: #d6c8c3;
+}
+html[data-theme='dark'] .font-controls button:hover:not(:disabled) {
+  background: #332a32;
+}
+html[data-theme='dark'] .font-controls > span {
+  color: #e6d8cf;
+}
+html[data-theme='dark'] .reading-progress > span {
+  background: #ecb49a;
+}
+html[data-theme='dark'] .web-edition-note,
+html[data-theme='dark'] .lesson-language-note,
+html[data-theme='dark'] .lesson-scope,
+html[data-theme='dark'] .visual-study,
+html[data-theme='dark'] .study-assignment,
+html[data-theme='dark'] .lesson-quiz-bridge,
+html[data-theme='dark'] .lesson-quiz-card,
+html[data-theme='dark'] .lesson-notes,
+html[data-theme='dark'] .lesson-completion,
+html[data-theme='dark'] .review-section,
+html[data-theme='dark'] .exam-learning-map,
+html[data-theme='dark'] .teaching-check,
+html[data-theme='dark'] .mini-test,
+html[data-theme='dark'] .ta-grid li,
+html[data-theme='dark'] .glossary-grid > div,
+html[data-theme='dark'] .concept-flow li,
+html[data-theme='dark'] .mobile-toc {
+  background: #201a1f;
+  border-color: #3b3139;
+  color: #e2d6cc;
+}
+html[data-theme='dark'] .web-edition-note strong,
+html[data-theme='dark'] .lesson-completion strong,
+html[data-theme='dark'] .glossary-grid dt,
+html[data-theme='dark'] .ta-grid strong,
+html[data-theme='dark'] .lesson-notes summary,
+html[data-theme='dark'] .mini-test-head strong,
+html[data-theme='dark'] .mini-test-stem {
+  color: #f4ebe2;
+}
+html[data-theme='dark'] .lesson-section > p,
+html[data-theme='dark'] .lesson-subsection > p,
+html[data-theme='dark'] .lesson-bullets li,
+html[data-theme='dark'] .lesson-scope p,
+html[data-theme='dark'] .glossary-grid dd,
+html[data-theme='dark'] .ta-grid span,
+html[data-theme='dark'] .review-section summary,
+html[data-theme='dark'] .review-section details > p,
+html[data-theme='dark'] .exam-teaching > p,
+html[data-theme='dark'] .lesson-quiz-copy > p,
+html[data-theme='dark'] .lesson-quiz-note,
+html[data-theme='dark'] .lesson-source-footer p {
+  color: #d6c8c3;
+}
+html[data-theme='dark'] .lesson-toc nav button,
+html[data-theme='dark'] .mobile-toc nav button {
+  border-inline-start-color: #3c323a;
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .lesson-toc nav button.active,
+html[data-theme='dark'] .mobile-toc nav button.active {
+  color: #ffd6be;
+  border-inline-start-color: #ecb49a;
+  background: linear-gradient(90deg, #3c292f, transparent);
+}
+html[data-theme='dark'][dir='rtl'] .lesson-toc nav button.active,
+html[data-theme='dark'][dir='rtl'] .mobile-toc nav button.active {
+  background: linear-gradient(270deg, #3c292f, transparent);
+}
+html[data-theme='dark'] .lesson-toc nav .toc-subsections button,
+html[data-theme='dark'] .mobile-toc nav .toc-subsections button {
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .lesson-toc nav .toc-subsections button:hover,
+html[data-theme='dark'] .mobile-toc nav .toc-subsections button:hover {
+  background: #2e252c;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .toc-pdf {
+  border-top-color: #352c33;
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .toc-pdf strong {
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .lesson-table-wrap {
+  background: #1f191e;
+  border-color: #3b3139;
+}
+html[data-theme='dark'] .lesson-table-wrap thead {
+  background: #2a2228;
+}
+html[data-theme='dark'] .lesson-table-wrap thead th {
+  color: #f0c2ae;
+}
+html[data-theme='dark'] .lesson-table-wrap tbody th {
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .lesson-table-wrap tbody td {
+  color: #d2c3be;
+}
+html[data-theme='dark'] .lesson-table-wrap tbody tr:not(:last-child) {
+  border-bottom-color: #352c33;
+}
+html[data-theme='dark'] .lesson-callout,
+html[data-theme='dark'] .clinical-note,
+html[data-theme='dark'] .teaching-trap {
+  background: #2e2024;
+  border-inline-start-color: #d88f88;
+}
+html[data-theme='dark'] .lesson-callout > span,
+html[data-theme='dark'] .clinical-note span,
+html[data-theme='dark'] .teaching-trap strong {
+  color: #f0b2aa;
+}
+html[data-theme='dark'] .lesson-callout p,
+html[data-theme='dark'] .clinical-note p,
+html[data-theme='dark'] .teaching-trap p {
+  color: #ebd9d2;
+}
+html[data-theme='dark'] .clinical-note small {
+  color: #bfa59f;
+}
+html[data-theme='dark'] .lesson-notes-body textarea {
+  background: #171316;
+  border-color: #463a43;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .lesson-notes-body label {
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .complete-button {
+  background: #242e29;
+  border-color: #476054;
+  color: #b8ddcb;
+}
+html[data-theme='dark'] .complete-button.completed {
+  background: #2b4439;
+  border-color: #5b8772;
+  color: #e6f7ee;
+}
+html[data-theme='dark'] .lesson-next-prev {
+  border-top-color: #352c33;
+}
+html[data-theme='dark'] .lesson-next-prev button {
+  color: #ecb49a;
+}
+html[data-theme='dark'] .lesson-quiz-facts li,
+html[data-theme='dark'] .lesson-quiz-exam {
+  background: #2a2228;
+  border-color: #463b44;
+  color: #e8ddd5;
+}
+html[data-theme='dark'] .teaching-check label,
+html[data-theme='dark'] .mini-test-list li,
+html[data-theme='dark'] .mini-test-options button,
+html[data-theme='dark'] .exam-learning-map nav button,
+html[data-theme='dark'] .teaching-feedback,
+html[data-theme='dark'] .teaching-check-submit,
+html[data-theme='dark'] .teaching-check-reset {
+  background: #272026;
+  border-color: #433841;
+  color: #efe6dc;
+}
+html[data-theme='dark'] .teaching-check label.answer-correct,
+html[data-theme='dark'] .mini-test-list li.is-correct {
+  background: #1e2f27;
+  border-color: #4c8266;
+}
+html[data-theme='dark'] .teaching-check label.answer-incorrect,
+html[data-theme='dark'] .mini-test-list li.is-wrong {
+  background: #362023;
+  border-color: #a65757;
+}
+html[data-theme='dark'] .mini-test-options button[aria-pressed='true'] {
+  background: #7c3642;
+  border-color: #9e4f5d;
+  color: #fff;
+}
+html[data-theme='dark'] .visual-study-grid button {
+  background: #262026;
+  border-color: #3f353d;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .visual-study-grid img,
+html[data-theme='dark'] .figure-plate,
+html[data-theme='dark'] .figure-zoom-viewport,
+html[data-theme='dark'] .mini-test-figure img,
+html[data-theme='dark'] .teaching-figure-viewport,
+html[data-theme='dark'] .quiz-card-figure,
+html[data-theme='dark'] .quiz-intro-figure,
+html[data-theme='dark'] .practice-figure .practice-image-scroll,
+html[data-theme='dark'] .lesson-quiz-card figure {
+  background: #f4eee0;
+}
+html[data-theme='dark'] .instructional-figure,
+html[data-theme='dark'] .teaching-figure,
+html[data-theme='dark'] .figure-dialog {
+  background: #221c21;
+  border-color: #3f353d;
+  color: #ede3da;
+}
+html[data-theme='dark'] .instructional-figure figcaption,
+html[data-theme='dark'] .teaching-figure figcaption {
+  border-top-color: #3b3139;
+}
+html[data-theme='dark'] .figure-heading {
+  border-bottom-color: #3b3139;
+  color: #c5b6b9;
+}
+html[data-theme='dark'] .figure-heading > span:first-child,
+html[data-theme='dark'] .instructional-figure figcaption h3,
+html[data-theme='dark'] .teaching-figure h4,
+html[data-theme='dark'] .figure-legend dt {
+  color: #f4ebe2;
+}
+html[data-theme='dark'] .instructional-figure figcaption > p,
+html[data-theme='dark'] .figure-legend dd,
+html[data-theme='dark'] .figure-disclaimer,
+html[data-theme='dark'] .teaching-figure p,
+html[data-theme='dark'] .teaching-figure li {
+  color: #c9bab7;
+}
+html[data-theme='dark'] .figure-legend > div.is-active {
+  background: #362930;
+  box-shadow: inset 0 0 0 1px #7c565f;
+}
+html[data-theme='dark'] .figure-study-controls button,
+html[data-theme='dark'] .figure-legend dd button,
+html[data-theme='dark'] .figure-explorer,
+html[data-theme='dark'] .figure-explorer button,
+html[data-theme='dark'] .figure-expand,
+html[data-theme='dark'] .figure-dialog button,
+html[data-theme='dark'] .teaching-figure button {
+  background: #2b232a;
+  border-color: #4d4049;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .figure-study-controls button[aria-pressed='true'],
+html[data-theme='dark'] .figure-explorer button[aria-pressed='true'] {
+  background: #7c3642;
+  border-color: #9e4f5d;
+  color: #fff;
+}
+html[data-theme='dark'] .figure-expand {
+  background: #1f191ee8;
+}
+html[data-theme='dark'] .figure-pin {
+  background: rgba(124, 54, 66, 0.14);
+}
+html[data-theme='dark'] .figure-pin.is-active,
+html[data-theme='dark'] .figure-pin:hover {
+  background: rgba(124, 54, 66, 0.28);
+  border-color: #7c3642;
+}
+
+/* Quizzes, Exam & Practice */
+html[data-theme='dark'] .quiz-mastery,
+html[data-theme='dark'] .quiz-exam-band,
+html[data-theme='dark'] .quiz-card,
+html[data-theme='dark'] .quiz-workspace,
+html[data-theme='dark'] .quiz-resume,
+html[data-theme='dark'] .quiz-study-footer,
+html[data-theme='dark'] .quiz-lesson-link,
+html[data-theme='dark'] .exam-setup-panel,
+html[data-theme='dark'] .exam-setup-side,
+html[data-theme='dark'] .exam-run-bar,
+html[data-theme='dark'] .exam-question,
+html[data-theme='dark'] .exam-palette,
+html[data-theme='dark'] .exam-result-block,
+html[data-theme='dark'] .quiz-review li,
+html[data-theme='dark'] .practice-setup,
+html[data-theme='dark'] .practice-modes button,
+html[data-theme='dark'] .practice-result-header,
+html[data-theme='dark'] .practice-how,
+html[data-theme='dark'] .practice-feedback,
+html[data-theme='dark'] .practice-options label,
+html[data-theme='dark'] .practice-question-grid button {
+  background: #201a1f;
+  border-color: #3b3139;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .quiz-card h3 button,
+html[data-theme='dark'] .exam-question h2,
+html[data-theme='dark'] .practice-modes strong,
+html[data-theme='dark'] .practice-page h2 {
+  color: #f5ede3;
+}
+html[data-theme='dark'] .quiz-card-desc,
+html[data-theme='dark'] .quiz-mastery-head p,
+html[data-theme='dark'] .exam-field p,
+html[data-theme='dark'] .exam-setup-note,
+html[data-theme='dark'] .exam-keyboard-hint,
+html[data-theme='dark'] .practice-hero > p,
+html[data-theme='dark'] .practice-setup > p,
+html[data-theme='dark'] .practice-modes span {
+  color: #c2b3b6;
+}
+html[data-theme='dark'] .quiz-tabs button,
+html[data-theme='dark'] .quiz-category-row button,
+html[data-theme='dark'] .quiz-secondary,
+html[data-theme='dark'] .quiz-card-start,
+html[data-theme='dark'] .quiz-card-exam,
+html[data-theme='dark'] .exam-choices button,
+html[data-theme='dark'] .exam-select select,
+html[data-theme='dark'] .exam-palette-grid button,
+html[data-theme='dark'] .practice-fields select,
+html[data-theme='dark'] .practice-actions > button:not(.practice-primary),
+html[data-theme='dark'] .practice-pills > span,
+html[data-theme='dark'] .quiz-option,
+html[data-theme='dark'] .quiz-order-list li {
+  background: #292228;
+  border-color: #443942;
+  color: #ede4dc;
+}
+html[data-theme='dark'] .quiz-tabs button[aria-pressed='true'],
+html[data-theme='dark'] .quiz-category-row button[aria-pressed='true'],
+html[data-theme='dark'] .exam-choices button[aria-pressed='true'],
+html[data-theme='dark'] .practice-modes button[aria-pressed='true'],
+html[data-theme='dark'] .practice-tabs button[aria-pressed='true'],
+html[data-theme='dark'] .quiz-primary {
+  background: #7c3642;
+  border-color: #a45162;
+  color: #fff6ee;
+}
+html[data-theme='dark'] .quiz-feedback {
+  background: #282026;
+  border-color: #493c46;
+  color: #f0e6dc;
+}
+html[data-theme='dark'] .exam-flag-btn {
+  background: #292228;
+  border-color: #4b3e47;
+  color: #e4d4c6;
+}
+html[data-theme='dark'] .exam-flag-btn.is-flagged {
+  background: #473616;
+  border-color: #d69e2e;
+  color: #fde68a;
+}
+html[data-theme='dark'] .exam-palette-grid button.is-answered {
+  background: #2b4338;
+  border-color: #54836d;
+  color: #e6f7ee;
+}
+html[data-theme='dark'] .exam-confirm {
+  background: #382528;
+  border-color: #7c474d;
+  color: #f6e7e3;
+}
+html[data-theme='dark'] .practice-options label.correct {
+  background: #1f332a;
+  border-color: #538a6e;
+}
+html[data-theme='dark'] .practice-options label.incorrect {
+  background: #382125;
+  border-color: #a85b5f;
+}
+
+/* Review, Flashcards & Backup */
+html[data-theme='dark'] .review-page h1,
+html[data-theme='dark'] .review-queue-head h2,
+html[data-theme='dark'] .review-card-body strong,
+html[data-theme='dark'] .review-list strong,
+html[data-theme='dark'] .review-stat strong {
+  color: #f4ebe2;
+}
+html[data-theme='dark'] .review-intro,
+html[data-theme='dark'] .review-queue-count,
+html[data-theme='dark'] .review-queue-empty p,
+html[data-theme='dark'] .review-list span,
+html[data-theme='dark'] .review-list em,
+html[data-theme='dark'] .review-stat span,
+html[data-theme='dark'] .review-stat small,
+html[data-theme='dark'] .review-week-caption,
+html[data-theme='dark'] .review-stats-sub,
+html[data-theme='dark'] .review-backup-note {
+  color: #c2b3b6;
+}
+html[data-theme='dark'] .review-queue,
+html[data-theme='dark'] .review-stats,
+html[data-theme='dark'] .review-terms,
+html[data-theme='dark'] .review-flashcards,
+html[data-theme='dark'] .review-backup {
+  background: #201a1f;
+  border-color: #3b3139;
+}
+html[data-theme='dark'] .review-list li,
+html[data-theme='dark'] .review-stat,
+html[data-theme='dark'] .flashcard,
+html[data-theme='dark'] .review-backup-import {
+  background: #272026;
+  border-color: #423740;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .flashcard-back {
+  background: #33262b;
+}
+html[data-theme='dark'] .flashcard-face small {
+  color: #e6b8a2;
+}
+html[data-theme='dark'] .flashcard-face strong {
+  color: #f8efe4;
+}
+html[data-theme='dark'] .flashcard-face em {
+  color: #cbbbbc;
+}
+html[data-theme='dark'] .flashcard-sources button,
+html[data-theme='dark'] .flashcard-options button,
+html[data-theme='dark'] .flashcard-options select,
+html[data-theme='dark'] .flashcard-actions button,
+html[data-theme='dark'] .review-actions button,
+html[data-theme='dark'] .review-actions a {
+  background: #2b232a;
+  border-color: #493d46;
+  color: #efe6dc;
+}
+html[data-theme='dark'] .flashcard-sources button[aria-pressed='true'] {
+  background: #7c3642;
+  border-color: #a45162;
+  color: #fff;
+}
+html[data-theme='dark'] .review-actions .review-good,
+html[data-theme='dark'] .flashcard-actions .review-good {
+  background: #21362c;
+  border-color: #4d856a;
+  color: #cdecd9;
+}
+html[data-theme='dark'] .review-actions .review-hard,
+html[data-theme='dark'] .flashcard-actions .review-hard {
+  background: #3a2427;
+  border-color: #9e595e;
+  color: #ffd3cf;
+}
+html[data-theme='dark'] .review-actions .review-hard.is-set {
+  background: #8a3f4e;
+  border-color: #a85666;
+  color: #fff;
+}
+html[data-theme='dark'] .review-week .review-day.empty {
+  background: #332b32;
+}
+html[data-theme='dark'] .review-backup-status {
+  color: #9fd8be;
+}
+html[data-theme='dark'] .review-backup-status.is-error {
+  color: #f4a49d;
+}
+
+/* Videos, Atlas, Community, Resources, Lens, SectionLab, Planner & Dialogs */
+html[data-theme='dark'] .videos-page,
+html[data-theme='dark'] .resources-page,
+html[data-theme='dark'] .community-page,
+html[data-theme='dark'] .atlas-page,
+html[data-theme='dark'] .planner,
+html[data-theme='dark'] .section-lab,
+html[data-theme='dark'] .lens-page {
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .video-card,
+html[data-theme='dark'] .yt-card,
+html[data-theme='dark'] .resource-card,
+html[data-theme='dark'] .post-card,
+html[data-theme='dark'] .community-compose,
+html[data-theme='dark'] .community-filters,
+html[data-theme='dark'] .slice-bottom form,
+html[data-theme='dark'] .slice-bottom aside,
+html[data-theme='dark'] .slice-share,
+html[data-theme='dark'] .slice-distance,
+html[data-theme='dark'] .plan-library-bar,
+html[data-theme='dark'] .plan-panel,
+html[data-theme='dark'] .lens-result,
+html[data-theme='dark'] .lens-empty,
+html[data-theme='dark'] .lens-dossier {
+  background: #201a1f;
+  border-color: #3b3139;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .slice-preset-list button {
+  background: #262026;
+  border-color: #423740;
+  color: #ede4dc;
+}
+html[data-theme='dark'] .slice-preset-list button[aria-pressed='true'] {
+  background: #7c3642;
+  border-color: #a45162;
+  color: #fff;
+}
+html[data-theme='dark'] .slice-tools button {
+  background: #262026;
+  border-color: #423740;
+  color: #ede4dc;
+}
+html[data-theme='dark'] .slice-presets > small,
+html[data-theme='dark'] .slice-help {
+  color: #b8a9ad;
+}
+html[data-theme='dark'] .community-page input,
+html[data-theme='dark'] .community-page textarea,
+html[data-theme='dark'] .community-page select,
+html[data-theme='dark'] .section-lab input,
+html[data-theme='dark'] .section-lab textarea,
+html[data-theme='dark'] .planner input,
+html[data-theme='dark'] .planner textarea,
+html[data-theme='dark'] .planner select {
+  background: #171316;
+  border-color: #443942;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .slice-window-controls {
+  background: #251e24;
+  border-top-color: #3f353d;
+}
+html[data-theme='dark'] dialog,
+html[data-theme='dark'] .reader,
+html[data-theme='dark'] .reader-header,
+html[data-theme='dark'] .reader-footer,
+html[data-theme='dark'] .reader-format-switch,
+html[data-theme='dark'] .help-dialog {
+  background: #1e191d;
+  border-color: #3e343c;
+  color: #f2ebe3;
+}
+html[data-theme='dark'] .help-step p,
+html[data-theme='dark'] .reader-title p,
+html[data-theme='dark'] .reader-access,
+html[data-theme='dark'] .reader-help {
+  color: #c2b3b6;
+}
+html[data-theme='dark'] .help-info {
+  background: #292228;
+  color: #dcd0c8;
+}
+html[data-theme='dark'] .reader-format-switch > span {
+  background: #3d2c32;
+  border-color: #6b454e;
+  color: #ffd6be;
+}
+html[data-theme='dark'] .pdf-area {
+  background: #151214;
+}
+html[data-theme='dark'] .toast {
+  background: #38282f;
+  border: 1px solid #6b4a54;
+  color: #fff4ec;
+}
+html[data-theme='dark'] .sheet-handle {
+  background: #241e23ee;
+  border-color: #443942;
+  color: #e4d4d0;
+}
+html[data-theme='dark'] .lesson-page.sheet-open .lesson-content {
+  background: #191519;
+  border-color: #3f353d;
+}
+
+/* --- 12. Clean lesson print layout --- */
+@media print {
+  body:has(.lesson-page) .sidebar,
+  body:has(.lesson-page) .topbar,
+  body:has(.lesson-page) .system-bar,
+  body:has(.lesson-page) .lesson-toolbar,
+  body:has(.lesson-page) .lesson-toc,
+  body:has(.lesson-page) .mobile-toc,
+  body:has(.lesson-page) .sheet-handle,
+  body:has(.lesson-page) .lesson-back-top,
+  body:has(.lesson-page) .lesson-quiz-bridge,
+  body:has(.lesson-page) .lesson-notes,
+  body:has(.lesson-page) .lesson-completion,
+  body:has(.lesson-page) .lesson-next-prev,
+  body:has(.lesson-page) .site-footer,
+  body:has(.lesson-page) .skip-link,
+  body:has(.lesson-page) .figure-pin,
+  body:has(.lesson-page) .figure-study-controls,
+  body:has(.lesson-page) .mini-test,
+  body:has(.lesson-page) .toast {
+    display: none !important;
+  }
+  body:has(.lesson-page) .workspace {
+    margin: 0 !important;
+  }
+  body:has(.lesson-page) main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  body:has(.lesson-page) .lesson-layout {
+    display: block !important;
+  }
+  body:has(.lesson-page) .lesson-content {
+    max-width: none !important;
+  }
+  body:has(.lesson-page) .instructional-figure,
+  body:has(.lesson-page) .lesson-table-wrap,
+  body:has(.lesson-page) .clinical-note,
+  body:has(.lesson-page) .lesson-callout {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

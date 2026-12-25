@@ -177,10 +177,11 @@
 }
 .practice-how {
   background: #eeeee1;
-  border-left: 3px solid #adb895;
+  border-inline-start: 3px solid #adb895;
   padding: 22px 26px;
   margin: 26px 0;
-  border-radius: 0 8px 8px 0;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
 }
 .practice-how h3 {
   font-family: var(--serif);
@@ -346,10 +347,11 @@
   border-color: #bd9580;
 }
 .practice-feedback {
-  border-left: 3px solid #9cad86;
+  border-inline-start: 3px solid #9cad86;
   padding: 20px;
   background: #edf0e3;
-  border-radius: 0 8px 8px 0;
+  border-start-end-radius: 8px;
+  border-end-end-radius: 8px;
   line-height: 1.9;
   font-size: 14px;
   margin-top: 23px;

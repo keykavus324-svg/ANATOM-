@@ -1,12 +1,14 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Maximize2, Minus, Plus, X } from 'lucide-react';
 import { diagramIn } from '../content/diagramI18n.js';
+import { diagramPins } from '../content/diagramPins.js';
 import { useI18n } from '../i18n.jsx';
 import './instructional-figure.css';
 
 export default function InstructionalFigure({ diagramId, number }) {
   const { tr, lang } = useI18n();
   const diagram = diagramIn(lang, diagramId);
+  const pins = diagramPins[diagramId];
   const [recall, setRecall] = useState(false);
   const [revealed, setRevealed] = useState([]);
   const [selected, setSelected] = useState(0);
@@ -66,10 +68,33 @@ export default function InstructionalFigure({ diagramId, number }) {
     else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
   };
   if (!diagram) return null;
+  const hasPins = Array.isArray(pins) && pins.length === diagram.labels.length;
+  const pickPin = i => {
+    setSelected(i);
+    if (recall) {
+      setRevealed(values => (values.includes(i) ? values : [...values, i]));
+    } else {
+      setExploring(true);
+    }
+  };
   return <figure className="instructional-figure" tabIndex={-1} aria-labelledby={titleId} aria-describedby={captionId} data-diagram={diagramId}>
     <div className="figure-heading"><span>{tr('Şekil')} {number}</span><span>{diagram.view}</span></div>
     <div className="figure-plate">
       <img src={`${import.meta.env.BASE_URL}diagrams/${diagramId}.svg`} width="760" height="460" loading="lazy" decoding="async" alt={`${diagram.title}. ${tr('Numaralı yapıların açıklamaları şeklin altında.')}`}/>
+      {hasPins && pins.map(([x, y], i) => (
+        <button
+          key={i}
+          type="button"
+          className={`figure-pin${(exploring || recall) && selected === i ? ' is-active' : ''}`}
+          style={{ left: `${(100 * x) / 760}%`, top: `${(100 * y) / 460}%` }}
+          title={recall ? tr('{n}. yapı', { n: i + 1 }) : `${i + 1}. ${diagram.labels[i].name}`}
+          aria-label={recall ? tr('{n}. yapıyı incele', { n: i + 1 }) : tr('{n}. yapı: {name}', { n: i + 1, name: diagram.labels[i].name })}
+          aria-pressed={(exploring || recall) && selected === i}
+          onClick={() => pickPin(i)}
+        >
+          <span className="sr-only">{i + 1}</span>
+        </button>
+      ))}
       <button ref={trigger} className="figure-expand" aria-label={`${tr('Şemayı büyüt')}: ${diagram.title}`} onClick={() => { setZoom(1); setExpanded(true); }}><Maximize2 size={15}/><span>{tr('Büyüt')}</span></button>
     </div>
     <figcaption>
@@ -78,7 +103,7 @@ export default function InstructionalFigure({ diagramId, number }) {
       <div className="figure-study-controls"><button aria-pressed={exploring} onClick={() => setExploring(v => !v)}>{tr('Yapıları tek tek incele')}</button><button aria-pressed={recall} onClick={() => { setRecall(v => !v); setRevealed([]); }}>{tr('Açıklamaları gizle / hatırla')}</button></div>
       {exploring && <div className="figure-explorer"><p>{tr('Çizimdeki numarayı bul, ardından açıklamasını incele.')}</p><div role="group" aria-label={tr('İncelenecek yapı')}>{diagram.labels.map((label, i) => <button key={label.name} aria-pressed={selected === i} onClick={() => setSelected(i)}>{i + 1}</button>)}</div><p aria-live="polite"><strong>{diagram.labels[selected].name}: </strong>{diagram.labels[selected].text}</p></div>}
       {recall && <p className="recall-instruction">{tr('Numaralara bakarak yapının görevini veya ilişkisini sesli anlat. Sonra her açıklamayı ayrı açıp karşılaştır. Bu bir puanlı sınav değildir.')}</p>}
-      <dl className="figure-legend">{diagram.labels.map((label, i) => <div key={label.name}><dt><span aria-hidden="true">{i + 1}</span><span><span className="sr-only">{i + 1}. </span>{label.name}</span></dt><dd>{!recall || revealed.includes(i) ? label.text : <button onClick={() => setRevealed(values => [...values, i])}>{i + 1}. {tr('açıklamayı göster')}</button>}</dd></div>)}</dl>
+      <dl className="figure-legend">{diagram.labels.map((label, i) => <div key={label.name} className={exploring && selected === i ? 'is-active' : ''}><dt onClick={() => { setExploring(true); setSelected(i); }}><span aria-hidden="true">{i + 1}</span><span><span className="sr-only">{i + 1}. </span>{label.name}</span></dt><dd>{!recall || revealed.includes(i) ? label.text : <button onClick={() => setRevealed(values => [...values, i])}>{i + 1}. {tr('açıklamayı göster')}</button>}</dd></div>)}</dl>
       <p className="figure-takeaway"><span>{tr('ŞEKLİ OKURKEN')}</span>{diagram.takeaway}</p>
       <small className="figure-disclaimer">{tr('ANATOMİ için hazırlanmış özgün öğretici şema · Ölçekli anatomik çizim değildir.')}</small>
     </figcaption>

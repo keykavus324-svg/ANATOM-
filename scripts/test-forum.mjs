@@ -34,8 +34,9 @@ async function waitFor(url, timeout = 60000) {
 async function waitForBoard(page, timeout = 15000) {
   const deadline = Date.now() + timeout;
   while (Date.now() < deadline) {
+    const mounted = await page.locator('.community-page').count();
     const pending = await page.getByText('Pano yükleniyor…').count();
-    if (!pending) return;
+    if (mounted > 0 && !pending) return;
     await new Promise(resolve => setTimeout(resolve, 250));
   }
   throw new Error('Pano API yanıtı gelmedi');

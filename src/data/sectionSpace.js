@@ -106,3 +106,13 @@ export function readExercise(hash) {
     ? { target, prompt, radius }
     : null;
 }
+
+export const landmarks = [
+  { id: 'cc-genu', label: 'Corpus callosum (genu)', point: [49, 80, 41] },
+  { id: 'ac', label: 'Commissura anterior', point: [49, 67, 34] },
+  { id: 'thalamus', label: 'Thalamus', point: [55, 58, 40] },
+  { id: 'hippocampus', label: 'Hippocampus', point: [36, 56, 29] },
+  { id: 'pons', label: 'Pons', point: [49, 53, 20] },
+  { id: 'cerebellum', label: 'Cerebellum', point: [49, 37, 22] },
+];
+

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  ArrowUpRight,
   CheckCircle2,
   ChevronDown,
   Heart,
@@ -89,7 +90,7 @@ function CommentSection({ post, canPost, onComment }) {
       <div><strong>{comment.author}</strong><small><RelativeTime ts={comment.createdAt}/></small><p>{comment.body}</p></div>
     </li>)}</ul>}
     {canPost ? <div className="comment-form">
-      <input value={draft} onChange={e => { setDraft(e.target.value); setError(false); }} placeholder={tr('Yorum yaz…')} aria-label={tr('Yorum yaz…')} maxLength={800}/>
+      <input value={draft} onChange={e => { setDraft(e.target.value); setError(false); }} onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && draft.trim()) { e.preventDefault(); submit(); } }} placeholder={tr('Yorum yaz…')} aria-label={tr('Yorum yaz…')} maxLength={800}/>
       <button className="comment-send" onClick={submit} disabled={!draft.trim()} aria-label={tr('Yorumu gönder')}><Send size={15}/></button>
     </div> : <button className="comment-gate" onClick={() => document.getElementById('community-profile-input')?.focus()}>{tr('Yorum yazmak için görünen adını ayarla.')}</button>}
     {error && <p className="field-error">{tr('Biraz daha açıkla: en az birkaç kelime yaz.')}</p>}
@@ -113,7 +114,7 @@ function PostCard({ post, mine, canPost, flash, saved, onSave, onLike, onComment
     <p className="post-body">{post.body}</p>
     <div className="post-meta">
       <span className="post-tag">{tr(TAG_LABEL_KEYS[post.tag])}</span>
-      {post.lesson && <button className="post-lesson" onClick={() => onOpenLesson(post.lesson)}>{tr('Ders {n}', { n: post.lesson })} <ChevronDown size={12}/></button>}
+      {post.lesson && <button className="post-lesson" onClick={() => onOpenLesson(post.lesson)}>{tr('Ders {n}', { n: post.lesson })} <ArrowUpRight size={12}/></button>}
     </div>
     {!confirming ? <footer className="post-actions">
       <button className={`action-button like-button ${post.liked ? 'liked' : ''}`} aria-label={tr('{count} beğeni', { count: post.likes })} aria-pressed={post.liked} onClick={() => onLike(post.id)}><Heart size={17} fill={post.liked ? 'currentColor' : 'none'}/><span>{post.likes}</span></button>
@@ -274,7 +275,7 @@ export default function CommunityPage({ onOpenLesson }) {
 
       <aside className="community-side">
         <div className="side-card profile-card">
-          <h2>{tr('Kim siniz?')}</h2>
+          <h2>{tr('Kimsiniz?')}</h2>
           <p>{tr('Görünen adın bu cihazda saklanır ve yalnızca panoda gösterilir.')}</p>
           <ProfileField profile={profile} onSave={setName}/>
         </div>

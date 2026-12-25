@@ -1,12 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import editionTokens from './editionTokens.json';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight, ArrowRight, BookOpen, Bookmark, Library, LayoutGrid, Search, X, ChevronRight, ChevronLeft, ChevronDown, ExternalLink, GraduationCap, CircleHelp, Menu, PanelLeftClose, FileText, Check, CheckCircle2, Maximize2, Leaf, List, SlidersHorizontal, Mail, MessagesSquare, ShieldCheck, RotateCcw, Rotate3d, ClipboardCheck, Brain, PlayCircle, Timer, Star, MoonStar, SunMedium} from 'lucide-react';
+import { ArrowUpRight, ArrowRight, BookOpen, Bookmark, Library, LayoutGrid, Search, X, ChevronRight, ChevronLeft, ChevronDown, ExternalLink, GraduationCap, CircleHelp, Menu, PanelLeftClose, FileText, Check, CheckCircle2, Maximize2, Leaf, List, SlidersHorizontal, Mail, MessagesSquare, ShieldCheck, RotateCcw, Rotate3d, ClipboardCheck, Brain, PlayCircle, Timer, Star, MoonStar, SunMedium, Layers3, Presentation } from 'lucide-react';
 import TermSearch from './components/TermSearch';
 import SystemBar from './components/SystemBar';
-import ReviewPage from './pages/ReviewPage.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
 import { useFavorites } from './hooks/useFavorites.js';
 import { useReviewQueue } from './hooks/useReviewQueue.js';
+import { prefetchVolume } from './data/sectionVolume.js';
+import { isRemoteConfigured } from './forum/config.js';
 import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/inter/latin-600.css';
@@ -23,25 +25,11 @@ import '@fontsource/cormorant-garamond/latin-ext-400.css';
 import '@fontsource/cormorant-garamond/latin-ext-500.css';
 import '@fontsource/cormorant-garamond/latin-ext-600.css';
 import { notes, categories, filterNotesList, PROFILE_URL } from './data/data.js';
-import SectionLab, { prefetchVolume } from './pages/SectionLab.jsx';
-import ResearchLens from './pages/ResearchLens.jsx';
 import AcademicHome from './pages/AcademicHome.jsx';
-import LessonPlanner from './pages/LessonPlanner.jsx';
 import AnatomyArt from './pages/AnatomyArt.jsx';
 import InstructorPortrait from './components/InstructorPortrait';
 import LanguageSwitch from './components/LanguageSwitch';
-import ResourcesPage from './pages/ResourcesPage.jsx';
-import CommunityPage from './pages/CommunityPage.jsx';
-import QuizPage from './pages/QuizPage.jsx';
-import ExamPage from './pages/ExamPage.jsx';
 import { useQuizProgress } from './hooks/useQuizProgress.js';
-import './styles/styles.css';
-import './styles/features.css';
-import './styles/academic.css';
-import LessonPage from './pages/LessonPage.jsx';
-import AtlasPage from './pages/AtlasPage.jsx';
-import PracticePage from './pages/PracticePage.jsx';
-import VideosPage from './pages/VideosPage.jsx';
 import YouTubeVideosSection from './components/YouTubeVideosSection.jsx';
 import YouTubeSidebarSection from './components/YouTubeSidebarSection.jsx';
 import { ATLAS_SOURCE } from './data/atlas.js';
@@ -49,9 +37,35 @@ import { lessons } from './data/lessons.js';
 import { courseVideos, formatDuration, totalVideoSeconds } from './content/videos.js';
 import { routeFromHash, pageHash, lessonHash, quizHash, examHash, parseExamScope, resetNavFocus } from './routing';
 import { LanguageProvider, useI18n, useLocalizedContent } from './i18n.jsx';
+import './styles/sectionLab.css';
+import './styles/researchLens.css';
+import './styles/resources.css';
+import './styles/quiz.css';
+import './styles/styles.css';
+import './styles/features.css';
+import './styles/academic.css';
+import './styles/lesson.css';
+import './components/instructional-figure.css';
+import './components/exam-teaching.css';
+import './styles/atlas.css';
+import './styles/practice.css';
+import './styles/videos.css';
 import './styles/edition.css';
 import './styles/community.css';
-for (const [token, color] of Object.entries(editionTokens)) document.documentElement.style.setProperty(`--edition-${token}`,color);
+import './styles/theme.css';
+
+const SectionLab = lazy(() => import('./pages/SectionLab.jsx'));
+const ResearchLens = lazy(() => import('./pages/ResearchLens.jsx'));
+const LessonPlanner = lazy(() => import('./pages/LessonPlanner.jsx'));
+const AtlasPage = lazy(() => import('./pages/AtlasPage.jsx'));
+const PracticePage = lazy(() => import('./pages/PracticePage.jsx'));
+const VideosPage = lazy(() => import('./pages/VideosPage.jsx'));
+const ReviewPage = lazy(() => import('./pages/ReviewPage.jsx'));
+const ResourcesPage = lazy(() => import('./pages/ResourcesPage.jsx'));
+const CommunityPage = lazy(() => import('./pages/CommunityPage.jsx'));
+const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
+const ExamPage = lazy(() => import('./pages/ExamPage.jsx'));
+const LessonPage = lazy(() => import('./pages/LessonPage.jsx'));
 
 function useStoredState(key, initial) {
   const [value, setValue] = useState(() => { try { const data = JSON.parse(localStorage.getItem(key)); return Array.isArray(initial) ? (Array.isArray(data) ? data.filter(id => notes.some(n => n.id === id)) : initial) : (typeof data === 'string' && notes.some(n => n.id === data) ? data : initial); } catch { return initial; } });
@@ -116,6 +130,8 @@ function App() {
   useEffect(() => { if (page === 'lesson' && webNote) { setLastId(webNote.id); setLastMode('web'); } }, [page, webNote]);
   const [activeNote, setActiveNote] = useState(null);
   const [videoLesson, setVideoLesson] = useState(null);
+  const [pendingSection, setPendingSection] = useState(null);
+  const clearPendingSection = useCallback(() => setPendingSection(null), []);
   const [help, setHelp] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toast, setToast] = useState('');
@@ -126,22 +142,39 @@ function App() {
   // while the visitor reads the overview so the lab opens without a wait screen.
   useEffect(() => { if (page === 'home') prefetchVolume(); }, [page]);
   useEffect(() => { const listener = e => { if ((e.ctrlKey || e.metaKey) && e.key === 'k' && !document.querySelector('dialog[open]')) { e.preventDefault(); if (!activeNote && !help) { if (page !== 'library' && page !== 'home' && page !== 'saved') navigate('library'); setTimeout(() => searchRef.current?.focus(), 0); } } }; window.addEventListener('keydown', listener); return () => window.removeEventListener('keydown', listener); }, [activeNote, help, page]);
-  const navigate = (next, selectedCategory = 'Tüm notlar') => { history.pushState(null, '', pageHash(next)); resetNavFocus(); setPage(next); setSelectedQuiz(null); setCategory(selectedCategory); setQuery(''); setMobileOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const navigate = (next, selectedCategory = 'Tüm notlar') => { history.pushState(null, '', pageHash(next)); resetNavFocus(); setPage(next); setSelectedQuiz(null); setPendingSection(null); if (next !== 'videos') setVideoLesson(null); setCategory(selectedCategory); setQuery(''); setMobileOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   useEffect(() => {
-    const sync = () => { const route = routeFromHash(window.location.hash); resetNavFocus(); setPage(route.page); setSelectedQuiz(route.quiz || null); setExamScope(route.exam || parseExamScope('')); setWebNote(route.lesson); setActiveNote(null); setMobileOpen(false); window.scrollTo({ top: 0, behavior: 'instant' }); };
+    const sync = () => { const route = routeFromHash(window.location.hash); resetNavFocus(); setPage(route.page); setSelectedQuiz(route.quiz || null); setExamScope(route.exam || parseExamScope('')); setWebNote(route.lesson); setPendingSection(null); setActiveNote(null); setMobileOpen(false); window.scrollTo({ top: 0, behavior: 'instant' }); };
     window.addEventListener('popstate', sync); window.addEventListener('hashchange', sync);
     return () => { window.removeEventListener('popstate', sync); window.removeEventListener('hashchange', sync); };
   }, []);
-  const openWeb = note => { resetNavFocus(); setLastMode('web'); setActiveNote(null); setWebNote(note); setPage('lesson'); setMobileOpen(false); setLastId(note.id); if (window.location.hash !== lessonHash(note)) history.pushState(null, '', lessonHash(note)); window.scrollTo({ top: 0, behavior: 'instant' }); };
-  const openVideos = (note = null) => { setVideoLesson(note ? note.number : null); setActiveNote(null); navigate('videos'); };
+  const openWeb = (note, section = null) => { resetNavFocus(); setLastMode('web'); setActiveNote(null); setPendingSection(section); setWebNote(note); setPage('lesson'); setMobileOpen(false); setLastId(note.id); if (window.location.hash !== lessonHash(note)) history.pushState(null, '', lessonHash(note)); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const openVideos = (note = null) => { setActiveNote(null); navigate('videos'); setVideoLesson(note ? note.number : null); };
   const openVideoFromLesson = note => { openVideos(note); };
-  const openAtlas = () => { resetNavFocus(); setActiveNote(null); setWebNote(null); setPage('atlas'); setMobileOpen(false); if (window.location.hash !== pageHash('atlas')) history.pushState(null, '', pageHash('atlas')); window.scrollTo({ top: 0, behavior: 'instant' }); };
-  const openQuiz = quiz => { resetNavFocus(); history.pushState(null, '', quizHash(quiz)); setSelectedQuiz(quiz); setPage('quizzes'); setMobileOpen(false); setActiveNote(null); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const openAtlas = () => { resetNavFocus(); setActiveNote(null); setWebNote(null); setPendingSection(null); setPage('atlas'); setMobileOpen(false); if (window.location.hash !== pageHash('atlas')) history.pushState(null, '', pageHash('atlas')); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const openQuiz = quiz => { resetNavFocus(); history.pushState(null, '', quizHash(quiz)); setSelectedQuiz(quiz); setPendingSection(null); setPage('quizzes'); setMobileOpen(false); setActiveNote(null); window.scrollTo({ top: 0, behavior: 'instant' }); };
   // `key` is a set id, 'weak' for the drill paper or empty for the mixed exam.
-  const openExam = (key = '') => { resetNavFocus(); const scope = parseExamScope(key ? `k=${encodeURIComponent(key)}` : ''); history.pushState(null, '', examHash(scope.key)); setExamScope(scope); setSelectedQuiz(null); setPage('exam'); setMobileOpen(false); setActiveNote(null); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const openExam = (key = '') => { resetNavFocus(); const scope = parseExamScope(key ? `k=${encodeURIComponent(key)}` : ''); history.pushState(null, '', examHash(scope.key)); setExamScope(scope); setSelectedQuiz(null); setPendingSection(null); setPage('exam'); setMobileOpen(false); setActiveNote(null); window.scrollTo({ top: 0, behavior: 'instant' }); };
   const toggleSaved = id => { const exists = saved.includes(id); setSaved(prev => exists ? prev.filter(x => x !== id) : [...prev, id]); setToast(exists ? tr('Not, kaydedilenlerden kaldırıldı.') : tr('Not, kütüphanene kaydedildi.')); };
   const openNote = note => { setActiveNote(note); setLastId(note.id); setLastMode('pdf'); };
   const toggleComplete = id => setCompleted(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
+  const handleRestore = useCallback(() => {
+    try {
+      const nextSaved = JSON.parse(localStorage.getItem('anatom-saved'));
+      setSaved(Array.isArray(nextSaved) ? nextSaved.filter(id => notes.some(n => n.id === id)) : []);
+    } catch { /* ignore */ }
+    try {
+      const nextCompleted = JSON.parse(localStorage.getItem('anatom-completed'));
+      setCompleted(Array.isArray(nextCompleted) ? nextCompleted.filter(id => notes.some(n => n.id === id)) : []);
+    } catch { /* ignore */ }
+    try {
+      const nextLast = JSON.parse(localStorage.getItem('anatom-last'));
+      setLastId(typeof nextLast === 'string' && notes.some(n => n.id === nextLast) ? nextLast : '');
+    } catch { /* ignore */ }
+    try {
+      setLastMode(localStorage.getItem('anatomi-last-mode') === 'pdf' ? 'pdf' : 'web');
+    } catch { /* ignore */ }
+  }, []);
   const results = filterNotesList(allNotes, { query, category, savedOnly: page === 'saved', saved, sort, locale: lang });
   const lastNote = allNotes.find(n => n.id === lastId);
   // Route state (and deep links) carry the stored note; swap in the localised title.
@@ -149,10 +182,18 @@ function App() {
   const { favorites } = useFavorites();
   const { dueCount } = useReviewQueue();
   const [theme, setTheme] = useState(() => {
-    try { return localStorage.getItem('anatomi-theme') === 'dark' ? 'dark' : 'light'; } catch { return 'light'; }
+    try {
+      const stored = localStorage.getItem('anatomi-theme');
+      if (stored === 'dark' || stored === 'light') return stored;
+    } catch { /* ignore */ }
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    for (const [token, color] of Object.entries(editionTokens)) {
+      if (theme === 'dark') document.documentElement.style.removeProperty(`--edition-${token}`);
+      else document.documentElement.style.setProperty(`--edition-${token}`, color);
+    }
     try { localStorage.setItem('anatomi-theme', theme); } catch { /* theme still applies for the session */ }
   }, [theme]);
   const openLessonNumber = number => {
@@ -162,20 +203,28 @@ function App() {
   const navItems = [
     { id: 'home', label: tr('Genel Bakış'), Icon: LayoutGrid },
     { id: 'lens', label: tr('Anatomi Merceği'), Icon: Search },
-    { id: 'sections', label: tr('Kesit Laboratuvarı'), Icon: Brain },
+    { id: 'sections', label: tr('Kesit Laboratuvarı'), Icon: Layers3 },
     { id: 'review', label: tr('Tekrar Edilecekler'), Icon: Star },
     { id: 'community', label: tr('Topluluk'), Icon: MessagesSquare },
     { id: 'library', label: tr('Ders Kütüphanesi'), Icon: BookOpen },
     { id: 'videos', label: tr('Video Dersler'), Icon: PlayCircle },
     { id: 'sources', label: tr('Kaynaklar'), Icon: Library },
     { id: 'atlas', label: tr('3D Anatomi Atlası'), Icon: Rotate3d },
-    { id: 'planner', label: tr('Ders Planlayıcı'), Icon: GraduationCap },
+    { id: 'planner', label: tr('Ders Planlayıcı'), Icon: Presentation },
     { id: 'practice', label: tr('Kendini sına'), Icon: ClipboardCheck },
     { id: 'quizzes', label: tr('Anatomi Quizleri'), Icon: Brain },
     { id: 'exam', label: tr('Sınav Simülasyonu'), Icon: Timer },
     { id: 'saved', label: tr('Kaydedilenler'), Icon: Bookmark },
     { id: 'about', label: tr('Hocamız Hakkında'), Icon: GraduationCap },
   ];
+  const currentNavLabel = navItems.find(n => n.id === page)?.label;
+  useEffect(() => {
+    if (page === 'lesson' || page === 'atlas') return;
+    document.title = page === 'home'
+      ? `ANATOMİ — ${tr('Akademik Atlas ve Ders Kütüphanesi')}`
+      : `${currentNavLabel || 'ANATOMİ'} — ANATOMİ`;
+  }, [page, currentNavLabel, tr]);
+  const firstLesson = allNotes.find(n => n.number === 1) || allNotes[0];
   return <div className="app-shell"><a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>{tr('İçeriğe atla')}</a>
     {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)}/>}
     <aside className={`sidebar ${mobileOpen ? 'open' : ''}`} aria-label={tr('Ana menü')}><button className="brand-button" onClick={() => navigate('home')} aria-label={tr('ANATOMİ ana sayfa')}><Brand/></button><button className="mobile-close icon-button" aria-label={tr('Menüyü kapat')} onClick={() => setMobileOpen(false)}><PanelLeftClose size={20}/></button><div className="sidebar-section-label">{tr('PLATFORM')}</div>
@@ -187,10 +236,32 @@ function App() {
       <YouTubeSidebarSection/>
             <div className="sidebar-bottom"><div className="study-note" hidden={!lastNote}><div className="study-note-top"><BookOpen size={20}/><span>{tr('Küçük adımlar, kalıcı bilgiler.')}</span></div><p>{completed.length ? tr('{count} / {total} notu okundu olarak işaretledin.', { count: completed.length, total: notes.length }) : tr('Her yeni konu, insanı anlamaya bir adım daha yakın.')}</p><div className="progress-track"><span style={{ width: `${completed.length / notes.length * 100}%` }}/></div><button onClick={() => lastNote ? (lastMode === 'pdf' ? openNote(lastNote) : openWeb(lastNote)) : openWeb(allNotes[0])}>{lastNote ? tr('Okumaya devam et') : tr('İlk adımı at')} <ArrowUpRight size={15}/></button></div><button className="help-button" onClick={() => { setHelp(true); setMobileOpen(false); }}><CircleHelp size={17}/> {tr('Nasıl kullanılır?')}<ArrowUpRight size={14}/></button><button className="instructor-mini" onClick={() => navigate('about')}><span className="avatar">BD</span><span><strong>{tr('Dr. Bekir Dağdeviren')}</strong><small>{tr('Dr. Öğr. Gör. · Fırat Üniversitesi')}</small></span><ChevronRight size={15}/></button></div>
     </aside>
-    <div className="workspace"><header className="topbar"><div className="breadcrumb"><button className="mobile-menu icon-button" aria-label={tr('Menüyü aç')} onClick={() => setMobileOpen(true)}><Menu size={21}/></button><button className="mobile-brand" onClick={() => navigate('home')} aria-label={tr('ANATOMİ ana sayfa')}><img src={`${import.meta.env.BASE_URL}brand/anatomi-mark-small.svg`} alt="" width="24" height="26"/>ANATOMİ</button><span>{tr('Çalışma alanı')}</span><ChevronRight size={13}/><strong>{page === 'lesson' ? tr('Web ders notu') : navItems.find(n => n.id === page)?.label}</strong></div><div className="topbar-right"><button className="header-search" aria-label={tr('Kütüphanede ara')} onClick={() => { navigate('library'); setTimeout(()=>searchRef.current?.focus(),0); }}><Search size={15}/><span>{tr('Kütüphanede ara')}</span><kbd>⌘ K</kbd></button><TermSearch onPick={term => openLessonNumber(term.lesson)}/><button className="icon-button theme-toggle" aria-label={theme === 'dark' ? tr('Açık tema') : tr('Koyu tema')} title={theme === 'dark' ? tr('Açık tema') : tr('Koyu tema')} onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}>{theme === 'dark' ? <SunMedium size={18}/> : <MoonStar size={18}/>}</button><LanguageSwitch/></div></header>
+    <div className="workspace"><header className="topbar"><div className="breadcrumb"><button className="mobile-menu icon-button" aria-label={tr('Menüyü aç')} onClick={() => setMobileOpen(true)}><Menu size={21}/></button><button className="mobile-brand" onClick={() => navigate('home')} aria-label={tr('ANATOMİ ana sayfa')}><img src={`${import.meta.env.BASE_URL}brand/anatomi-mark-small.svg`} alt="" width="24" height="26"/>ANATOMİ</button><span>{tr('Çalışma alanı')}</span><ChevronRight size={13}/><strong>{page === 'lesson' ? tr('Web ders notu') : currentNavLabel}</strong></div><div className="topbar-right"><button className="header-search" aria-label={tr('Kütüphanede ara')} onClick={() => { navigate('library'); setTimeout(()=>searchRef.current?.focus(),0); }}><Search size={15}/><span>{tr('Kütüphanede ara')}</span><kbd>⌘ K</kbd></button><TermSearch onPick={term => openLessonNumber(term.lesson)}/><button className="icon-button theme-toggle" aria-label={theme === 'dark' ? tr('Açık tema') : tr('Koyu tema')} title={theme === 'dark' ? tr('Açık tema') : tr('Koyu tema')} onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}>{theme === 'dark' ? <SunMedium size={18}/> : <MoonStar size={18}/>}</button><LanguageSwitch/></div></header>
     <SystemBar current={lessonNote?.number} onLesson={openLessonNumber}/>
-    <main id="main-content" tabIndex={-1}>{page === 'sections' ? <SectionLab/> : page === 'lens' ? <ResearchLens notes={allNotes}/> : page === 'planner' ? <LessonPlanner notes={allNotes}/> : page === 'lesson' && lessonNote ? <LessonPage key={lessonNote.id} note={lessonNote} onPdf={openNote} onVideo={openVideoFromLesson} onBack={() => navigate('library')} onNavigate={openWeb} saved={saved.includes(lessonNote.id)} onSave={toggleSaved} completed={completed.includes(lessonNote.id)} onComplete={toggleComplete} onQuiz={openQuiz} onExam={openExam} quizHistory={quizProgress.history}/> : page === 'practice' ? <PracticePage onExternalQuizzes={() => navigate('quizzes')} onLesson={(note, section) => { openWeb(note); requestAnimationFrame(() => { const target = document.getElementById(`lesson-${section}`); target?.focus({preventScroll:true}); target?.scrollIntoView({block:'start',behavior:'instant'}); }); }}/> : page === 'atlas' ? <AtlasPage onLibrary={() => navigate('library')}/> : page === 'quizzes' ? <QuizPage selected={selectedQuiz} onSelect={openQuiz} onBack={() => navigate('quizzes')} onLesson={openWeb} onPractice={() => navigate('practice')} onExam={openExam} progress={quizProgress}/> : page === 'exam' ? <ExamPage scope={examScope} onScope={openExam} onQuizzes={() => navigate('quizzes')} onOpenSet={openQuiz} onLesson={openWeb} progress={quizProgress}/> : page === 'videos' ? <VideosPage onLesson={openWeb} initialLesson={videoLesson}/> : page === 'review' ? <ReviewPage onLesson={openLessonNumber} savedCount={saved.length} completedCount={completed.length} totalCount={notes.length} progress={quizProgress}/> : page === 'sources' ? <ResourcesPage/> : page === 'about' ? <About onBrowse={() => navigate('library')}/> : page === 'community' ? <CommunityPage onOpenLesson={openLessonNumber}/> : <>
+    <main id="main-content" tabIndex={-1}><ErrorBoundary resetKey={`${page}:${lessonNote?.number || ''}:${selectedQuiz?.id || ''}`} onHome={() => navigate('home')} tr={tr}><Suspense fallback={<div className="route-loading" role="status"><span className="spinner"/><span>{tr('Görünüm hazırlanıyor…')}</span></div>}>{page === 'sections' ? <SectionLab/> : page === 'lens' ? <ResearchLens notes={allNotes}/> : page === 'planner' ? <LessonPlanner notes={allNotes}/> : page === 'lesson' && lessonNote ? <LessonPage key={lessonNote.id} note={lessonNote} initialSection={pendingSection} onSectionHandled={clearPendingSection} onPdf={openNote} onVideo={openVideoFromLesson} onBack={() => navigate('library')} onNavigate={openWeb} saved={saved.includes(lessonNote.id)} onSave={toggleSaved} completed={completed.includes(lessonNote.id)} onComplete={toggleComplete} onQuiz={openQuiz} onExam={openExam} quizHistory={quizProgress.history}/> : page === 'practice' ? <PracticePage onExternalQuizzes={() => navigate('quizzes')} onLesson={(note, section) => openWeb(note, section || null)}/> : page === 'atlas' ? <AtlasPage onLibrary={() => navigate('library')}/> : page === 'quizzes' ? <QuizPage selected={selectedQuiz} onSelect={openQuiz} onBack={() => navigate('quizzes')} onLesson={openWeb} onPractice={() => navigate('practice')} onExam={openExam} progress={quizProgress}/> : page === 'exam' ? <ExamPage scope={examScope} onScope={openExam} onQuizzes={() => navigate('quizzes')} onOpenSet={openQuiz} onLesson={openWeb} progress={quizProgress}/> : page === 'videos' ? <VideosPage onLesson={openWeb} initialLesson={videoLesson}/> : page === 'review' ? <ReviewPage onLesson={openLessonNumber} onRestore={handleRestore} savedCount={saved.length} completedCount={completed.length} totalCount={notes.length} progress={quizProgress}/> : page === 'sources' ? <ResourcesPage/> : page === 'about' ? <About onBrowse={() => navigate('library')}/> : page === 'community' ? <CommunityPage onOpenLesson={openLessonNumber}/> : <>
       {page === 'home' && <AcademicHome notes={allNotes} navigate={navigate} openWeb={openWeb}/>}
+      {page === 'home' && <section className="home-study-strip" aria-label={tr('Ders ilerlemesi')}>
+        <div className="home-strip-progress">
+          <div className="home-strip-meta">
+            <span>{tr('Ders ilerlemesi')}</span>
+            <strong>{completed.length} / {notes.length}</strong>
+          </div>
+          <div className="progress-track"><span style={{ width: `${(completed.length / notes.length) * 100}%` }}/></div>
+        </div>
+        <button type="button" className="home-strip-action home-strip-review" onClick={() => navigate('review')}>
+          <Star size={14}/>
+          <span>{dueCount > 0 ? tr('{n} tekrar bekliyor', { n: dueCount }) : tr('Tekrar kuyruğu')}</span>
+        </button>
+        <button type="button" className="home-strip-action home-strip-resume" onClick={() => lastNote ? (lastMode === 'pdf' ? openNote(lastNote) : openWeb(lastNote)) : openWeb(firstLesson)}>
+          <BookOpen size={14}/>
+          <span>{lastNote ? tr('Devam et: {title}', { title: lastNote.title }) : tr('Ders 01 ile başla')}</span>
+          <ArrowRight size={13}/>
+        </button>
+        <button type="button" className="home-strip-action home-strip-schema" onClick={() => openExam('pratik')}>
+          <Layers3 size={14}/>
+          <span>{tr('Şema pratiği')}</span>
+        </button>
+      </section>}
       {page === 'home' && <section className="video-band" aria-label={tr('Video konu anlatımı')}>
         <div className="video-band-copy"><div className="eyebrow muted"><span/> {tr('VİDEO KONU ANLATIMI')} <i>{tr('YENİ BÖLÜM')}</i></div><h2>{tr('Okuyamadığın günde')}<br/><em>{tr('dinleyerek tekrar et.')}</em></h2><p>{tr('Her ders için NotebookLM ile hazırlanmış sesli video anlatımı. On iki ders, ders ders sıralı; ister tek tek, ister birleşik kayıttan izle.')}</p><div className="video-band-actions"><button className="primary-button" onClick={() => openVideos()}>{tr('Video derslere git')} <PlayCircle size={16}/></button><span>{tr('{n} ders · toplam {time}', { n: courseVideos().length, time: formatDuration(totalVideoSeconds) })}</span></div></div>
         <div className="video-band-strip">{courseVideos().filter(video => [1, 2, 3, 7].includes(video.lesson)).map(video => {
@@ -202,7 +273,7 @@ function App() {
       {page === 'home' && <section className="atlas-band" aria-label={tr('3D Anatomi Atlası')}>
         <div className="atlas-band-copy"><div className="eyebrow muted"><span/> {tr('GÖMÜLÜ 3B ATLAS')} <i>{tr('YENİ BÖLÜM')}</i></div><h2>{tr('Bedenin üç boyutlu atlası,')}<br/><em>{tr('artık sitenin içinde.')}</em></h2><p>{tr('Muhammet TUĞRUL’un hazırladığı TUĞRUL ATLAS, konuyu okurken yapıyı döndürmeni, katmanları açıp kapatmanı ve ayrıntıları incelemeni sağlar. Atlası bu sayfada ya da yeni sekmede açabilirsin.')}</p><div className="atlas-band-actions"><button className="primary-button" onClick={() => openAtlas()}>{tr('3D atlası aç')} <Rotate3d size={16}/></button><a className="text-button" href={ATLAS_SOURCE.url} target="_blank" rel="noreferrer">{tr('Yeni sekmede aç')} <ArrowUpRight size={13}/></a></div></div>
       </section>}
-      {page === 'home' && <section className="community-band" aria-label={tr('Topluluk')}><div><div className="eyebrow muted"><span/> {tr('TOPLULUK')} <i>{tr('YENİ BÖLÜM')}</i></div><h2>{tr('Soru sor,')}<br/><em>{tr('bildiklerini paylaş.')}</em></h2><p>{tr('Konuyu ilgilendiren sorularını yaz, çalıştığın yolu not et, arkadaşının sorusunu cevapla. Pano bu cihazda saklanır.')}</p></div><button className="primary-button" onClick={() => navigate('community')}>{tr('Topluluğa katıl')} <MessagesSquare size={16}/></button></section>}
+      {page === 'home' && <section className="community-band" aria-label={tr('Topluluk')}><div><div className="eyebrow muted"><span/> {tr('TOPLULUK')} <i>{tr('YENİ BÖLÜM')}</i></div><h2>{tr('Soru sor,')}<br/><em>{tr('bildiklerini paylaş.')}</em></h2><p>{isRemoteConfigured() ? tr('Konuyu ilgilendiren sorularını yaz, çalıştığın yolu not et, arkadaşının sorusunu cevapla. Canlı panoda tüm cihazlarla paylaşılır.') : tr('Konuyu ilgilendiren sorularını yaz, çalıştığın yolu not et, arkadaşının sorusunu cevapla. Pano bu cihazda saklanır.')}</p></div><button className="primary-button" onClick={() => navigate('community')}>{tr('Topluluğa katıl')} <MessagesSquare size={16}/></button></section>}
       {page === 'home' && <section className="practice-entry"><div><h2>{tr('Okudun. Peki hatırlıyor musun?')}</h2><p>{tr('Görsel yapı tanıma, süreli denemeler ve sana özel tekrar defteri.')}</p></div><button className="practice-primary" onClick={() => navigate('practice')}>{tr('Kendini sına')} <ArrowRight size={16}/></button></section>}
       {page === 'home' && <section className="quiz-native-band"><div><h2>{tr('Anatomiyi quizlerle keşfet.')}</h2><p>{tr('Sorularını bu site için yazdık: 13 konu seti, 130 özgün soru, dört soru tipi ve projeye ait şemalar.')}</p></div><div className="home-quiz-actions"><button className="primary-button" onClick={() => navigate('quizzes')}>{tr('Anatomi Quizleri')} <ArrowRight size={16}/></button><button className="quiz-secondary" onClick={() => openExam('')}><Timer size={15}/> {tr('Sınav simülasyonu')}</button></div></section>}
       <section className={`library-section ${page !== 'home' ? 'standalone' : ''}`} id="ders-notlari"><div className="section-heading"><div><div className="eyebrow muted">{page === 'saved' ? tr('SENİN KOLEKSİYONUN') : tr('BİLGİYE BİR ADIM DAHA YAKIN')}</div><h2>{page === 'saved' ? tr('Kaydedilen notlar') : tr('Ders kütüphanesi')}<span>{page === 'saved' ? saved.length : notes.length}</span></h2><p>{page === 'saved' ? tr('Tekrar dönmek istediğin notlar, tam burada.') : tr('Merak ettiğin konuyu seç. İnsan vücudunun hikâyesini keşfet.')}</p></div><div className="view-switch" aria-label={tr('Görünüm')}><button className={layout === 'grid' ? 'selected' : ''} aria-label={tr('Kart görünümü')} aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}><LayoutGrid size={17}/></button><button className={layout === 'list' ? 'selected' : ''} aria-label={tr('Liste görünümü')} aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><List size={19}/></button></div></div>
@@ -212,7 +283,7 @@ function App() {
       <div className="library-end"><span/><span className="end-mark">✳</span><p>{tr('Öğrenmek, keşfetmekle başlar.')}</p><span/></div></section>
       {(page === 'home' || page === 'library') && <section className="practice-entry resources-entry"><div><h2>{tr('Açık kaynaklar ve Arapça notlar')}</h2><p>{tr('Lisanslı atlaslar kaldırıldı. Yerine açık lisanslı kaynaklar ve hocamızın Arapça ders notu.')}</p></div><button className="primary-button" onClick={() => navigate('sources')}>{tr('Kaynakları gör')} <Library size={16}/></button></section>}
       <section className="attribution-banner"><span className="attribution-icon"><GraduationCap size={28}/></span><div><span>{tr('BU KÜTÜPHANENİN ARKASINDA BİR EMEK VAR.')}</span><h3>{tr('Dr. Bekir Dağdeviren')}</h3><p>{tr('Kaynak notlar hocamıza aittir. Web konu anlatımları bu kaynaklar temel alınarak yeniden yazılmıştır.')}</p></div><button onClick={() => navigate('about')}>{tr('Hocamızı tanıyın')} <ArrowUpRight size={17}/></button></section>
-    </>}</main><footer className="site-footer"><div><Brand small/><span>{tr('Bir öğrenci projesi. Öğrenmeye adanmış.')}<span className="site-maker">{tr('Tasarım ve geliştirme: ')}<strong>Muhammet TUĞRUL</strong></span></span></div><p>{tr('Notların hakları ilgili hak sahiplerine aittir.')}<br/><a href={PROFILE_URL} target="_blank" rel="noreferrer">{tr('Fırat Üniversitesi akademik profili')} <ArrowUpRight size={11}/></a></p></footer></div>
+    </>}</Suspense></ErrorBoundary></main><footer className="site-footer"><div><Brand small/><span>{tr('Bir öğrenci projesi. Öğrenmeye adanmış.')}<span className="site-maker">{tr('Tasarım ve geliştirme: ')}<strong>Muhammet TUĞRUL</strong></span></span></div><p>{tr('Notların hakları ilgili hak sahiplerine aittir.')}<br/><a href={PROFILE_URL} target="_blank" rel="noreferrer">{tr('Fırat Üniversitesi akademik profili')} <ArrowUpRight size={11}/></a></p></footer></div>
     {activeNote && <Reader note={activeNote} bookNotes={allNotes} onClose={() => setActiveNote(null)} onNavigate={openNote} onWeb={openWeb} saved={saved.includes(activeNote.id)} toggleSaved={toggleSaved} completed={completed.includes(activeNote.id)} toggleComplete={toggleComplete}/>}
     {help && <Dialog className="help-dialog" label={tr('ANATOMİ nasıl kullanılır?')} onClose={() => setHelp(false)}><button className="dialog-close icon-button" onClick={() => setHelp(false)} aria-label={tr('Yardımı kapat')}><X size={22}/></button><div className="eyebrow">{tr('KÜÇÜK BİR REHBER')}</div><h2>{tr('Keşfet. Oku. Hatırla.')}</h2><div className="help-step"><span>01</span><div><h3>{tr('İlgilendiğin konuyu bul.')}</h3><p>{tr('Arama kutusunda Türkçe veya Latince bir terim ara. Konu başlıklarıyla notları daralt.')}</p></div></div><div className="help-step"><span>02</span><div><h3>{tr('İndirmeden okumaya başla.')}</h3><p>{tr('“Sitede oku” ile açıklamalı konu anlatımını aç. İçindekilerden bir bölüme geç, metin boyutunu ayarla ve tekrar sorularıyla öğrendiklerini pekiştir. “PDF’yi aç” ile hocanın özgün belgesini görüntüle. PDF için izin istenirse Drive’da açıp dosya sahibinden erişim iste.')}</p></div></div><div className="help-step"><span>03</span><div><h3>{tr('Yapıyı üç boyutlu gör.')}</h3><p>{tr('“3D Anatomi Atlası” bölümünde TUĞRUL ATLAS’ı aç: atlası sürükleyerek döndür, görünüm ve sistem düğmeleriyle incele. Pencere açılmazsa “Yeni sekmede aç” ile atlası ayrı bir sekmede görüntüleyebilirsin.')}</p></div></div><div className="help-step"><span>04</span><div><h3>{tr('Kendi çalışma alanını oluştur.')}</h3><p>{tr('Yer imi simgesiyle notları kaydet. Bitirdiğin notları okundu olarak işaretle. Seçimlerin yalnızca bu cihazın tarayıcısında saklanır; hesap veya bulut senkronizasyonu yoktur.')}</p></div></div><div className="help-step"><span>05</span><div><h3>{tr('Soru sor, bilgini paylaş.')}</h3><p>{tr('Topluluk panosunda konu ve ders seçerek soru sor, not paylaş, yorumla. Gönderiler bu cihazda saklanır.')}</p></div></div><div className="help-step"><span>06</span><div><h3>{tr('Dili sen seç.')}</h3><p>{tr('Sağ üstteki dil seçicisinden Türkçe, English ve العربية arasında geçiş yap. Arayüz, ders başlıkları ve menüler seçtiğin dilde görünür; seçimin bu cihazda saklanır. Arapça ders notu Kaynaklar bölümündedir.')}</p></div></div><div className="help-info"><ShieldCheck size={20}/><p>{tr('Paylaşım izinleri dosya sahibinin kontrolündedir. ANATOMİ belgeleri değiştirmez veya yeniden yüklemez. 3B atlas Muhammet TUĞRUL’un kendi çalışmasıdır; site yalnızca onu gömülü olarak gösterir.')}</p></div><button className="primary-button" onClick={() => setHelp(false)}>{tr('Keşfetmeye hazırım')} <ArrowRight size={16}/></button></Dialog>}
     {toast && <div className="toast" role="status"><CheckCircle2 size={17}/>{toast}</div>}

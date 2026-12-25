@@ -134,8 +134,9 @@
 }
 .teaching-trap {
   background:#f0e7dc;
-  border-left:3px solid #b98775;
-  border-radius:0 7px 7px 0;
+  border-inline-start:3px solid #b98775;
+  border-start-end-radius:7px;
+  border-end-end-radius:7px;
   padding:17px 20px;
   margin:24px 0;
 }
@@ -235,7 +236,7 @@
 }
 .teaching-feedback {
   padding:16px;
-  border-left:3px solid #91a77d;
+  border-inline-start:3px solid #91a77d;
   background:#f9faf2;
   margin-top:18px;
 }

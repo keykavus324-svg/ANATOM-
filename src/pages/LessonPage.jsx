@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Bookmark, Check, CheckCircle2, ChevronDown, ClipboardCheck, Clock3, FileText, GripHorizontal, Languages, List, Minus, Plus, PlayCircle, Star, Timer } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, BookOpen, Bookmark, Check, CheckCircle2, ChevronDown, ClipboardCheck, Clock3, FileText, GripHorizontal, Languages, List, Minus, PenLine, Plus, PlayCircle, Printer, Star, Timer } from 'lucide-react';
 import { lessons, readingMinutes } from '../data/lessons.js';
 import { notes } from '../data/data.js';
 import { routeFromHash } from '../routing.js';
+import { LESSON_NOTES_KEY } from '../data/studyBackup.js';
 import '../styles/lesson.css';
 import InstructionalFigure from '../components/InstructionalFigure';
 import { diagramIn } from '../content/diagramI18n.js';
@@ -20,12 +21,19 @@ import { useFavorites } from '../hooks/useFavorites.js';
 import MiniTest from '../components/MiniTest';
 import { figureSrc } from '../components/QuizQuestion.jsx';
 
+function readLessonNotesMap() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(LESSON_NOTES_KEY) || '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch { return {}; }
+}
+
 function ComparisonTable({ table, title }) {
   const { tr } = useI18n();
   return <div className="lesson-table-wrap"><table><caption>{title} — {tr('karşılaştırma')}</caption><thead><tr>{table.headers.map(h => <th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{table.rows.map((row, j) => <tr key={j}>{row.map((cell, k) => k === 0 ? <th scope="row" key={k}>{cell}</th> : <td key={k}>{cell}</td>)}</tr>)}</tbody></table></div>;
 }
 
-export default function LessonPage({ note, onPdf, onVideo, onBack, onNavigate, saved, onSave, completed, onComplete, onQuiz, onExam, quizHistory = [] }) {
+export default function LessonPage({ note, onPdf, onVideo, onBack, onNavigate, saved, onSave, completed, onComplete, onQuiz, onExam, quizHistory = [], initialSection = null, onSectionHandled }) {
   const { tr, isTurkish, lang } = useI18n();
   const { categoryLabel, notes: localizedNotes } = useLocalizedContent();
   const baseLesson = lessons[note.number];
@@ -46,26 +54,62 @@ export default function LessonPage({ note, onPdf, onVideo, onBack, onNavigate, s
   const [fontSize, setFontSize] = useState(() => {
     try { const size = Number(localStorage.getItem('anatomi-reading-size')); return [14, 16, 18, 20].includes(size) ? size : 16; } catch { return 16; }
   });
+  const [personalNote, setPersonalNote] = useState(() => {
+    const map = readLessonNotesMap();
+    return typeof map[note.number] === 'string' ? map[note.number] : '';
+  });
+  const savePersonalNote = value => {
+    setPersonalNote(value);
+    try {
+      const map = readLessonNotesMap();
+      if (value.trim()) map[note.number] = value;
+      else delete map[note.number];
+      localStorage.setItem(LESSON_NOTES_KEY, JSON.stringify(map));
+    } catch { /* Private mode: keep note for this session. */ }
+  };
+  useEffect(() => {
+    const map = readLessonNotesMap();
+    setPersonalNote(typeof map[note.number] === 'string' ? map[note.number] : '');
+  }, [note.number]);
   useEffect(() => {
     let frame;
     const jumpToLinkedSection = () => {
       cancelAnimationFrame(frame);
       const route = routeFromHash(window.location.hash);
-      if (route.lesson?.number !== note.number || !route.section) return;
+      const targetSection = (route.lesson?.number === note.number && route.section) ? route.section : initialSection;
+      if (!targetSection) return;
       frame = requestAnimationFrame(() => {
-        const target = document.getElementById(`lesson-${route.section}`);
-        target?.focus({preventScroll:true}); target?.scrollIntoView({block:'start'});
+        const target = document.getElementById(`lesson-${targetSection}`);
+        if (target) {
+          target.focus({ preventScroll: true });
+          target.scrollIntoView({ block: 'start', behavior: 'instant' });
+          onSectionHandled?.();
+        }
       });
     };
     jumpToLinkedSection();
-    window.addEventListener('hashchange',jumpToLinkedSection);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener('hashchange',jumpToLinkedSection); };
-  }, [note.number]);
+    window.addEventListener('hashchange', jumpToLinkedSection);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener('hashchange', jumpToLinkedSection); };
+  }, [note.number, initialSection, onSectionHandled]);
   const content = useRef(null);
   const tocDetails = useRef(null);
   const { isFavorite, toggleFavorite } = useFavorites();
   const clinical = clinicalFor(note.number);
   const clinicalLang = lang === 'en' ? 'en' : lang === 'ar' ? 'ar' : 'tr';
+  const clinicalBySection = useMemo(() => {
+    const map = new Map();
+    if (clinical.length > 0 && lesson.sections.length > 0) {
+      clinical.forEach((item, idx) => {
+        let pos = Math.min(
+          lesson.sections.length - 1,
+          Math.floor(((idx + 1) * lesson.sections.length) / (clinical.length + 1)),
+        );
+        while (map.has(pos) && pos < lesson.sections.length - 1) pos++;
+        if (!map.has(pos)) map.set(pos, item);
+      });
+    }
+    return map;
+  }, [clinical, lesson.sections.length]);
   const taTerms = termsIn(note.number);
   // Mobil alt çekmece: konu metni küçük ekranda aşağıdan yukarı açılan panelde.
   const [sheetH, setSheetH] = useState(72);
@@ -127,13 +171,14 @@ export default function LessonPage({ note, onPdf, onVideo, onBack, onNavigate, s
     setActive(id);
   };
   const toc = <ol>{lesson.sections.map((section, i) => <li key={section.id}><button className={active === section.id ? 'active' : ''} aria-current={active === section.id ? 'location' : undefined} onClick={() => jump(section.id)}><span>{String(i + 1).padStart(2, '0')}</span>{section.title}</button>{section.subsections?.length > 0 && <ul className={`toc-subsections${active === section.id ? ' is-active' : ''}`} aria-label={`${section.title} ${tr('ayrıntıları')}`}>{section.subsections.map((subsection, j) => <li key={subsection.title}><button aria-label={tr('Ayrıntı: {title}', { title: subsection.title })} onClick={() => jump(section.id, j)}>{subsection.title}</button></li>)}</ul>}</li>)}<li><button onClick={() => jump('glossary')}><span>＋</span>{tr('Terim kartları')}</button></li><li><button onClick={() => jump('ta')}><span>TA</span>{tr('Latince karşılıklar')}</button></li><li><button onClick={() => jump('review')}><span>↳</span>{tr('Kendini yokla')}</button></li></ol>;
-  return <div className={`lesson-page${sheetOpen ? ' sheet-open' : ''}`} style={{ '--reading-size': `${fontSize}px`, '--sheet-h': `${sheetH}vh` }}>
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  return <div className={`lesson-page${sheetOpen ? ' sheet-open' : ''}`} data-translated={translated || isTurkish ? 'true' : 'false'} style={{ '--reading-size': `${fontSize}px`, '--sheet-h': `${sheetH}vh` }}>
     <div className="lesson-breadcrumb"><button onClick={onBack}><ArrowLeft size={15}/> {tr('Kütüphaneye dön')}</button><span>{categoryLabel(note.category)} <i/> {note.number === 0 ? tr('Kaynak rehberi') : tr('Ders {n}', { n: String(note.number).padStart(2, '0') })}</span></div>
     <header className="lesson-hero">
       <div className="lesson-hero-copy"><div className="eyebrow"><span/> {tr('KONU ANLATIMI')} <i>ANATOMİ</i></div><h1>{note.title}</h1><p className="lesson-subtitle">{lesson.subtitle}</p><p className="lesson-intro">{lesson.intro}</p><div className="lesson-credit"><span className="credit-avatar">BD</span><div><strong>{tr('Kaynak: Dr. Öğr. Gör. Bekir Dağdeviren')}</strong><span>{tr('Konu anlatımı: ANATOMİ · Kaynak notlardan yeniden yazıldı')}</span></div></div><div className="lesson-metadata"><span><Clock3 size={14}/> {tr('Yaklaşık {n} dk okuma', { n: readingMinutes(lesson) })}</span><span><List size={14}/> {tr('{n} konu başlığı', { n: lesson.sections.length })}</span>{diagramCount > 0 && <span>{tr('{n} açıklamalı şema', { n: diagramCount })}</span>}{video && <span><PlayCircle size={14}/> {tr('Video: {time}', { time: formatDuration(video.seconds) })}</span>}</div></div>
       <figure className={`lesson-illustration illustration-${note.number}`}><span className="illustration-orbit"/><img src={`${import.meta.env.BASE_URL}${lesson.image.replace(/^\//, '')}`} alt={lesson.imageAlt} fetchPriority="high"/><figcaption><span>FIG. {String(note.number || notes.length).padStart(2, '0')}</span>{note.latin}<small>{tr('Yapay zekâ ile üretilmiş temsili çizim · Anatomik referans değildir.')}</small></figcaption></figure>
     </header>
-    <div className="lesson-toolbar"><div className="reading-modes" aria-label={tr('Okuma biçimi')}><span className="current-mode"><BookOpen size={16}/> {tr('Sitede oku')}</span><button onClick={() => onPdf(note)}><FileText size={16}/> {tr('Orijinal PDF')} <ArrowUpRight size={14}/></button>{video && <button className="video-mode-button" onClick={() => onVideo(note)}><PlayCircle size={16}/> {tr('Videosunu izle')} <ArrowUpRight size={14}/></button>}</div><div className="reading-tools"><div className="font-controls" aria-label={tr('Metin boyutu')}><button onClick={() => setFontSize(s => Math.max(14, s - 2))} disabled={fontSize === 14} aria-label={tr('Yazıyı küçült')}><Minus size={13}/></button><span aria-live="polite" aria-label={tr('Yazı boyutu {n} piksel', { n: fontSize })}>Aa</span><button onClick={() => setFontSize(s => Math.min(20, s + 2))} disabled={fontSize === 20} aria-label={tr('Yazıyı büyüt')}><Plus size={13}/></button></div><button className={`lesson-save ${saved ? 'is-saved' : ''}`} aria-pressed={saved} onClick={() => onSave(note.id)}><Bookmark size={16} fill={saved ? 'currentColor' : 'none'}/><span>{saved ? tr('Kaydedildi') : tr('Kaydet')}</span></button></div><div className="reading-progress" role="progressbar" aria-label={tr('Konu anlatımında ilerleme')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }}/></div></div>
+    <div className="lesson-toolbar"><div className="reading-modes" aria-label={tr('Okuma biçimi')}><span className="current-mode"><BookOpen size={16}/> {tr('Sitede oku')}</span><button onClick={() => onPdf(note)}><FileText size={16}/> {tr('Orijinal PDF')} <ArrowUpRight size={14}/></button>{video && <button className="video-mode-button" onClick={() => onVideo(note)}><PlayCircle size={16}/> {tr('Videosunu izle')} <ArrowUpRight size={14}/></button>}</div><div className="reading-tools"><span className="reading-pct" aria-hidden="true">%{progress}</span><div className="font-controls" aria-label={tr('Metin boyutu')}><button onClick={() => setFontSize(s => Math.max(14, s - 2))} disabled={fontSize === 14} aria-label={tr('Yazıyı küçült')}><Minus size={13}/></button><span aria-live="polite" aria-label={tr('Yazı boyutu {n} piksel', { n: fontSize })}>Aa</span><button onClick={() => setFontSize(s => Math.min(20, s + 2))} disabled={fontSize === 20} aria-label={tr('Yazıyı büyüt')}><Plus size={13}/></button></div><button className="lesson-print icon-button" type="button" aria-label={tr('Dersi yazdır')} title={tr('Dersi yazdır')} onClick={() => window.print()}><Printer size={16}/></button><button className={`lesson-save ${saved ? 'is-saved' : ''}`} aria-pressed={saved} onClick={() => onSave(note.id)}><Bookmark size={16} fill={saved ? 'currentColor' : 'none'}/><span>{saved ? tr('Kaydedildi') : tr('Kaydet')}</span></button></div><div className="reading-progress" role="progressbar" aria-label={tr('Konu anlatımında ilerleme')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }}/></div></div>
     {!isTurkish && !translated && <div className="lesson-language-note"><Languages size={18}/><p>{tr('Bu ders henüz {language} diline çevrilmedi; metin Türkçe gösteriliyor. Çevrilen dersler: {done} / {total}. Arapça ders notu ve özgün PDF’ler Kaynaklar bölümündedir.', { language: tr(lang === 'ar' ? 'Arapça' : 'İngilizce'), done: translatedCount, total: Object.keys(lessons).length })}</p></div>}
     <div className="web-edition-note"><BookOpen size={18}/><p>{tr('Hocanın kaynak notları temel alınarak, konuları birbirine bağlayan açıklamalarla yeniden yazıldı. Slaytları karşılaştırmak için')} <button onClick={() => onPdf(note)}>{tr('orijinal PDF’yi aç')} <ArrowUpRight size={12}/></button>.</p></div>
     <ExamLearningMap number={note.number} items={additionalTeaching}/>
@@ -166,7 +211,7 @@ export default function LessonPage({ note, onPdf, onVideo, onBack, onNavigate, s
           <ExamTeaching number={note.number} section={section.id} items={teachingIn(lang, note.number, teachingForSection(note.number, section.id))}/>
           {section.diagram && <InstructionalFigure diagramId={section.diagram} number={`${String(note.number).padStart(2, '0')}.${String(i + 1).padStart(2, '0')}`}/>}
           {section.callout && <aside className="lesson-callout"><span>{tr('AKLINDA KALSIN')}</span><p>{section.callout}</p></aside>}
-          {clinical[Math.floor(i / Math.max(1, Math.ceil(lesson.sections.length / clinical.length)))] && <aside className="clinical-note"><span>{tr('KLİNİK BAĞLANTI')}</span><p>{clinical[Math.floor(i / Math.max(1, Math.ceil(lesson.sections.length / clinical.length)))][clinicalLang]}</p><small>{tr('Eğitim amaçlıdır; klinik rehber değildir.')}</small></aside>}
+          {clinicalBySection.has(i) && <aside className="clinical-note"><span>{tr('KLİNİK BAĞLANTI')}</span><p>{clinicalBySection.get(i)[clinicalLang]}</p><small>{tr('Eğitim amaçlıdır; klinik rehber değildir.')}</small></aside>}
           <div className="section-source"><FileText size={12}/><span>{section.source} · {tr('Kaynak konu aralığı')}</span></div>
         </section>)}
         <section className="glossary-section"><div className="lesson-section-title"><span>＋</span><h2 id="lesson-glossary" tabIndex={-1}>{tr('Küçük bir terim rehberi')}</h2></div><p>{tr('Bu derste karşılaştığın sözcüklere hızlı bir dönüş.')}</p><dl className="glossary-grid">{lesson.glossary.map(([term, definition]) => <div key={term}><dt>{term}</dt><dd>{definition}</dd></div>)}</dl></section>
@@ -199,10 +244,25 @@ export default function LessonPage({ note, onPdf, onVideo, onBack, onNavigate, s
           })}</div>
           <p className="lesson-quiz-note">{tr('Karışık kâğıt tüm derslerden soru çeker; zayıf konu kâğıdı yalnız tekrar gereken konuları sorar.')} <button className="text-button" onClick={() => onExam('')}><Timer size={13}/> {tr('Karışık sınava gir')}</button></p>
         </section>}
+        <details className="lesson-notes">
+          <summary><PenLine size={16}/> <span>{tr('Bu ders için kişisel notlarım')}</span>{personalNote.trim() && <i className="lesson-notes-dot" aria-label={tr('Not kayıtlı')}/>}<ChevronDown size={15}/></summary>
+          <div className="lesson-notes-body">
+            <label htmlFor={`lesson-note-input-${note.number}`}>{tr('Kendi özetin veya sınav hatırlatmaların yalnız bu tarayıcıda saklanır.')}</label>
+            <textarea
+              id={`lesson-note-input-${note.number}`}
+              rows={4}
+              maxLength={4000}
+              value={personalNote}
+              onChange={e => savePersonalNote(e.target.value)}
+              placeholder={tr('Örn. Karıştırılan yapılar, kısa ezber ipuçları…')}
+            />
+          </div>
+        </details>
         <div className="lesson-completion"><div><CheckCircle2 size={25}/><span><strong>{tr('Bir konu daha, bir adım daha.')}</strong><small>{tr('Okundu durumu bu tarayıcıda saklanır.')}</small></span></div><button className={`complete-button ${completed ? 'completed' : ''}`} onClick={() => onComplete(note.id)}>{completed ? <CheckCircle2 size={17}/> : <Check size={17}/>} {completed ? tr('Okundu olarak işaretlendi') : tr('Okundu olarak işaretle')}</button></div>
         <div className="lesson-source-footer"><span>{tr('ÖZGÜN KAYNAK')}</span><p>{tr('Dr. Öğr. Gör. Bekir Dağdeviren')} · <button onClick={() => onPdf(note)}>{note.original} <ArrowUpRight size={13}/></button></p><small>{tr('Bu konu anlatımı kaynak notlar temel alınarak proje için yazılmıştır; hocanın birebir metni veya onayladığı bir yayın değildir. Sayfa referansları kaynak konuyu belirtir; açıklayıcı ek bilgiler ve düzeltmeler içerir. Konu içindeki numaralı şemalar proje için hazırlanmıştır; sadeleştirilmiştir ve ölçekli anatomik atlas çizimleri değildir. Yapay zekâ ile üretilmiş kapak görseli hocanın PDF’sinden alınmamıştır ve anatomik hata içerebilir. Eğitim amaçlıdır; klinik referans değildir.')}</small></div>
         <nav className="lesson-next-prev" aria-label={tr('Dersler arasında gezinme')}>{index > 0 ? <button onClick={() => onNavigate(bookNotes[index - 1])}><ArrowLeft size={18}/><span><small>{tr('ÖNCEKİ NOT')}</small>{bookNotes[index - 1].title}</span></button> : <button onClick={onBack}><ArrowLeft size={18}/><span><small>{tr('BAŞLANGIÇ NOKTAN')}</small>{tr('Ders kütüphanesi')}</span></button>}{index < bookNotes.length - 1 && <button onClick={() => onNavigate(bookNotes[index + 1])}><span><small>{tr('SONRAKİ NOT')}</small>{bookNotes[index + 1].title}</span><ArrowRight size={18}/></button>}</nav>
       </article>
     </div>
+    {progress > 22 && !sheetOpen && <button type="button" className="lesson-back-top" aria-label={tr('Yukarı çık')} title={tr('Yukarı çık')} onClick={scrollToTop}><ArrowUp size={18}/></button>}
   </div>;
 }

@@ -1,7 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useI18n } from '../i18n.jsx';
 import {
-  volumeId,
   volumeShape,
   planes,
   offset,
@@ -9,28 +8,24 @@ import {
   pick,
   world,
 } from '../data/sectionSpace.js';
+import { getVolume, prefetchVolume } from '../data/sectionVolume.js';
 import '../styles/sectionLab.css';
 
-let pending;
-function getVolume(priority) {
-  if (!pending)
-    pending = fetch(`${import.meta.env.BASE_URL}sections/${volumeId}.u8`, priority ? { priority } : undefined)
-      .then(async (response) => {
-        if (!response.ok) throw Error('Volume unavailable');
-        const data = new Uint8Array(await response.arrayBuffer());
-        if (data.length !== volumeShape.reduce((a, b) => a * b))
-          throw Error('Invalid volume');
-        return data;
-      })
-      .catch((err) => {
-        pending = null;
-        throw err;
-      });
-  return pending;
+export { prefetchVolume };
+
+function buildLut(contrast, brightness) {
+  const lut = new Uint8Array(256);
+  for (let i = 0; i < 256; i++) {
+    const v = (i - 128) * contrast + 128 + brightness;
+    lut[i] = v < 0 ? 0 : v > 255 ? 255 : Math.round(v);
+  }
+  return lut;
 }
-function Plane({ data, point, anchor, plane, onPoint }) {
+
+function Plane({ data, point, anchor, plane, onPoint, lut, showCrosshair = true }) {
   const { tr } = useI18n();
   const ref = useRef(null);
+  const dragging = useRef(false);
   const { axis, u, v, edges } = plane;
   const w = volumeShape[u],
     h = volumeShape[v],
@@ -44,7 +39,7 @@ function Plane({ data, point, anchor, plane, onPoint }) {
       p[v] = h - 1 - y;
       for (let x = 0; x < w; x++) {
         p[u] = plane.flipU ? w - 1 - x : x;
-        const val = data[offset(p)],
+        const val = lut[data[offset(p)]],
           i = 4 * (x + y * w);
         frame.data[i] = val;
         frame.data[i + 1] = val;
@@ -53,13 +48,13 @@ function Plane({ data, point, anchor, plane, onPoint }) {
       }
     }
     ctx.putImageData(frame, 0, 0);
-  }, [data, plane, w, h, slice, u, v, axis]);
+  }, [data, plane, w, h, slice, u, v, axis, lut]);
   const [x, y] = project(point, plane).map((n) => n + 0.5);
   const xy =
     anchor && anchor[axis] === slice
       ? project(anchor, plane).map((n) => n + 0.5)
       : null;
-  function choose(e) {
+  function pickEvent(e) {
     if (!onPoint) return;
     const r = e.currentTarget.getBoundingClientRect();
     onPoint(
@@ -70,6 +65,21 @@ function Plane({ data, point, anchor, plane, onPoint }) {
         ((e.clientY - r.top) * h) / r.height,
       ),
     );
+  }
+  function onPointerDown(e) {
+    if (!onPoint || e.button > 0) return;
+    dragging.current = true;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    pickEvent(e);
+  }
+  function onPointerMove(e) {
+    if (!dragging.current || !onPoint) return;
+    pickEvent(e);
+  }
+  function onPointerEnd(e) {
+    if (!dragging.current) return;
+    dragging.current = false;
+    e.currentTarget.releasePointerCapture?.(e.pointerId);
   }
   function arrow(e) {
     const dir = {
@@ -96,7 +106,11 @@ function Plane({ data, point, anchor, plane, onPoint }) {
           tabIndex={onPoint ? 0 : undefined}
           role="group"
           aria-label={tr('{plane} kesiti', { plane: tr(plane.name) })}
-          onClick={choose}
+          onClick={pickEvent}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
           onKeyDown={arrow}
         >
           <canvas
@@ -105,31 +119,33 @@ function Plane({ data, point, anchor, plane, onPoint }) {
             ref={ref}
             aria-label={tr('{plane} kesiti', { plane: tr(plane.name) })}
           />
-          <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
-            <path
-              d={`M0 ${y}H${w}M${x} 0V${h}`}
-              stroke="#72e1ce"
-              strokeWidth="0.42"
-            />
-            <circle
-              cx={x}
-              cy={y}
-              r="2"
-              stroke="#9af5d5"
-              strokeWidth=".7"
-              fill="none"
-            />
-            {xy && (
-              <g stroke="#ffbf6f" fill="none">
-                <path
-                  d={`M${x} ${y}L${xy[0]} ${xy[1]}`}
-                  strokeWidth=".7"
-                  strokeDasharray="2 1"
-                />
-                <circle cx={xy[0]} cy={xy[1]} r="2.4" strokeWidth="1" />
-              </g>
-            )}
-          </svg>
+          {showCrosshair && (
+            <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+              <path
+                d={`M0 ${y}H${w}M${x} 0V${h}`}
+                stroke="#72e1ce"
+                strokeWidth="0.42"
+              />
+              <circle
+                cx={x}
+                cy={y}
+                r="2"
+                stroke="#9af5d5"
+                strokeWidth=".7"
+                fill="none"
+              />
+              {xy && (
+                <g stroke="#ffbf6f" fill="none">
+                  <path
+                    d={`M${x} ${y}L${xy[0]} ${xy[1]}`}
+                    strokeWidth=".7"
+                    strokeDasharray="2 1"
+                  />
+                  <circle cx={xy[0]} cy={xy[1]} r="2.4" strokeWidth="1" />
+                </g>
+              )}
+            </svg>
+          )}
         </div>
         {edges.map((l, i) => (
           <small key={i} className={`slice-edge e${i}`} aria-hidden="true">
@@ -160,20 +176,13 @@ function Plane({ data, point, anchor, plane, onPoint }) {
     </div>
   );
 }
-// Warms the MNI152 volume while the visitor reads the overview page. The fetched
-// bytes land in the module cache above (an immediate open reuses them) and, once
-// the service worker is active, in the 'anatomi-volumes' CacheFirst bucket.
-export function prefetchVolume() {
-  if (pending) return;
-  const idle = typeof requestIdleCallback === 'function' ? requestIdleCallback : cb => setTimeout(cb, 1200);
-  idle(() => { getVolume('low').catch(() => { /* The lab page retries with its own error state. */ }); });
-}
 
-export default function SectionViews({ point, anchor, onPoint, onReady }) {
+export default function SectionViews({ point, anchor, onPoint, onReady, contrast = 1, brightness = 0, showCrosshair = true }) {
   const { tr } = useI18n();
   const [data, D] = useState(null),
     [error, E] = useState(false),
     [attempt, retry] = useState(0);
+  const lut = useMemo(() => buildLut(contrast, brightness), [contrast, brightness]);
   useEffect(() => {
     let active = true;
     E(false);
@@ -201,7 +210,7 @@ export default function SectionViews({ point, anchor, onPoint, onReady }) {
   return (
     <div className="slice-views" dir="ltr">
       {planes.map((plane) => (
-        <Plane key={plane.id} {...{ data, point, anchor, plane, onPoint }} />
+        <Plane key={plane.id} {...{ data, point, anchor, plane, onPoint, lut, showCrosshair }} />
       ))}
     </div>
   );

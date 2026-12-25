@@ -12,6 +12,14 @@ export function useQuizProgress() {
   useEffect(() => {
     try { localStorage.setItem(QUIZ_HISTORY_KEY, JSON.stringify(history)); } catch { setStorageError(true); }
   }, [history]);
+  useEffect(() => {
+    const sync = event => {
+      if (event.key && event.key !== QUIZ_HISTORY_KEY) return;
+      try { setHistory(cleanHistory(JSON.parse(localStorage.getItem(QUIZ_HISTORY_KEY)))); } catch { /* Ignore corrupt storage during external sync. */ }
+    };
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
+  }, []);
   const record = useCallback(attempt => setHistory(previous => recordAttempt(previous, attempt)), []);
   const reset = useCallback(() => setHistory([]), []);
   return { history, record, reset, storageError };

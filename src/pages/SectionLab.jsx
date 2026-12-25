@@ -2,7 +2,11 @@ import React, { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
   BookMarked,
+  Check,
+  Copy,
   Crosshair,
+  Eye,
+  EyeOff,
   Layers3,
   Link2,
   Ruler,
@@ -20,6 +24,7 @@ import {
   step,
   world,
   initialPoint,
+  landmarks,
   readSection,
   readExercise,
   distance,
@@ -38,6 +43,10 @@ export default function SectionLab() {
     [comment, C] = useState(''),
     [status, S] = useState(''),
     [sharing, H] = useState(false),
+    [copied, setCopied] = useState(false),
+    [contrast, setContrast] = useState(1),
+    [brightness, setBrightness] = useState(0),
+    [showCrosshair, setShowCrosshair] = useState(true),
     [ready, R] = useState(false);
   useEffect(() => {
     const sync = () => {
@@ -53,9 +62,20 @@ export default function SectionLab() {
   function change(p, a = anchor) {
     V({ point: p, anchor: a });
     S('');
+    setCopied(false);
   }
   const coords = world(point),
     href = new URL(sectionHash(point, anchor), location.href).href;
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard?.writeText(href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  };
+  const windowChanged = contrast !== 1 || brightness !== 0;
   function save(e) {
     e.preventDefault();
     if (!name.trim() || !ready) return;
@@ -114,7 +134,53 @@ export default function SectionLab() {
           anchor={anchor}
           onPoint={(p) => change(p)}
           onReady={R}
+          contrast={contrast}
+          brightness={brightness}
+          showCrosshair={showCrosshair}
         />
+        <div className="slice-window-controls" aria-label={tr('Görüntü penceresi ayarları')}>
+          <label>
+            <span>{tr('Parlaklık')}</span>
+            <input
+              type="range"
+              min="-45"
+              max="45"
+              step="1"
+              value={brightness}
+              aria-label={tr('Parlaklık')}
+              onChange={(e) => setBrightness(Number(e.target.value))}
+            />
+          </label>
+          <label>
+            <span>{tr('Kontrast')}</span>
+            <input
+              type="range"
+              min="0.6"
+              max="1.8"
+              step="0.05"
+              value={contrast}
+              aria-label={tr('Kontrast')}
+              onChange={(e) => setContrast(Number(e.target.value))}
+            />
+          </label>
+          <button
+            type="button"
+            aria-pressed={showCrosshair}
+            onClick={() => setShowCrosshair((v) => !v)}
+          >
+            {showCrosshair ? <Eye size={14} /> : <EyeOff size={14} />}
+            {tr(showCrosshair ? 'Nişangâhı gizle' : 'Nişangâhı göster')}
+          </button>
+          {windowChanged && (
+            <button
+              type="button"
+              onClick={() => { setContrast(1); setBrightness(0); }}
+            >
+              <RotateCcw size={13} />
+              {tr('Görüntüyü sıfırla')}
+            </button>
+          )}
+        </div>
         <div className="slice-readout">
           <span>
             <Crosshair size={15} /> {tr('Seçili konum')}
@@ -129,6 +195,27 @@ export default function SectionLab() {
           'Kesite tıklayın veya odaktayken ok tuşlarını kullanın. Alttaki sürgü o düzlemde dilim değiştirir. L/R: sol/sağ, A/P: ön/arka, S/I: üst/alt.',
         )}
       </p>
+      {!challenge && (
+        <div className="slice-presets" role="group" aria-label={tr('Şablon referans noktaları')}>
+          <small>{tr('Şablon referans noktaları')}</small>
+          <div className="slice-preset-list">
+            {landmarks.map((item) => {
+              const isCurrent = item.point.every((val, idx) => val === point[idx]);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  disabled={!ready}
+                  aria-pressed={isCurrent}
+                  onClick={() => change([...item.point], anchor)}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
       <div className="slice-tools">
         <button
           disabled={!ready}
@@ -168,15 +255,23 @@ export default function SectionLab() {
         </div>
       )}
       {sharing && (
-        <label className="slice-share">
-          {tr('Bu bağlantı yalnızca şablon koordinatlarını içerir.')}
-          <input
-            readOnly
-            value={href}
-            dir="ltr"
-            onFocus={(e) => e.target.select()}
-          />
-        </label>
+        <div className="slice-share">
+          <label>
+            {tr('Bu bağlantı yalnızca şablon koordinatlarını içerir.')}
+            <div className="slice-share-row">
+              <input
+                readOnly
+                value={href}
+                dir="ltr"
+                onFocus={(e) => e.target.select()}
+              />
+              <button type="button" onClick={copyLink}>
+                {copied ? <Check size={14} /> : <Copy size={14} />}
+                {tr(copied ? 'Kopyalandı' : 'Bağlantıyı kopyala')}
+              </button>
+            </div>
+          </label>
+        </div>
       )}
       {!challenge && <ExerciseBuilder point={point} ready={ready} />}
       <div className="slice-bottom">

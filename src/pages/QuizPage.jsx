@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Bookmark, BookOpen, Brain, CheckCircle2, ClipboardCheck, Eye, Flame, Heart, Layers, ListChecks, Maximize2, RotateCcw, Search, ShieldCheck, Sparkles, Timer, Trash2, TrendingUp, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bookmark, BookOpen, Brain, CheckCircle2, ClipboardCheck, Droplets, Eye, Flame, Heart, Layers, ListChecks, Maximize2, RotateCcw, Search, ShieldCheck, Sparkles, Timer, Trash2, TrendingUp, X } from 'lucide-react';
 import { quizQuestions, quizCategories } from '../content/quizBank';
 import { quizSetsIn, quizQuestionsIn, findQuizSetIn } from '../content/quizI18n.js';
 import { localizedNote } from '../content/localizedContent.js';
@@ -11,7 +11,7 @@ import { useReviewQueue } from '../hooks/useReviewQueue.js';
 import '../styles/quiz.css';
 import { useI18n, useLocalizedContent } from '../i18n.jsx';
 
-const icons = { temel: BookOpen, hareket: Layers, eklem: Maximize2, ekstremite: ListChecks, iskelet: Layers, kas: Layers, dolasim: Heart, sindirim: Sparkles, sinir: Brain, urogenital: Eye, solunum: Layers, duyu: Eye };
+const icons = { temel: BookOpen, hareket: Layers, eklem: Maximize2, ekstremite: ListChecks, iskelet: Layers, kas: Layers, dolasim: Heart, sindirim: Sparkles, sinir: Brain, urogenital: Eye, solunum: Layers, uriner: Droplets, duyu: Eye };
 const TOTAL = Object.values(quizQuestions).reduce((sum, list) => sum + list.length, 0);
 const QUIZ_IDS = quizSetsIn('tr').map(set => set.id); // set ids are language-independent
 const validSetIds = (value, ids) => Array.isArray(value) ? value.filter(id => ids.includes(id)) : [];
@@ -188,6 +188,37 @@ function QuizViewer({ set, onBack, saved, onSave, studied, onStudied, onLesson, 
       seconds: Math.round((Date.now() - startedAt.current) / 1000),
     }));
   }, [phase, result, record, set.id, questions, answers]);
+  useEffect(() => {
+    if (phase !== 'play' || !current) return undefined;
+    const onKey = event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const tag = event.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const qType = questionType(current);
+      if (!checked && (qType === 'choice' || qType === 'truefalse') && /^[1-4]$/.test(event.key)) {
+        const optionIndex = Number(event.key) - 1;
+        const limit = qType === 'truefalse' ? 2 : (current.options?.length || 0);
+        if (optionIndex < limit) {
+          event.preventDefault();
+          setAnswer(optionIndex);
+        }
+        return;
+      }
+      if (event.key === 'Enter') {
+        const activeTag = document.activeElement?.tagName;
+        if (activeTag === 'BUTTON' || activeTag === 'A' || activeTag === 'SUMMARY') return;
+        if (!checked && answer !== undefined && !(Array.isArray(answer) && answer.length === 0)) {
+          event.preventDefault();
+          check();
+        } else if (checked) {
+          event.preventDefault();
+          next();
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [phase, current, checked, answer, index, questions.length]);
   return <section className="quiz-detail">
     <button className="text-button" onClick={onBack}><ArrowLeft size={16}/> {tr('Quiz kütüphanesine dön')}</button>
     <div className="quiz-detail-heading"><div><div className="eyebrow">{set.title.toLocaleUpperCase(lang === 'tr' ? 'tr' : undefined)} · {tr('YEREL SORU BANKASI')}</div><h1 ref={heading} tabIndex={-1}>{set.title}</h1><p><BookOpen size={14}/> {tr('{n} soru', { n: bank.length })} <TypeChips questions={bank}/></p></div><button className={`quiz-save ${saved ? 'selected' : ''}`} aria-label={saved ? tr('Quiz favorisini kaldır') : tr('Quizi favorilere ekle')} aria-pressed={saved} onClick={onSave}><Bookmark size={19} fill={saved ? 'currentColor' : 'none'}/></button></div>

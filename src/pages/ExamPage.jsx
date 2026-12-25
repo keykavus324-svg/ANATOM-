@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Brain, CheckCircle2, ClipboardCheck, Clock3, ListChecks, RotateCcw, ScanLine, ShieldCheck, Timer, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Brain, CheckCircle2, ClipboardCheck, Clock3, Flag, ListChecks, RotateCcw, ScanLine, ShieldCheck, Timer, X } from 'lucide-react';
 import { quizSetsIn, quizQuestionsIn, findQuizSetIn } from '../content/quizI18n.js';
 import { localizedNote } from '../content/localizedContent.js';
 import { notes } from '../data/data.js';
@@ -69,6 +69,7 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState({});
   const [large, setLarge] = useState(false);
+  const [flagged, setFlagged] = useState(() => new Set());
   const [confirmFinish, setConfirmFinish] = useState(false);
   const [remaining, setRemaining] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -84,6 +85,7 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
     setPaper(null);
     setConfirmFinish(false);
     setLarge(false);
+    setFlagged(new Set());
   }, [scope.key]);
 
   const seconds = examSeconds(length);
@@ -94,12 +96,22 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
   const scopeSet = scope.scope === 'set' ? findQuizSetIn(lang, scope.setId) : null;
   const scopeLabel = scope.scope === 'set' && scopeSet ? scopeSet.title : scope.scope === 'weak' ? tr('Zayıf konularım') : scope.scope === 'pratik' ? tr('Şema pratiği') : tr('Tüm konu setleri');
 
+  const toggleFlag = id => {
+    setFlagged(prev => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
   const start = () => {
     const selected = buildAttempt(pickBalanced(groupsBySet(pool), Math.min(length, pool.length)));
     setPaper({ questions: selected });
     setAnswers(Object.fromEntries(selected.map(question => [question.id, blankAnswerFor(question)])));
     setIndex(0);
     setLarge(false);
+    setFlagged(new Set());
     setConfirmFinish(false);
     setRemaining(seconds);
     setElapsed(0);
@@ -154,18 +166,39 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
     }
   }, [phase, questions, answers, record, scope.scope, scope.setId, reviewQueue, reviewRecord]);
 
-  // Alt+arrow moves between questions; Escape closes the finish confirmation.
+  // Alt+arrow moves between questions; F flags for review; 1-4 picks options; Escape closes the finish confirmation.
   useEffect(() => {
     if (phase !== 'run') return undefined;
     const onKey = event => {
       if (event.key === 'Escape' && confirmFinish) { setConfirmFinish(false); return; }
+      const tag = event.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (!confirmFinish && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        if ((event.key === 'f' || event.key === 'F') && current) {
+          event.preventDefault();
+          toggleFlag(current.id);
+          return;
+        }
+        if (current && /^[1-4]$/.test(event.key)) {
+          const qType = questionType(current);
+          if (qType === 'choice' || qType === 'truefalse') {
+            const optIndex = Number(event.key) - 1;
+            const limit = qType === 'truefalse' ? 2 : (current.options?.length || 0);
+            if (optIndex < limit) {
+              event.preventDefault();
+              setAnswers(before => ({ ...before, [current.id]: optIndex }));
+            }
+          }
+          return;
+        }
+      }
       if (!event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === 'ArrowRight' && index < questions.length - 1) { event.preventDefault(); setIndex(index + 1); setLarge(false); focusHeading(); }
       if (event.key === 'ArrowLeft' && index > 0) { event.preventDefault(); setIndex(index - 1); setLarge(false); focusHeading(); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, index, questions.length, confirmFinish]);
+  }, [phase, index, questions.length, confirmFinish, current]);
 
   if (phase === 'setup') {
     const bySet = isPractical
@@ -243,7 +276,20 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
       </div>}
       <div className="exam-run-grid">
         <div className="exam-question">
-          <div className="exam-question-head"><p className="quiz-topic">{current.topic}</p><em>{current.practical ? tr('Şema pratiği') : typeLabel(tr, current.type)}</em></div>
+          <div className="exam-question-head">
+            <p className="quiz-topic">{current.topic}</p>
+            <div className="exam-question-head-meta">
+              <button
+                type="button"
+                className={`exam-flag-btn ${flagged.has(current.id) ? 'is-flagged' : ''}`}
+                aria-pressed={flagged.has(current.id)}
+                onClick={() => toggleFlag(current.id)}
+              >
+                <Flag size={13}/> {flagged.has(current.id) ? tr('İşaretli') : tr('Sonra bak')}
+              </button>
+              <em>{current.practical ? tr('Şema pratiği') : typeLabel(tr, current.type)}</em>
+            </div>
+          </div>
           <h2 id="exam-run-heading" ref={heading} tabIndex={-1} dir="auto">{current.text}</h2>
           {current.figure && <QuizFigure id={current.figure} large={large} hideKey={current.practical} onToggle={() => setLarge(!large)}/>}
           <QuestionInput question={current} answer={answers[current.id]} onChange={value => setAnswers(before => ({ ...before, [current.id]: value }))}/>
@@ -258,8 +304,8 @@ export default function ExamPage({ scope, onScope, onQuizzes, onOpenSet, onLesso
         </div>
         <nav className="exam-palette" aria-label={tr('Soru paleti')}>
           <h2>{tr('Soru paleti')}</h2>
-          <div className="exam-palette-grid">{questions.map((question, i) => <button key={question.id} className={`${i === index ? 'is-current' : ''} ${isAnswered(question, answers[question.id]) ? 'is-answered' : ''}`} aria-current={i === index ? 'true' : undefined} aria-label={tr('{n}. soru', { n: i + 1 })} onClick={() => { setIndex(i); setLarge(false); }}>{i + 1}</button>)}</div>
-          <p className="exam-palette-legend"><span className="is-answered"/><span>{tr('yanıtlandı')}</span><span className="is-open"/><span>{tr('boş')}</span></p>
+          <div className="exam-palette-grid">{questions.map((question, i) => <button key={question.id} className={`${i === index ? 'is-current' : ''} ${isAnswered(question, answers[question.id]) ? 'is-answered' : ''} ${flagged.has(question.id) ? 'is-flagged' : ''}`} aria-current={i === index ? 'true' : undefined} aria-label={tr('{n}. soru', { n: i + 1 })} onClick={() => { setIndex(i); setLarge(false); }}>{i + 1}</button>)}</div>
+          <p className="exam-palette-legend"><span className="is-answered"/><span>{tr('yanıtlandı')}</span><span className="is-open"/><span>{tr('boş')}</span><span className="is-flagged"/><span>{tr('işaretli')}</span></p>
         </nav>
       </div>
     </section>;
