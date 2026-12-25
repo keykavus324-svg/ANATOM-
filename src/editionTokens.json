@@ -1,14 +1,14 @@
 {
-  "paper": "#f7f5f0",
-  "surface": "#fffdf9",
-  "ink": "#312b2e",
-  "muted": "#685f61",
-  "rule": "#dfd9d0",
-  "wine": "#7c3642",
-  "carmine": "#9a4856",
-  "blush": "#f2e5e2",
-  "night": "#251e25",
-  "copper": "#ecb49a",
-  "ivory": "#fff7e9",
-  "sage": "#536c61"
+  "paper": "#f3f5f8",
+  "surface": "#ffffff",
+  "ink": "#0f172a",
+  "muted": "#526074",
+  "rule": "#dfe6ef",
+  "wine": "#0d6e6e",
+  "carmine": "#0f8580",
+  "blush": "#e6f5f4",
+  "night": "#0b1220",
+  "copper": "#f29d82",
+  "ivory": "#f8fafc",
+  "sage": "#c24d3a"
 }

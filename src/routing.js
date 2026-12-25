@@ -1,6 +1,6 @@
 import { findQuizSet } from './content/quizBank.js';
 import { notes } from './data/data.js';
-const paths = { home: '/', sections: '/kesit/v1', lens: '/mercek', planner: '/ders-planlayici', library: '/kutuphane', videos: '/videolar', exam: '/sinav', sources: '/kaynaklar', atlas: '/atlas', practice: '/calis', quizzes: '/quizler', saved: '/kaydedilenler', review: '/tekrar', community: '/topluluk', about: '/hakkinda' };
+const paths = { home: '/', sections: '/kesit/v1', lens: '/mercek', planner: '/ders-planlayici', library: '/kutuphane', videos: '/videolar', exam: '/sinav', sources: '/kaynaklar', atlas: '/atlas', ar: '/ar', practice: '/calis', quizzes: '/quizler', saved: '/kaydedilenler', review: '/tekrar', community: '/topluluk', about: '/hakkinda' };
 // Licensed book/atlas collections were removed; old links land on the resource page.
 const legacyPaths = { '/kitaplar': 'sources' };
 
@@ -30,6 +30,7 @@ export function routeFromHash(hash) {
   }
   // Older atlas links carried a scene id (/atlas/<id>); they all open the single atlas page now.
   if (/^\/atlas(?:\/[\w-]+)?$/.test(path)) return { page: 'atlas', lesson: null, quiz: null, exam: null };
+  if (/^\/(?:ar|anatomi-ar)$/.test(bare)) return { page: 'ar', lesson: null, quiz: null, exam: null };
   const page = Object.keys(paths).find(key => paths[key] === path) || legacyPaths[path] || 'home';
   return { page, lesson: null, quiz: null, exam: null };
 }

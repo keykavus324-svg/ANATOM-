@@ -5,6 +5,7 @@ import {
   ArrowUpRight,
   ScanLine,
   Layers3,
+  Camera,
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react';
@@ -64,6 +65,10 @@ export default function AcademicHome({ navigate, notes, openWeb }) {
             <button onClick={() => navigate('sections')}>
               <Layers3 size={16} />
               {tr('Kesit Laboratuvarı')}
+            </button>
+            <button className="plate-action-ar" onClick={() => navigate('ar')}>
+              <Camera size={16} />
+              AnatomiAR
             </button>
           </div>
           <small className="plate-maker">

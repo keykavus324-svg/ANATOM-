@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import editionTokens from './editionTokens.json';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight, ArrowRight, BookOpen, Bookmark, Library, LayoutGrid, Search, X, ChevronRight, ChevronLeft, ChevronDown, ExternalLink, GraduationCap, CircleHelp, Menu, PanelLeftClose, FileText, Check, CheckCircle2, Maximize2, Leaf, List, SlidersHorizontal, Mail, MessagesSquare, ShieldCheck, RotateCcw, Rotate3d, ClipboardCheck, Brain, PlayCircle, Timer, Star, MoonStar, SunMedium, Layers3, Presentation } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, BookOpen, Bookmark, Library, LayoutGrid, Search, X, ChevronRight, ChevronLeft, ChevronDown, ExternalLink, GraduationCap, CircleHelp, Menu, PanelLeftClose, FileText, Check, CheckCircle2, Maximize2, Leaf, List, SlidersHorizontal, Mail, MessagesSquare, ShieldCheck, RotateCcw, Rotate3d, ClipboardCheck, Brain, PlayCircle, Timer, Star, MoonStar, SunMedium, Layers3, Presentation, Camera } from 'lucide-react';
 import TermSearch from './components/TermSearch';
 import SystemBar from './components/SystemBar';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
@@ -33,6 +33,7 @@ import { useQuizProgress } from './hooks/useQuizProgress.js';
 import YouTubeVideosSection from './components/YouTubeVideosSection.jsx';
 import YouTubeSidebarSection from './components/YouTubeSidebarSection.jsx';
 import { ATLAS_SOURCE } from './data/atlas.js';
+import { AR_APP_SOURCE } from './data/arApp.js';
 import { lessons } from './data/lessons.js';
 import { courseVideos, formatDuration, totalVideoSeconds } from './content/videos.js';
 import { routeFromHash, pageHash, lessonHash, quizHash, examHash, parseExamScope, resetNavFocus } from './routing';
@@ -59,6 +60,7 @@ import SectionLab from './pages/SectionLab.jsx';
 import ResearchLens from './pages/ResearchLens.jsx';
 import LessonPlanner from './pages/LessonPlanner.jsx';
 import AtlasPage from './pages/AtlasPage.jsx';
+import ArAppPage from './pages/ArAppPage.jsx';
 import PracticePage from './pages/PracticePage.jsx';
 import VideosPage from './pages/VideosPage.jsx';
 import ReviewPage from './pages/ReviewPage.jsx';
@@ -153,6 +155,7 @@ function App() {
   const openVideos = (note = null) => { setActiveNote(null); navigate('videos'); setVideoLesson(note ? note.number : null); };
   const openVideoFromLesson = note => { openVideos(note); };
   const openAtlas = () => { resetNavFocus(); setActiveNote(null); setWebNote(null); setPendingSection(null); setPage('atlas'); setMobileOpen(false); if (window.location.hash !== pageHash('atlas')) history.pushState(null, '', pageHash('atlas')); window.scrollTo({ top: 0, behavior: 'instant' }); };
+  const openAr = () => { resetNavFocus(); setActiveNote(null); setWebNote(null); setPendingSection(null); setPage('ar'); setMobileOpen(false); if (window.location.hash !== pageHash('ar')) history.pushState(null, '', pageHash('ar')); window.scrollTo({ top: 0, behavior: 'instant' }); };
   const openQuiz = quiz => { resetNavFocus(); history.pushState(null, '', quizHash(quiz)); setSelectedQuiz(quiz); setPendingSection(null); setPage('quizzes'); setMobileOpen(false); setActiveNote(null); window.scrollTo({ top: 0, behavior: 'instant' }); };
   // `key` is a set id, 'weak' for the drill paper or empty for the mixed exam.
   const openExam = (key = '') => { resetNavFocus(); const scope = parseExamScope(key ? `k=${encodeURIComponent(key)}` : ''); history.pushState(null, '', examHash(scope.key)); setExamScope(scope); setSelectedQuiz(null); setPendingSection(null); setPage('exam'); setMobileOpen(false); setActiveNote(null); window.scrollTo({ top: 0, behavior: 'instant' }); };
@@ -211,6 +214,7 @@ function App() {
     { id: 'videos', label: tr('Video Dersler'), Icon: PlayCircle },
     { id: 'sources', label: tr('Kaynaklar'), Icon: Library },
     { id: 'atlas', label: tr('3D Anatomi Atlası'), Icon: Rotate3d },
+    { id: 'ar', label: 'AnatomiAR', Icon: Camera },
     { id: 'planner', label: tr('Ders Planlayıcı'), Icon: Presentation },
     { id: 'practice', label: tr('Kendini sına'), Icon: ClipboardCheck },
     { id: 'quizzes', label: tr('Anatomi Quizleri'), Icon: Brain },
@@ -220,7 +224,7 @@ function App() {
   ];
   const currentNavLabel = navItems.find(n => n.id === page)?.label;
   useEffect(() => {
-    if (page === 'lesson' || page === 'atlas') return;
+    if (page === 'lesson' || page === 'atlas' || page === 'ar') return;
     document.title = page === 'home'
       ? `ANATOMİ — ${tr('Akademik Atlas ve Ders Kütüphanesi')}`
       : `${currentNavLabel || 'ANATOMİ'} — ANATOMİ`;
@@ -229,7 +233,7 @@ function App() {
   return <div className="app-shell"><a className="skip-link" href="#main-content" onClick={event => { event.preventDefault(); document.getElementById('main-content')?.focus(); }}>{tr('İçeriğe atla')}</a>
     {mobileOpen && <div className="sidebar-backdrop" onClick={() => setMobileOpen(false)}/>}
     <aside className={`sidebar ${mobileOpen ? 'open' : ''}`} aria-label={tr('Ana menü')}><button className="brand-button" onClick={() => navigate('home')} aria-label={tr('ANATOMİ ana sayfa')}><Brand/></button><button className="mobile-close icon-button" aria-label={tr('Menüyü kapat')} onClick={() => setMobileOpen(false)}><PanelLeftClose size={20}/></button><div className="sidebar-section-label">{tr('PLATFORM')}</div>
-      <nav>{navItems.map(({id, label, Icon}) => <React.Fragment key={id}>{id === 'planner' && <div className="sidebar-section-label nav-subgroup">{tr('ÇALIŞMA ALANI')}</div>}<button key={id} className={`nav-item ${page === id || (page === 'lesson' && id === 'library') ? 'active' : ''}`} onClick={() => navigate(id)} aria-current={page === id ? 'page' : undefined}><Icon size={19}/><span>{label}</span>{id === 'library' && <span className="nav-count">{notes.length}</span>}{id === 'saved' && saved.length > 0 && <span className="nav-count">{saved.length}</span>}{id === 'review' && (dueCount > 0
+      <nav>{navItems.map(({id, label, Icon}) => <React.Fragment key={id}>{id === 'planner' && <div className="sidebar-section-label nav-subgroup">{tr('ÇALIŞMA ALANI')}</div>}<button key={id} className={`nav-item ${page === id || (page === 'lesson' && id === 'library') ? 'active' : ''}`} onClick={() => navigate(id)} aria-current={page === id ? 'page' : undefined}><Icon size={19}/><span>{label}</span>{id === 'library' && <span className="nav-count">{notes.length}</span>}{id === 'ar' && <span className="nav-count nav-badge-ar">AR</span>}{id === 'saved' && saved.length > 0 && <span className="nav-count">{saved.length}</span>}{id === 'review' && (dueCount > 0
               ? <span className="nav-count is-due" aria-label={tr('{n} tekrar bekliyor', { n: dueCount })}>{dueCount}</span>
               : favorites.length > 0 && <span className="nav-count">{favorites.length}</span>)}{id === 'home' && <span className="nav-active-dot"/>}</button></React.Fragment>)}</nav>
       <div className="sidebar-language"><LanguageSwitch compact/></div>
@@ -239,7 +243,7 @@ function App() {
     </aside>
     <div className="workspace"><header className="topbar"><div className="breadcrumb"><button className="mobile-menu icon-button" aria-label={tr('Menüyü aç')} onClick={() => setMobileOpen(true)}><Menu size={21}/></button><button className="mobile-brand" onClick={() => navigate('home')} aria-label={tr('ANATOMİ ana sayfa')}><img src={`${import.meta.env.BASE_URL}brand/anatomi-mark-small.svg`} alt="" width="24" height="26"/>ANATOMİ</button><span>{tr('Çalışma alanı')}</span><ChevronRight size={13}/><strong>{page === 'lesson' ? tr('Web ders notu') : currentNavLabel}</strong></div><div className="topbar-right"><button className="header-search" aria-label={tr('Kütüphanede ara')} onClick={() => { navigate('library'); setTimeout(()=>searchRef.current?.focus(),0); }}><Search size={15}/><span>{tr('Kütüphanede ara')}</span><kbd>⌘ K</kbd></button><TermSearch onPick={term => openLessonNumber(term.lesson)}/><button className="icon-button theme-toggle" aria-label={theme === 'dark' ? tr('Açık tema') : tr('Koyu tema')} title={theme === 'dark' ? tr('Açık tema') : tr('Koyu tema')} onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}>{theme === 'dark' ? <SunMedium size={18}/> : <MoonStar size={18}/>}</button><LanguageSwitch/></div></header>
     <SystemBar current={lessonNote?.number} onLesson={openLessonNumber}/>
-    <main id="main-content" tabIndex={-1}><ErrorBoundary resetKey={`${page}:${lessonNote?.number || ''}:${selectedQuiz?.id || ''}`} onHome={() => navigate('home')} tr={tr}>{page === 'sections' ? <SectionLab/> : page === 'lens' ? <ResearchLens notes={allNotes}/> : page === 'planner' ? <LessonPlanner notes={allNotes}/> : page === 'lesson' && lessonNote ? <LessonPage key={lessonNote.id} note={lessonNote} initialSection={pendingSection} onSectionHandled={clearPendingSection} onPdf={openNote} onVideo={openVideoFromLesson} onBack={() => navigate('library')} onNavigate={openWeb} saved={saved.includes(lessonNote.id)} onSave={toggleSaved} completed={completed.includes(lessonNote.id)} onComplete={toggleComplete} onQuiz={openQuiz} onExam={openExam} quizHistory={quizProgress.history}/> : page === 'practice' ? <PracticePage onExternalQuizzes={() => navigate('quizzes')} onLesson={(note, section) => openWeb(note, section || null)}/> : page === 'atlas' ? <AtlasPage onLibrary={() => navigate('library')}/> : page === 'quizzes' ? <QuizPage selected={selectedQuiz} onSelect={openQuiz} onBack={() => navigate('quizzes')} onLesson={openWeb} onPractice={() => navigate('practice')} onExam={openExam} progress={quizProgress}/> : page === 'exam' ? <ExamPage scope={examScope} onScope={openExam} onQuizzes={() => navigate('quizzes')} onOpenSet={openQuiz} onLesson={openWeb} progress={quizProgress}/> : page === 'videos' ? <VideosPage onLesson={openWeb} initialLesson={videoLesson}/> : page === 'review' ? <ReviewPage onLesson={openLessonNumber} onRestore={handleRestore} savedCount={saved.length} completedCount={completed.length} totalCount={notes.length} progress={quizProgress}/> : page === 'sources' ? <ResourcesPage/> : page === 'about' ? <About onBrowse={() => navigate('library')}/> : page === 'community' ? <CommunityPage onOpenLesson={openLessonNumber}/> : <>
+    <main id="main-content" tabIndex={-1}><ErrorBoundary resetKey={`${page}:${lessonNote?.number || ''}:${selectedQuiz?.id || ''}`} onHome={() => navigate('home')} tr={tr}>{page === 'sections' ? <SectionLab/> : page === 'lens' ? <ResearchLens notes={allNotes}/> : page === 'planner' ? <LessonPlanner notes={allNotes}/> : page === 'lesson' && lessonNote ? <LessonPage key={lessonNote.id} note={lessonNote} initialSection={pendingSection} onSectionHandled={clearPendingSection} onPdf={openNote} onVideo={openVideoFromLesson} onBack={() => navigate('library')} onNavigate={openWeb} saved={saved.includes(lessonNote.id)} onSave={toggleSaved} completed={completed.includes(lessonNote.id)} onComplete={toggleComplete} onQuiz={openQuiz} onExam={openExam} quizHistory={quizProgress.history}/> : page === 'practice' ? <PracticePage onExternalQuizzes={() => navigate('quizzes')} onLesson={(note, section) => openWeb(note, section || null)}/> : page === 'atlas' ? <AtlasPage onLibrary={() => navigate('library')}/> : page === 'ar' ? <ArAppPage onLibrary={() => navigate('library')}/> : page === 'quizzes' ? <QuizPage selected={selectedQuiz} onSelect={openQuiz} onBack={() => navigate('quizzes')} onLesson={openWeb} onPractice={() => navigate('practice')} onExam={openExam} progress={quizProgress}/> : page === 'exam' ? <ExamPage scope={examScope} onScope={openExam} onQuizzes={() => navigate('quizzes')} onOpenSet={openQuiz} onLesson={openWeb} progress={quizProgress}/> : page === 'videos' ? <VideosPage onLesson={openWeb} initialLesson={videoLesson}/> : page === 'review' ? <ReviewPage onLesson={openLessonNumber} onRestore={handleRestore} savedCount={saved.length} completedCount={completed.length} totalCount={notes.length} progress={quizProgress}/> : page === 'sources' ? <ResourcesPage/> : page === 'about' ? <About onBrowse={() => navigate('library')}/> : page === 'community' ? <CommunityPage onOpenLesson={openLessonNumber}/> : <>
       {page === 'home' && <AcademicHome notes={allNotes} navigate={navigate} openWeb={openWeb}/>}
       {page === 'home' && <section className="home-study-strip" aria-label={tr('Ders ilerlemesi')}>
         <div className="home-strip-progress">
@@ -271,30 +275,71 @@ function App() {
         })}</div>
       </section>}
       {page === 'home' && <YouTubeVideosSection/>}
+      {page === 'home' && <section className="ar-band" aria-label="AnatomiAR">
+        <div className="ar-band-copy">
+          <div className="eyebrow muted"><span/> {tr('ARTIRILMIŞ GERÇEKLİK · 3B STÜDYO')} <i>AR</i></div>
+          <h2>AnatomiAR,<br/><em>{tr('canlı ve etkileşimli.')}</em></h2>
+          <p>{tr('Kamera lensiyle vücut üzerinde anatomiyi keşfet; cerrahi simülasyon, kalp laboratuvarı ve akıllı sınıf modüllerini doğrudan siteden aç.')}</p>
+          <div className="ar-band-chips" aria-hidden="true">
+            <span>{tr('AR Lens')}</span>
+            <span>{tr('Cerrahi')}</span>
+            <span>{tr('Kalp Lab')}</span>
+            <span>{tr('Akıllı Sınıf')}</span>
+          </div>
+          <div className="ar-band-actions">
+            <button className="primary-button" onClick={() => openAr()}>{tr('AnatomiAR’ı aç')} <Camera size={16}/></button>
+            <a className="text-button" href={AR_APP_SOURCE.url} target="_blank" rel="noreferrer">{tr('Yeni sekmede aç')} <ArrowUpRight size={13}/></a>
+            <a className="text-button ar-band-repo" href={AR_APP_SOURCE.repoUrl} target="_blank" rel="noreferrer">{tr('GitHub deposu')} <ArrowUpRight size={13}/></a>
+          </div>
+        </div>
+        <div className="ar-band-art" aria-hidden="true">
+          <svg viewBox="0 0 280 240" fill="none">
+            <defs>
+              <radialGradient id="arLensGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.34" />
+                <stop offset="56%" stopColor="#0f766e" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#07131a" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="140" cy="120" r="102" fill="url(#arLensGlow)" />
+            <path d="M44 74V46H72M208 46H236V74M236 166V194H208M72 194H44V166" stroke="#5eead4" strokeOpacity="0.58" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+            <circle cx="140" cy="120" r="70" stroke="#99f6e4" strokeOpacity="0.28" strokeDasharray="4 6" />
+            <circle cx="140" cy="120" r="50" stroke="#5eead4" strokeOpacity="0.52" strokeWidth="1.4" />
+            <ellipse cx="140" cy="120" rx="58" ry="22" stroke="#f29d82" strokeOpacity="0.58" strokeWidth="1.3" transform="rotate(-24 140 120)" />
+            <ellipse cx="140" cy="120" rx="22" ry="58" stroke="#e2e8f0" strokeOpacity="0.36" strokeWidth="1.2" transform="rotate(-24 140 120)" />
+            <line x1="62" y1="120" x2="218" y2="120" stroke="#5eead4" strokeOpacity="0.28" />
+            <line x1="140" y1="42" x2="140" y2="198" stroke="#5eead4" strokeOpacity="0.28" />
+            <circle cx="140" cy="120" r="12" stroke="#f29d82" strokeOpacity="0.88" strokeWidth="1.6" />
+            <circle cx="140" cy="120" r="4.5" fill="#f29d82" />
+            <circle cx="190" cy="96" r="3" fill="#5eead4" />
+            <circle cx="96" cy="144" r="2.8" fill="#e2e8f0" fillOpacity="0.85" />
+          </svg>
+        </div>
+      </section>}
       {page === 'home' && <section className="atlas-band" aria-label={tr('3D Anatomi Atlası')}>
         <div className="atlas-band-copy"><div className="eyebrow muted"><span/> {tr('GÖMÜLÜ 3B ATLAS')} <i>{tr('YENİ BÖLÜM')}</i></div><h2>{tr('Bedenin üç boyutlu atlası,')}<br/><em>{tr('artık sitenin içinde.')}</em></h2><p>{tr('Muhammet TUĞRUL’un hazırladığı TUĞRUL ATLAS, konuyu okurken yapıyı döndürmeni, katmanları açıp kapatmanı ve ayrıntıları incelemeni sağlar. Atlası bu sayfada ya da yeni sekmede açabilirsin.')}</p><div className="atlas-band-actions"><button className="primary-button" onClick={() => openAtlas()}>{tr('3D atlası aç')} <Rotate3d size={16}/></button><a className="text-button" href={ATLAS_SOURCE.url} target="_blank" rel="noreferrer">{tr('Yeni sekmede aç')} <ArrowUpRight size={13}/></a></div></div>
         <div className="atlas-band-art" aria-hidden="true">
           <svg viewBox="0 0 280 240" fill="none">
             <defs>
               <radialGradient id="atlasOrbGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#ecb49a" stopOpacity="0.32" />
-                <stop offset="55%" stopColor="#9a4856" stopOpacity="0.14" />
-                <stop offset="100%" stopColor="#261d24" stopOpacity="0" />
+                <stop offset="0%" stopColor="#2dd4bf" stopOpacity="0.30" />
+                <stop offset="55%" stopColor="#0f766e" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#09111f" stopOpacity="0" />
               </radialGradient>
             </defs>
             <circle cx="140" cy="120" r="102" fill="url(#atlasOrbGlow)" />
-            <circle cx="140" cy="120" r="88" stroke="#ecb49a" strokeOpacity="0.24" strokeDasharray="3 5" />
-            <circle cx="140" cy="120" r="68" stroke="#f6e7dc" strokeOpacity="0.34" />
-            <ellipse cx="140" cy="120" rx="68" ry="26" stroke="#ecb49a" strokeOpacity="0.52" transform="rotate(-18 140 120)" />
-            <ellipse cx="140" cy="120" rx="28" ry="68" stroke="#f6e7dc" strokeOpacity="0.34" transform="rotate(-18 140 120)" />
-            <ellipse cx="140" cy="120" rx="68" ry="44" stroke="#d8a296" strokeOpacity="0.22" transform="rotate(24 140 120)" />
-            <line x1="36" y1="120" x2="244" y2="120" stroke="#ecb49a" strokeOpacity="0.26" />
-            <line x1="140" y1="22" x2="140" y2="218" stroke="#ecb49a" strokeOpacity="0.26" />
-            <circle cx="140" cy="120" r="14" stroke="#ecb49a" strokeOpacity="0.7" />
-            <circle cx="140" cy="120" r="4.5" fill="#ecb49a" />
-            <circle cx="195" cy="96" r="3" fill="#fff3ea" fillOpacity="0.88" />
-            <circle cx="88" cy="144" r="2.5" fill="#ecb49a" fillOpacity="0.82" />
-            <circle cx="152" cy="54" r="2.5" fill="#d8a296" fillOpacity="0.8" />
+            <circle cx="140" cy="120" r="88" stroke="#5eead4" strokeOpacity="0.26" strokeDasharray="3 5" />
+            <circle cx="140" cy="120" r="68" stroke="#e2e8f0" strokeOpacity="0.34" />
+            <ellipse cx="140" cy="120" rx="68" ry="26" stroke="#2dd4bf" strokeOpacity="0.56" transform="rotate(-18 140 120)" />
+            <ellipse cx="140" cy="120" rx="28" ry="68" stroke="#e2e8f0" strokeOpacity="0.34" transform="rotate(-18 140 120)" />
+            <ellipse cx="140" cy="120" rx="68" ry="44" stroke="#f29d82" strokeOpacity="0.34" transform="rotate(24 140 120)" />
+            <line x1="36" y1="120" x2="244" y2="120" stroke="#5eead4" strokeOpacity="0.24" />
+            <line x1="140" y1="22" x2="140" y2="218" stroke="#5eead4" strokeOpacity="0.24" />
+            <circle cx="140" cy="120" r="14" stroke="#f29d82" strokeOpacity="0.85" />
+            <circle cx="140" cy="120" r="4.5" fill="#f29d82" />
+            <circle cx="195" cy="96" r="3" fill="#f8fafc" fillOpacity="0.9" />
+            <circle cx="88" cy="144" r="2.5" fill="#5eead4" fillOpacity="0.85" />
+            <circle cx="152" cy="54" r="2.5" fill="#f29d82" fillOpacity="0.85" />
           </svg>
         </div>
       </section>}

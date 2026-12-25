@@ -1641,3 +1641,24 @@ test('review page includes interactive flashcards and backup download control', 
   await expect(page.getByRole('button', { name: 'Yedeği indir (.json)' })).toBeVisible();
 });
 
+test('AnatomiAR homepage showcase navigates to embedded studio with camera permissions', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const band = page.locator('.ar-band');
+  await expect(band).toBeVisible();
+  await expect(band.locator('h2')).toContainText('AnatomiAR');
+  await expect(band.getByRole('link', { name: 'Yeni sekmede aç' })).toHaveAttribute('href', 'https://anatomi-ar-ruwp.arcada.app');
+  await expect(band.getByRole('link', { name: 'GitHub deposu' })).toHaveAttribute('href', 'https://github.com/keykavus324-svg/ANATOMY-AR');
+
+  await band.getByRole('button', { name: 'AnatomiAR’ı aç' }).click();
+  await expect(page).toHaveURL(/#\/ar$/);
+  const frame = page.locator('iframe[src="https://anatomi-ar-ruwp.arcada.app"]');
+  await expect(frame).toBeVisible();
+  expect(await frame.getAttribute('allow')).toContain('camera');
+  await expect(page.locator('.ar-cap-card')).toHaveCount(6);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  await page.screenshot({ path: '.playwright/ar-desktop.png', fullPage: true });
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+});
