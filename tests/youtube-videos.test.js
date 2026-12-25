@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   youtubeVideos, youtubeVideoIn, youtubeEmbedUrl, youtubeWatchUrl, youtubeThumbnailUrl,
   sidebarYoutubeVideos, homepageYoutubeVideos,
@@ -42,6 +43,25 @@ test('the homepage section excludes the sidebar-only videos', () => {
   assert.ok(!homepageIds.includes('i7IFQKbVb9Q'), 'sidebar video leaked onto the homepage');
   assert.ok(homepageIds.includes('jx1NiXOeAsg'));
   assert.ok(homepageIds.includes('tWsPtZo92Hk'));
+});
+
+test('section components call the filtered catalog helpers, never the raw catalog', () => {
+  // Regression: the homepage section once mapped the raw `youtubeVideos`
+  // without importing it, crashing the app at startup ("youtubeVideos is
+  // not defined") and leaving visitors on the loading screen. The build
+  // only warns about the free variable, so guard the sources directly.
+  const read = rel => readFileSync(new URL(`../src/components/${rel}`, import.meta.url), 'utf8');
+  const homepage = read('YouTubeVideosSection.jsx');
+  const sidebar = read('YouTubeSidebarSection.jsx');
+  assert.match(homepage, /homepageYoutubeVideos\(\)\.map\(/);
+  assert.match(sidebar, /sidebarYoutubeVideos\(\)/);
+  for (const [name, source] of [['homepage', homepage], ['sidebar', sidebar]]) {
+    const withoutImports = source
+      .split('\n')
+      .filter(line => !line.includes("from '../content/youtubeVideos"))
+      .join('\n');
+    assert.ok(!/\byoutubeVideos\b/.test(withoutImports), `${name} section uses youtubeVideos without importing it`);
+  }
 });
 
 test('youtube urls are well formed', () => {

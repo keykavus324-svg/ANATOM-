@@ -21,7 +21,7 @@ export default function YouTubeVideosSection() {
       <a className="yt-channel-link" href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer"><Youtube size={15}/> {YOUTUBE_CHANNEL_NAME} <ArrowUpRight size={12}/></a>
     </div>
     <div className="yt-grid">
-      {youtubeVideos.map(video => {
+      {homepageYoutubeVideos().map(video => {
         const info = youtubeVideoIn(lang, video);
         return <article className="yt-card" key={video.id}>
           <button className="yt-card-poster" onClick={() => setOpenVideo(video)} aria-label={tr('{title} video dersini oynat', { title: info.title })}>
