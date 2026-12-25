@@ -76,10 +76,6 @@ html[data-theme='dark'] .workspace {
     var(--paper);
 }
 
-.workspace > main {
-  position: relative;
-  z-index: 3;
-}
 
 /* Unified tactile button easing. */
 button,
@@ -204,8 +200,6 @@ html[dir='rtl'] .sidebar .nav-item.active {
 
 /* Keep .topbar scrolling normally (never sticky) per layout invariant. */
 .topbar {
-  position: relative;
-  z-index: 6;
   background: rgba(255, 253, 249, 0.92);
   border-bottom: 1px solid rgba(110, 88, 78, 0.14);
   box-shadow:
@@ -279,8 +273,6 @@ html[data-theme='dark'] .theme-toggle:hover {
 
 /* System Bar */
 .app-shell .system-bar {
-  position: relative;
-  z-index: 4;
   background: linear-gradient(180deg, #f6f2eb, #f3ede4);
   border-bottom: 1px solid rgba(110, 88, 78, 0.13);
   scrollbar-width: thin;

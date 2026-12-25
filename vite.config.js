@@ -32,6 +32,7 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,woff2}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
+        navigateFallbackDenylist: [/\/assets\//],
         runtimeCaching: [
           {
             urlPattern: ({ sameOrigin, url }) => sameOrigin && /\.(?:png|webp|jpe?g)$/.test(url.pathname),

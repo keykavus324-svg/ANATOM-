@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import editionTokens from './editionTokens.json';
 import { createRoot } from 'react-dom/client';
 import { ArrowUpRight, ArrowRight, BookOpen, Bookmark, Library, LayoutGrid, Search, X, ChevronRight, ChevronLeft, ChevronDown, ExternalLink, GraduationCap, CircleHelp, Menu, PanelLeftClose, FileText, Check, CheckCircle2, Maximize2, Leaf, List, SlidersHorizontal, Mail, MessagesSquare, ShieldCheck, RotateCcw, Rotate3d, ClipboardCheck, Brain, PlayCircle, Timer, Star, MoonStar, SunMedium, Layers3, Presentation } from 'lucide-react';
@@ -55,18 +55,18 @@ import './styles/community.css';
 import './styles/theme.css';
 import './styles/aaa.css';
 
-const SectionLab = lazy(() => import('./pages/SectionLab.jsx'));
-const ResearchLens = lazy(() => import('./pages/ResearchLens.jsx'));
-const LessonPlanner = lazy(() => import('./pages/LessonPlanner.jsx'));
-const AtlasPage = lazy(() => import('./pages/AtlasPage.jsx'));
-const PracticePage = lazy(() => import('./pages/PracticePage.jsx'));
-const VideosPage = lazy(() => import('./pages/VideosPage.jsx'));
-const ReviewPage = lazy(() => import('./pages/ReviewPage.jsx'));
-const ResourcesPage = lazy(() => import('./pages/ResourcesPage.jsx'));
-const CommunityPage = lazy(() => import('./pages/CommunityPage.jsx'));
-const QuizPage = lazy(() => import('./pages/QuizPage.jsx'));
-const ExamPage = lazy(() => import('./pages/ExamPage.jsx'));
-const LessonPage = lazy(() => import('./pages/LessonPage.jsx'));
+import SectionLab from './pages/SectionLab.jsx';
+import ResearchLens from './pages/ResearchLens.jsx';
+import LessonPlanner from './pages/LessonPlanner.jsx';
+import AtlasPage from './pages/AtlasPage.jsx';
+import PracticePage from './pages/PracticePage.jsx';
+import VideosPage from './pages/VideosPage.jsx';
+import ReviewPage from './pages/ReviewPage.jsx';
+import ResourcesPage from './pages/ResourcesPage.jsx';
+import CommunityPage from './pages/CommunityPage.jsx';
+import QuizPage from './pages/QuizPage.jsx';
+import ExamPage from './pages/ExamPage.jsx';
+import LessonPage from './pages/LessonPage.jsx';
 
 function useStoredState(key, initial) {
   const [value, setValue] = useState(() => { try { const data = JSON.parse(localStorage.getItem(key)); return Array.isArray(initial) ? (Array.isArray(data) ? data.filter(id => notes.some(n => n.id === id)) : initial) : (typeof data === 'string' && notes.some(n => n.id === data) ? data : initial); } catch { return initial; } });
@@ -239,7 +239,7 @@ function App() {
     </aside>
     <div className="workspace"><header className="topbar"><div className="breadcrumb"><button className="mobile-menu icon-button" aria-label={tr('Menüyü aç')} onClick={() => setMobileOpen(true)}><Menu size={21}/></button><button className="mobile-brand" onClick={() => navigate('home')} aria-label={tr('ANATOMİ ana sayfa')}><img src={`${import.meta.env.BASE_URL}brand/anatomi-mark-small.svg`} alt="" width="24" height="26"/>ANATOMİ</button><span>{tr('Çalışma alanı')}</span><ChevronRight size={13}/><strong>{page === 'lesson' ? tr('Web ders notu') : currentNavLabel}</strong></div><div className="topbar-right"><button className="header-search" aria-label={tr('Kütüphanede ara')} onClick={() => { navigate('library'); setTimeout(()=>searchRef.current?.focus(),0); }}><Search size={15}/><span>{tr('Kütüphanede ara')}</span><kbd>⌘ K</kbd></button><TermSearch onPick={term => openLessonNumber(term.lesson)}/><button className="icon-button theme-toggle" aria-label={theme === 'dark' ? tr('Açık tema') : tr('Koyu tema')} title={theme === 'dark' ? tr('Açık tema') : tr('Koyu tema')} onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}>{theme === 'dark' ? <SunMedium size={18}/> : <MoonStar size={18}/>}</button><LanguageSwitch/></div></header>
     <SystemBar current={lessonNote?.number} onLesson={openLessonNumber}/>
-    <main id="main-content" tabIndex={-1}><ErrorBoundary resetKey={`${page}:${lessonNote?.number || ''}:${selectedQuiz?.id || ''}`} onHome={() => navigate('home')} tr={tr}><Suspense fallback={<div className="route-loading" role="status"><span className="spinner"/><span>{tr('Görünüm hazırlanıyor…')}</span></div>}>{page === 'sections' ? <SectionLab/> : page === 'lens' ? <ResearchLens notes={allNotes}/> : page === 'planner' ? <LessonPlanner notes={allNotes}/> : page === 'lesson' && lessonNote ? <LessonPage key={lessonNote.id} note={lessonNote} initialSection={pendingSection} onSectionHandled={clearPendingSection} onPdf={openNote} onVideo={openVideoFromLesson} onBack={() => navigate('library')} onNavigate={openWeb} saved={saved.includes(lessonNote.id)} onSave={toggleSaved} completed={completed.includes(lessonNote.id)} onComplete={toggleComplete} onQuiz={openQuiz} onExam={openExam} quizHistory={quizProgress.history}/> : page === 'practice' ? <PracticePage onExternalQuizzes={() => navigate('quizzes')} onLesson={(note, section) => openWeb(note, section || null)}/> : page === 'atlas' ? <AtlasPage onLibrary={() => navigate('library')}/> : page === 'quizzes' ? <QuizPage selected={selectedQuiz} onSelect={openQuiz} onBack={() => navigate('quizzes')} onLesson={openWeb} onPractice={() => navigate('practice')} onExam={openExam} progress={quizProgress}/> : page === 'exam' ? <ExamPage scope={examScope} onScope={openExam} onQuizzes={() => navigate('quizzes')} onOpenSet={openQuiz} onLesson={openWeb} progress={quizProgress}/> : page === 'videos' ? <VideosPage onLesson={openWeb} initialLesson={videoLesson}/> : page === 'review' ? <ReviewPage onLesson={openLessonNumber} onRestore={handleRestore} savedCount={saved.length} completedCount={completed.length} totalCount={notes.length} progress={quizProgress}/> : page === 'sources' ? <ResourcesPage/> : page === 'about' ? <About onBrowse={() => navigate('library')}/> : page === 'community' ? <CommunityPage onOpenLesson={openLessonNumber}/> : <>
+    <main id="main-content" tabIndex={-1}><ErrorBoundary resetKey={`${page}:${lessonNote?.number || ''}:${selectedQuiz?.id || ''}`} onHome={() => navigate('home')} tr={tr}>{page === 'sections' ? <SectionLab/> : page === 'lens' ? <ResearchLens notes={allNotes}/> : page === 'planner' ? <LessonPlanner notes={allNotes}/> : page === 'lesson' && lessonNote ? <LessonPage key={lessonNote.id} note={lessonNote} initialSection={pendingSection} onSectionHandled={clearPendingSection} onPdf={openNote} onVideo={openVideoFromLesson} onBack={() => navigate('library')} onNavigate={openWeb} saved={saved.includes(lessonNote.id)} onSave={toggleSaved} completed={completed.includes(lessonNote.id)} onComplete={toggleComplete} onQuiz={openQuiz} onExam={openExam} quizHistory={quizProgress.history}/> : page === 'practice' ? <PracticePage onExternalQuizzes={() => navigate('quizzes')} onLesson={(note, section) => openWeb(note, section || null)}/> : page === 'atlas' ? <AtlasPage onLibrary={() => navigate('library')}/> : page === 'quizzes' ? <QuizPage selected={selectedQuiz} onSelect={openQuiz} onBack={() => navigate('quizzes')} onLesson={openWeb} onPractice={() => navigate('practice')} onExam={openExam} progress={quizProgress}/> : page === 'exam' ? <ExamPage scope={examScope} onScope={openExam} onQuizzes={() => navigate('quizzes')} onOpenSet={openQuiz} onLesson={openWeb} progress={quizProgress}/> : page === 'videos' ? <VideosPage onLesson={openWeb} initialLesson={videoLesson}/> : page === 'review' ? <ReviewPage onLesson={openLessonNumber} onRestore={handleRestore} savedCount={saved.length} completedCount={completed.length} totalCount={notes.length} progress={quizProgress}/> : page === 'sources' ? <ResourcesPage/> : page === 'about' ? <About onBrowse={() => navigate('library')}/> : page === 'community' ? <CommunityPage onOpenLesson={openLessonNumber}/> : <>
       {page === 'home' && <AcademicHome notes={allNotes} navigate={navigate} openWeb={openWeb}/>}
       {page === 'home' && <section className="home-study-strip" aria-label={tr('Ders ilerlemesi')}>
         <div className="home-strip-progress">
@@ -310,11 +310,37 @@ function App() {
       <div className="library-end"><span/><span className="end-mark">✳</span><p>{tr('Öğrenmek, keşfetmekle başlar.')}</p><span/></div></section>
       {(page === 'home' || page === 'library') && <section className="practice-entry resources-entry"><div><h2>{tr('Açık kaynaklar ve Arapça notlar')}</h2><p>{tr('Lisanslı atlaslar kaldırıldı. Yerine açık lisanslı kaynaklar ve hocamızın Arapça ders notu.')}</p></div><button className="primary-button" onClick={() => navigate('sources')}>{tr('Kaynakları gör')} <Library size={16}/></button></section>}
       <section className="attribution-banner"><span className="attribution-icon"><GraduationCap size={28}/></span><div><span>{tr('BU KÜTÜPHANENİN ARKASINDA BİR EMEK VAR.')}</span><h3>{tr('Dr. Bekir Dağdeviren')}</h3><p>{tr('Kaynak notlar hocamıza aittir. Web konu anlatımları bu kaynaklar temel alınarak yeniden yazılmıştır.')}</p></div><button onClick={() => navigate('about')}>{tr('Hocamızı tanıyın')} <ArrowUpRight size={17}/></button></section>
-    </>}</Suspense></ErrorBoundary></main><footer className="site-footer"><div><Brand small/><span>{tr('Bir öğrenci projesi. Öğrenmeye adanmış.')}<span className="site-maker">{tr('Tasarım ve geliştirme: ')}<strong>Muhammet TUĞRUL</strong></span></span></div><p>{tr('Notların hakları ilgili hak sahiplerine aittir.')}<br/><a href={PROFILE_URL} target="_blank" rel="noreferrer">{tr('Fırat Üniversitesi akademik profili')} <ArrowUpRight size={11}/></a></p></footer></div>
+    </>}</ErrorBoundary></main><footer className="site-footer"><div><Brand small/><span>{tr('Bir öğrenci projesi. Öğrenmeye adanmış.')}<span className="site-maker">{tr('Tasarım ve geliştirme: ')}<strong>Muhammet TUĞRUL</strong></span></span></div><p>{tr('Notların hakları ilgili hak sahiplerine aittir.')}<br/><a href={PROFILE_URL} target="_blank" rel="noreferrer">{tr('Fırat Üniversitesi akademik profili')} <ArrowUpRight size={11}/></a></p></footer></div>
     {activeNote && <Reader note={activeNote} bookNotes={allNotes} onClose={() => setActiveNote(null)} onNavigate={openNote} onWeb={openWeb} saved={saved.includes(activeNote.id)} toggleSaved={toggleSaved} completed={completed.includes(activeNote.id)} toggleComplete={toggleComplete}/>}
     {help && <Dialog className="help-dialog" label={tr('ANATOMİ nasıl kullanılır?')} onClose={() => setHelp(false)}><button className="dialog-close icon-button" onClick={() => setHelp(false)} aria-label={tr('Yardımı kapat')}><X size={22}/></button><div className="eyebrow">{tr('KÜÇÜK BİR REHBER')}</div><h2>{tr('Keşfet. Oku. Hatırla.')}</h2><div className="help-step"><span>01</span><div><h3>{tr('İlgilendiğin konuyu bul.')}</h3><p>{tr('Arama kutusunda Türkçe veya Latince bir terim ara. Konu başlıklarıyla notları daralt.')}</p></div></div><div className="help-step"><span>02</span><div><h3>{tr('İndirmeden okumaya başla.')}</h3><p>{tr('“Sitede oku” ile açıklamalı konu anlatımını aç. İçindekilerden bir bölüme geç, metin boyutunu ayarla ve tekrar sorularıyla öğrendiklerini pekiştir. “PDF’yi aç” ile hocanın özgün belgesini görüntüle. PDF için izin istenirse Drive’da açıp dosya sahibinden erişim iste.')}</p></div></div><div className="help-step"><span>03</span><div><h3>{tr('Yapıyı üç boyutlu gör.')}</h3><p>{tr('“3D Anatomi Atlası” bölümünde TUĞRUL ATLAS’ı aç: atlası sürükleyerek döndür, görünüm ve sistem düğmeleriyle incele. Pencere açılmazsa “Yeni sekmede aç” ile atlası ayrı bir sekmede görüntüleyebilirsin.')}</p></div></div><div className="help-step"><span>04</span><div><h3>{tr('Kendi çalışma alanını oluştur.')}</h3><p>{tr('Yer imi simgesiyle notları kaydet. Bitirdiğin notları okundu olarak işaretle. Seçimlerin yalnızca bu cihazın tarayıcısında saklanır; hesap veya bulut senkronizasyonu yoktur.')}</p></div></div><div className="help-step"><span>05</span><div><h3>{tr('Soru sor, bilgini paylaş.')}</h3><p>{tr('Topluluk panosunda konu ve ders seçerek soru sor, not paylaş, yorumla. Gönderiler bu cihazda saklanır.')}</p></div></div><div className="help-step"><span>06</span><div><h3>{tr('Dili sen seç.')}</h3><p>{tr('Sağ üstteki dil seçicisinden Türkçe, English ve العربية arasında geçiş yap. Arayüz, ders başlıkları ve menüler seçtiğin dilde görünür; seçimin bu cihazda saklanır. Arapça ders notu Kaynaklar bölümündedir.')}</p></div></div><div className="help-info"><ShieldCheck size={20}/><p>{tr('Paylaşım izinleri dosya sahibinin kontrolündedir. ANATOMİ belgeleri değiştirmez veya yeniden yüklemez. 3B atlas Muhammet TUĞRUL’un kendi çalışmasıdır; site yalnızca onu gömülü olarak gösterir.')}</p></div><button className="primary-button" onClick={() => setHelp(false)}>{tr('Keşfetmeye hazırım')} <ArrowRight size={16}/></button></Dialog>}
     {toast && <div className="toast" role="status"><CheckCircle2 size={17}/>{toast}</div>}
   </div>;
+}
+
+// Auto-reload once when a newly deployed Service Worker replaces an older active controller,
+// or if a dynamic import (e.g. a translation pack) fails after a fresh deploy.
+function safeReloadOnce(key) {
+  try {
+    const last = Number(sessionStorage.getItem(key) || 0);
+    if (Date.now() - last < 15000) return;
+    sessionStorage.setItem(key, String(Date.now()));
+  } catch { /* proceed */ }
+  window.location.reload();
+}
+if (typeof window !== 'undefined') {
+  window.addEventListener('vite:preloadError', event => {
+    event.preventDefault();
+    safeReloadOnce('anatomi-preload-reload');
+  });
+  if ('serviceWorker' in navigator) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || refreshing) return;
+      refreshing = true;
+      safeReloadOnce('anatomi-sw-reload');
+    });
+  }
 }
 
 createRoot(document.getElementById('root')).render(<LanguageProvider><App/></LanguageProvider>);
