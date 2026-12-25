@@ -107,19 +107,33 @@ export default function AcademicHome({ navigate, notes, openWeb }) {
             <span aria-live="polite">{specimen.latin}</span>
             <ArrowUpRight size={14} />
           </button>
-          <div className="edition-pager">
-            <button
-              aria-label={tr('Önceki kapak levhası')}
-              onClick={() => cycle(-1)}
-            >
-              {isRtl ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
-            </button>
-            <button
-              aria-label={tr('Sonraki kapak levhası')}
-              onClick={() => cycle(1)}
-            >
-              {isRtl ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
-            </button>
+          <div className="edition-controls">
+            <div className="edition-dots">
+              {specimens.map((item, i) => (
+                <button
+                  key={item.image}
+                  type="button"
+                  className={i === active ? 'is-active' : ''}
+                  aria-label={item.latin}
+                  aria-current={i === active ? 'true' : undefined}
+                  onClick={() => setActive(i)}
+                />
+              ))}
+            </div>
+            <div className="edition-pager">
+              <button
+                aria-label={tr('Önceki kapak levhası')}
+                onClick={() => cycle(-1)}
+              >
+                {isRtl ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
+              </button>
+              <button
+                aria-label={tr('Sonraki kapak levhası')}
+                onClick={() => cycle(1)}
+              >
+                {isRtl ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
+              </button>
+            </div>
           </div>
         </div>
       </section>

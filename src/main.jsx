@@ -53,6 +53,7 @@ import './styles/videos.css';
 import './styles/edition.css';
 import './styles/community.css';
 import './styles/theme.css';
+import './styles/aaa.css';
 
 const SectionLab = lazy(() => import('./pages/SectionLab.jsx'));
 const ResearchLens = lazy(() => import('./pages/ResearchLens.jsx'));
@@ -272,9 +273,35 @@ function App() {
       {page === 'home' && <YouTubeVideosSection/>}
       {page === 'home' && <section className="atlas-band" aria-label={tr('3D Anatomi Atlası')}>
         <div className="atlas-band-copy"><div className="eyebrow muted"><span/> {tr('GÖMÜLÜ 3B ATLAS')} <i>{tr('YENİ BÖLÜM')}</i></div><h2>{tr('Bedenin üç boyutlu atlası,')}<br/><em>{tr('artık sitenin içinde.')}</em></h2><p>{tr('Muhammet TUĞRUL’un hazırladığı TUĞRUL ATLAS, konuyu okurken yapıyı döndürmeni, katmanları açıp kapatmanı ve ayrıntıları incelemeni sağlar. Atlası bu sayfada ya da yeni sekmede açabilirsin.')}</p><div className="atlas-band-actions"><button className="primary-button" onClick={() => openAtlas()}>{tr('3D atlası aç')} <Rotate3d size={16}/></button><a className="text-button" href={ATLAS_SOURCE.url} target="_blank" rel="noreferrer">{tr('Yeni sekmede aç')} <ArrowUpRight size={13}/></a></div></div>
+        <div className="atlas-band-art" aria-hidden="true">
+          <svg viewBox="0 0 280 240" fill="none">
+            <defs>
+              <radialGradient id="atlasOrbGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#ecb49a" stopOpacity="0.32" />
+                <stop offset="55%" stopColor="#9a4856" stopOpacity="0.14" />
+                <stop offset="100%" stopColor="#261d24" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="140" cy="120" r="102" fill="url(#atlasOrbGlow)" />
+            <circle cx="140" cy="120" r="88" stroke="#ecb49a" strokeOpacity="0.24" strokeDasharray="3 5" />
+            <circle cx="140" cy="120" r="68" stroke="#f6e7dc" strokeOpacity="0.34" />
+            <ellipse cx="140" cy="120" rx="68" ry="26" stroke="#ecb49a" strokeOpacity="0.52" transform="rotate(-18 140 120)" />
+            <ellipse cx="140" cy="120" rx="28" ry="68" stroke="#f6e7dc" strokeOpacity="0.34" transform="rotate(-18 140 120)" />
+            <ellipse cx="140" cy="120" rx="68" ry="44" stroke="#d8a296" strokeOpacity="0.22" transform="rotate(24 140 120)" />
+            <line x1="36" y1="120" x2="244" y2="120" stroke="#ecb49a" strokeOpacity="0.26" />
+            <line x1="140" y1="22" x2="140" y2="218" stroke="#ecb49a" strokeOpacity="0.26" />
+            <circle cx="140" cy="120" r="14" stroke="#ecb49a" strokeOpacity="0.7" />
+            <circle cx="140" cy="120" r="4.5" fill="#ecb49a" />
+            <circle cx="195" cy="96" r="3" fill="#fff3ea" fillOpacity="0.88" />
+            <circle cx="88" cy="144" r="2.5" fill="#ecb49a" fillOpacity="0.82" />
+            <circle cx="152" cy="54" r="2.5" fill="#d8a296" fillOpacity="0.8" />
+          </svg>
+        </div>
       </section>}
-      {page === 'home' && <section className="community-band" aria-label={tr('Topluluk')}><div><div className="eyebrow muted"><span/> {tr('TOPLULUK')} <i>{tr('YENİ BÖLÜM')}</i></div><h2>{tr('Soru sor,')}<br/><em>{tr('bildiklerini paylaş.')}</em></h2><p>{isRemoteConfigured() ? tr('Konuyu ilgilendiren sorularını yaz, çalıştığın yolu not et, arkadaşının sorusunu cevapla. Canlı panoda tüm cihazlarla paylaşılır.') : tr('Konuyu ilgilendiren sorularını yaz, çalıştığın yolu not et, arkadaşının sorusunu cevapla. Pano bu cihazda saklanır.')}</p></div><button className="primary-button" onClick={() => navigate('community')}>{tr('Topluluğa katıl')} <MessagesSquare size={16}/></button></section>}
-      {page === 'home' && <section className="practice-entry"><div><h2>{tr('Okudun. Peki hatırlıyor musun?')}</h2><p>{tr('Görsel yapı tanıma, süreli denemeler ve sana özel tekrar defteri.')}</p></div><button className="practice-primary" onClick={() => navigate('practice')}>{tr('Kendini sına')} <ArrowRight size={16}/></button></section>}
+      {page === 'home' && <div className="home-spotlight-grid">
+        <section className="community-band" aria-label={tr('Topluluk')}><div><div className="eyebrow muted"><span/> {tr('TOPLULUK')} <i>{tr('YENİ BÖLÜM')}</i></div><h2>{tr('Soru sor,')}<br/><em>{tr('bildiklerini paylaş.')}</em></h2><p>{isRemoteConfigured() ? tr('Konuyu ilgilendiren sorularını yaz, çalıştığın yolu not et, arkadaşının sorusunu cevapla. Canlı panoda tüm cihazlarla paylaşılır.') : tr('Konuyu ilgilendiren sorularını yaz, çalıştığın yolu not et, arkadaşının sorusunu cevapla. Pano bu cihazda saklanır.')}</p></div><button className="primary-button" onClick={() => navigate('community')}>{tr('Topluluğa katıl')} <MessagesSquare size={16}/></button></section>
+        <section className="practice-entry"><div><h2>{tr('Okudun. Peki hatırlıyor musun?')}</h2><p>{tr('Görsel yapı tanıma, süreli denemeler ve sana özel tekrar defteri.')}</p></div><button className="practice-primary" onClick={() => navigate('practice')}>{tr('Kendini sına')} <ArrowRight size={16}/></button></section>
+      </div>}
       {page === 'home' && <section className="quiz-native-band"><div><h2>{tr('Anatomiyi quizlerle keşfet.')}</h2><p>{tr('Sorularını bu site için yazdık: 13 konu seti, 130 özgün soru, dört soru tipi ve projeye ait şemalar.')}</p></div><div className="home-quiz-actions"><button className="primary-button" onClick={() => navigate('quizzes')}>{tr('Anatomi Quizleri')} <ArrowRight size={16}/></button><button className="quiz-secondary" onClick={() => openExam('')}><Timer size={15}/> {tr('Sınav simülasyonu')}</button></div></section>}
       <section className={`library-section ${page !== 'home' ? 'standalone' : ''}`} id="ders-notlari"><div className="section-heading"><div><div className="eyebrow muted">{page === 'saved' ? tr('SENİN KOLEKSİYONUN') : tr('BİLGİYE BİR ADIM DAHA YAKIN')}</div><h2>{page === 'saved' ? tr('Kaydedilen notlar') : tr('Ders kütüphanesi')}<span>{page === 'saved' ? saved.length : notes.length}</span></h2><p>{page === 'saved' ? tr('Tekrar dönmek istediğin notlar, tam burada.') : tr('Merak ettiğin konuyu seç. İnsan vücudunun hikâyesini keşfet.')}</p></div><div className="view-switch" aria-label={tr('Görünüm')}><button className={layout === 'grid' ? 'selected' : ''} aria-label={tr('Kart görünümü')} aria-pressed={layout === 'grid'} onClick={() => setLayout('grid')}><LayoutGrid size={17}/></button><button className={layout === 'list' ? 'selected' : ''} aria-label={tr('Liste görünümü')} aria-pressed={layout === 'list'} onClick={() => setLayout('list')}><List size={19}/></button></div></div>
       <div className="search-row"><div className="search-field"><Search size={18}/><input ref={searchRef} type="search" placeholder={tr('Bir konu, sistem veya ders notu ara…')} value={query} onChange={e => setQuery(e.target.value)} aria-label={tr('Ders notlarında ara')}/>{query ? <button onClick={() => { setQuery(''); searchRef.current?.focus(); }} aria-label={tr('Aramayı temizle')}><X size={16}/></button> : <kbd>⌘ K</kbd>}</div><div className="sort-select"><SlidersHorizontal size={15}/><select value={sort} onChange={e => setSort(e.target.value)} aria-label={tr('Notları sırala')}><option value="course">{tr('Ders sırasına göre')}</option><option value="az">{tr('Ada göre (A–Z)')}</option><option value="reverse">{tr('Ters ders sırası')}</option></select><ChevronDown size={13}/></div></div>
