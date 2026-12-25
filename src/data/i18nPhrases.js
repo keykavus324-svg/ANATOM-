@@ -1083,6 +1083,14 @@ export const PHRASES = [
   ['Topluluğa katıl', 'Join the community', 'انضم إلى المجتمع'],
   ['Soru sor, bilgini paylaş.', 'Ask questions, share your knowledge.', 'اطرح أسئلة، وشارك معرفتك.'],
   ['Topluluk panosunda konu ve ders seçerek soru sor, not paylaş, yorumla. Gönderiler bu cihazda saklanır.', 'On the community board, pick a topic and lesson to ask, share and comment. Posts stay on this device.', 'في لوحة المجتمع اختر موضوعًا ودرسًا لتطرح سؤالًا أو تشارك ملاحظة أو تعلق. تبقى المنشورات على هذا الجهاز.'],
+  ['YOUTUBE DERS VİDEOLARI', 'YOUTUBE LESSON VIDEOS', 'فيديوهات دروس يوتيوب'],
+  ['Ders anlatım videoları', 'Lesson explanation videos', 'فيديوهات شرح الدروس'],
+  ['Hocanın YouTube kanalında yayınlanan ders anlatım videoları. Videoyu seç, siteden izle; istersen YouTube’da da açabilirsin.', 'Lesson explanation videos published on the instructor’s YouTube channel. Pick a video and watch it here, or open it on YouTube if you prefer.', 'فيديوهات شرح الدروس المنشورة على قناة الأستاذ في يوتيوب. اختر فيديو وشاهده هنا، أو افتحه في يوتيوب إن فضّلت.'],
+  ["YouTube'da aç", 'Open on YouTube', 'افتح في يوتيوب'],
+  ['{title} video dersini oynat', 'Play the {title} video lesson', 'تشغيل درس الفيديو {title}'],
+  ['DERS ANLATIM VİDEOLARI', 'LESSON EXPLANATION VIDEOS', 'فيديوهات شرح الدروس'],
+  ['YENİ', 'NEW', 'جديد'],
+  ['YouTube kanalı', 'YouTube channel', 'قناة يوتيوب'],
 ];
 export const DICTIONARIES = {
   en: Object.fromEntries(PHRASES.map(([tr, en]) => [tr, en])),
